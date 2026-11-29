@@ -91,7 +91,8 @@ export interface RecordDecisionInput {
   subjectId: string
   userId: string
   reason: DecisionReason
-  decidedBy: string
+  /** null: sistem kararı (ör. eksik profilin otomatik reddi, lib/incomplete-profiles.ts). */
+  decidedBy: string | null
   /** Varsayılan 'rejected'. Askıya alma kararı (collaboration_dispute) 'suspended'. */
   decision?: 'rejected' | 'suspended'
 }

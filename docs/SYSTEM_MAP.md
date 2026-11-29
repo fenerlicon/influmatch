@@ -138,8 +138,8 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
 ### 1.8 Dashboard layout kapıları
 - **Dosyalar:** `app/dashboard/layout.tsx`, `app/dashboard/page.tsx`,
   `components/dashboard/{RejectedScreen,IncompleteProfileBanner,EmailVerificationBanner,BrandLockScreen}.tsx`
-- **İş (sırasıyla):** oturum → `users` satırı (yoksa oluşturur) → username/full_name yoksa onboarding →
-  reddedilmişse RejectedScreen → DB rolü influencer ve doğrulanmış hesap yoksa `/onboarding/verify` → bannerlar.
+- **İş (sırasıyla):** oturum → `users` satırı (yoksa oluşturur) → reddedilmişse RejectedScreen →
+  username/full_name yoksa onboarding (2026-11-29'dan beri retten sonra) → DB rolü influencer ve doğrulanmış hesap yoksa `/onboarding/verify` → bannerlar.
 - **Sorunlar:**
   - ✅ ~~**1.8-S1 [KRİTİK]**~~ (rol artık `lib/viewer-role.ts` ile DB'den; marka/influencer layout'ları eklendi) Rol kaynağı tutarsız. Sidebar, header ve `/dashboard` yönlendirmesi `user_metadata.role`
     okuyor; kullanıcı bunu `auth.updateUser({data:{role:'brand'}})` ile değiştirebilir. Ayrıca
@@ -152,6 +152,13 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
   - ✅ ~~**1.8-S4 [ORTA]**~~ (kilit marka layout'unda merkezi; doğrulanmamış marka yalnızca ana sayfa, profil, ayarlar, rozetler) Marka kilidi merkezi değil; her sayfa `BrandLockScreen`'i kendisi çiziyor, unutan sayfa kilitsiz kalıyor.
   - ✅ ~~**1.8-S5 [ORTA]**~~ (2026-10-26) Reddedilen hesap ret ekranında nedeni göremiyor, itiraz yalnızca e-postayla; mobilde oturum kapatılıp yalnızca toast gösteriliyordu.
     Artık web `RejectedScreen` ve mobil `Rejected` ekranı nedeni ve itiraz formunu gösteriyor (6.10). Mobilde reddedilmiş hesap bildirime dokununca da başka ekrana gitmez.
+  - **1.8-N1** (2026-11-29, kullanıcı kararı) **Eksik profilin otomatik reddi:** kayıttan 14 gün sonra hâlâ "onay bekliyor" olan ve
+    profil fotoğrafı / logo ya da sosyal medya hesabı (bağlantı veya bağlı hesap) eksik influencer / UGC / marka hesabı saatlik görevde
+    reddedilir (`lib/incomplete-profiles.ts`, tur başına 20). Vergi levhası aranmaz; profili tam olup admin onayı bekleyenlere dokunulmaz.
+    Ret admin reddiyle aynı yoldan: karar kaydı (`missing_info`, sistem kararı `decided_by` boş) + "Hesabınız onaylanmadı" bildirimi +
+    itiraz hakkı; itiraz kabul edilirse hesap tekrar "onay bekliyor" olur. Bekleyen eksik profilde bantta eksikler ve son tarih yazar.
+    `@testermobilapp` hariç (kural 10). İlk çalıştırma ön izlemesi: 14 günü geçen 3 bekleyen hesaptan 1'i (14 Kasım kayıtlı marka) reddedilecek.
+    Mobilde bekleyen hesap bandına son tarih henüz eklenmedi.
 
 ### 1.9 Ayarlar (bildirim tercihi, şifre, hesap silme)
 - **Dosyalar:** `app/dashboard/{influencer,brand}/settings/page.tsx` (birebir kopya),
