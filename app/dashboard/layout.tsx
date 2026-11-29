@@ -17,8 +17,9 @@ import { getCommitmentStatus } from '@/lib/collaboration-trust'
 import { holdNoticeFor } from '@/lib/collaboration-disputes'
 import DailyLoginPing from '@/components/influcash/DailyLoginPing'
 import { influcashChip } from '@/lib/influcash'
+import { completionDeadline, formatDeadline, hasSocialLink, missingForApproval } from '@/lib/incomplete-profiles-shared'
 
-const PROFILE_SELECT = `${SHELL_USER_COLUMNS}, verification_status, social_links, bio, category, city`
+const PROFILE_SELECT = `${SHELL_USER_COLUMNS}, verification_status, social_links, bio, category, city, created_at`
 
 function ProfileLoadError() {
   return (
@@ -97,12 +98,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
 
   const finalUserProfile = userProfile
 
-  // Check if profile is complete (has username and full_name)
-  // If not, redirect to onboarding to complete the profile
-  if (!finalUserProfile.username || !finalUserProfile.full_name) {
-    redirect('/onboarding')
-  }
-
   const verificationStatus = finalUserProfile.verification_status ?? 'pending'
   const socialLinks = (finalUserProfile.social_links as Record<string, string | null> | null) ?? {}
 
@@ -111,6 +106,12 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     // Ret nedeni + itiraz (2026-10-26). Kararlar istemcilere kapalı; yalnızca kendi kararı sunucuda okunur. Tablo yoksa eski ekran.
     const { decision } = await loadLatestDecision(createSupabaseAdminClient(), user.id, 'account')
     return <RejectedScreen decision={decision?.current ? decision : null} />
+  }
+
+  // Profil tamam mı (username + full_name)? Değilse onboarding. Ret kontrolünden sonra: reddedilen hesap (ör. eksik profilin
+  // otomatik reddi, lib/incomplete-profiles.ts) onboarding'e değil ret ekranına (neden + itiraz) gider.
+  if (!finalUserProfile.username || !finalUserProfile.full_name) {
+    redirect('/onboarding')
   }
 
   // Influencer / UGC hesapları Instagram veya TikTok hesaplarından en az birini
@@ -159,9 +160,17 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   if (hold) notices.push({ kind: 'account_hold', hold: hold.kind, reason: hold.reason })
   if (!user.email_confirmed_at) notices.push({ kind: 'email_unconfirmed', email: user.email ?? '' })
   if (verificationStatus === 'pending') {
-    const hasSocialLink = Object.values(socialLinks).some((link) => typeof link === 'string' && link.trim().length > 0)
-    if (!hasSocialLink) {
-      notices.push({ kind: 'social_missing', profileHref: shellUser.role === 'brand' ? '/dashboard/brand/profile' : '/dashboard/influencer/profile' })
+    const profileHref = shellUser.role === 'brand' ? '/dashboard/brand/profile' : '/dashboard/influencer/profile'
+    // Eksik profil kayıttan 14 gün sonra otomatik reddedilir (lib/incomplete-profiles.ts); bantta eksikler ve son tarih yazar.
+    // Influencer panele ancak sosyal hesabını doğruladıktan sonra girer: sosyal hesap şartı onda sağlanmış sayılır.
+    const missing =
+      finalUserProfile.role === 'influencer' || finalUserProfile.role === 'brand'
+        ? missingForApproval({ avatar_url: finalUserProfile.avatar_url, social_links: socialLinks, hasSocialAccount: finalUserProfile.role === 'influencer' })
+        : []
+    if (missing.length > 0) {
+      notices.push({ kind: 'profile_deadline', profileHref, missing, deadline: formatDeadline(completionDeadline(finalUserProfile.created_at as string)) })
+    } else if (!hasSocialLink(socialLinks)) {
+      notices.push({ kind: 'social_missing', profileHref })
     }
     notices.push({ kind: 'verification_pending' })
   }

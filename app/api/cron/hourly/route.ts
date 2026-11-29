@@ -19,6 +19,7 @@ import { processPaymentReminders } from '@/lib/collaboration-trust'
 import { escalateOverdueDisputes } from '@/lib/collaboration-disputes'
 import { sweepTrustBadges } from '@/lib/trust-badges'
 import { sweepInflucashCollaborations } from '@/lib/influcash'
+import { rejectExpiredIncompleteProfiles } from '@/lib/incomplete-profiles'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -39,6 +40,8 @@ const HOURLY_STATS_START_BUDGET_MS = 10_000
  * - Yayın linkine 7 gün yanıt verilmeyen iş birlikleri otomatik tamamlanır (lib/collaborations.ts).
  * - 7 gün yanıtlanmayan teklifler "Süresi doldu" olur, markaya bildirim gider (lib/offers.ts).
  * - Yeni açılan ilanlar influencer ilan alarmlarıyla eşleştirilir (lib/advert-alerts.ts).
+ * - Kayıttan 14 gün sonra profili hâlâ eksik (fotoğraf / logo ya da sosyal hesap yok) ve onay bekleyen hesaplar reddedilir;
+ *   neden + itiraz hakkıyla (lib/incomplete-profiles.ts). Tur başına en fazla 20 hesap.
  * - Yayınlanan teslimatların gönderi ölçümleri (sonuç raporu, lib/post-metrics.ts): tek Apify koşusu, en fazla 10 gönderi.
  * - Güvenli iş birliği (lib/collaboration-trust.ts, lib/collaboration-disputes.ts, lib/trust-badges.ts): ödeme / teyit hatırlatmaları,
  *   7 gün yanıtsız anlaşmazlıkların incelemeye alınması, Zamanında Ödeme / Teslim rozetleri. Tablolar yoksa atlanır.
@@ -177,6 +180,14 @@ export async function GET(req: Request) {
   } catch (error) {
     console.error('[cron/hourly] İlan alarmları işlenemedi:', error)
     result.advertAlertsError = error instanceof Error ? error.message : String(error)
+  }
+
+  // Eksik profil (2026-11-29): kısa veritabanı işi; istatistik yenilemesinin başlama bütçesini korumak için süre sınırlı.
+  try {
+    result.incompleteProfiles = await rejectExpiredIncompleteProfiles(admin, { limit: 20, deadline: startedAt + 9_000 })
+  } catch (error) {
+    console.error('[cron/hourly] Eksik profil taraması başarısız:', error)
+    result.incompleteProfilesError = error instanceof Error ? error.message : String(error)
   }
 
   // Bayat istatistikleri ve zamanı gelen gönderi ölçümlerini kalan zamanda küçük parçalar halinde al. Bir Apify koşusu 45 saniyeye

@@ -12,6 +12,8 @@ export type ShellNotice =
   | { kind: 'email_unconfirmed'; email: string }
   | { kind: 'social_missing'; profileHref: string }
   | { kind: 'verification_pending' }
+  // Eksik profil (2026-11-29): kayıttan 14 gün sonra otomatik ret (lib/incomplete-profiles.ts).
+  | { kind: 'profile_deadline'; profileHref: string; missing: string[]; deadline: string }
   // Güvenli iş birliği (2026-11-23): ödeme / teslim anlaşmazlığında inceleme ya da admin kararıyla askıya alma.
   | { kind: 'account_hold'; hold: 'review' | 'suspended'; reason: string | null }
 
@@ -75,6 +77,19 @@ function render(n: ShellNotice, meta?: React.ReactNode) {
           {n.hold === 'suspended'
             ? `Yeni ilan, teklif ve başvuru yapamazsın.${n.reason ? ` Neden: ${n.reason}` : ''}`
             : 'Bir ödeme / teslim bildirimine süresinde yanıt verilmedi. Destek ekibi karar verene kadar yeni ilan, teklif ve başvuru yapamazsın; kanıtını iş birliği sayfasından yükleyebilirsin.'}
+        </Notice>
+      )
+    case 'profile_deadline':
+      return (
+        <Notice
+          key={n.kind}
+          tone="warning"
+          icon={UserRoundPlus}
+          title={`Profilini ${n.deadline} tarihine kadar tamamla.`}
+          action={<ButtonLink href={n.profileHref} size="sm">Profile git</ButtonLink>}
+          {...common}
+        >
+          {`Eksik: ${n.missing.join(', ')}. Tamamlanmayan hesaplar bu tarihten sonra otomatik olarak reddedilir.`}
         </Notice>
       )
     case 'verification_pending':
