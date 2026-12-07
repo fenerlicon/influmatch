@@ -68,7 +68,7 @@ export default function RootLayout({
         <AuthProvider>
           {children}
           <Toaster position="top-center" richColors />
-          {/* Çerez tercihi; Speed Insights yalnızca onaydan sonra yüklenir */}
+          {/* Çerez bilgisi / tercihi (isteğe bağlı araç şu an yok) */}
           <CookieConsent />
         </AuthProvider>
       </body>

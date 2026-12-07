@@ -9,7 +9,7 @@ import {
 import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizeOptionalPhone } from '../constants/phone';
 import { supabase } from '../lib/supabase';
 import { apiRequest } from '../lib/api';
-import { signOutAndClearPush } from '../utils/notifications';
+import { PUSH_ENABLED, signOutAndClearPush } from '../utils/notifications';
 import SupportTicketForm from '../components/SupportTicketForm';
 import { AVAILABILITY_NOTE_MAX, availabilityText } from '../constants/availability';
 import { BRAND_PORTFOLIO_SETTING_HELP, BRAND_PORTFOLIO_SETTING_LABEL } from '../constants/portfolio';
@@ -373,13 +373,15 @@ export default function SettingsScreen({ navigation }) {
                     />
                 ) : null}
                 <ListRow left={<IconBox icon={KeyRound} />} title="Şifre değiştir" onPress={() => setPasswordOpen(true)} chevron />
-                <ListRow
-                    left={<IconBox icon={BellRing} />}
-                    title="Push bildirimleri"
-                    subtitle="Telefon ayarlarından yönetilir"
-                    onPress={() => Linking.openSettings().catch(() => null)}
-                    right={externalIcon}
-                />
+                {PUSH_ENABLED ? (
+                    <ListRow
+                        left={<IconBox icon={BellRing} />}
+                        title="Push bildirimleri"
+                        subtitle="Telefon ayarlarından yönetilir"
+                        onPress={() => Linking.openSettings().catch(() => null)}
+                        right={externalIcon}
+                    />
+                ) : null}
             </ListGroup>
 
             {role === 'influencer' ? (

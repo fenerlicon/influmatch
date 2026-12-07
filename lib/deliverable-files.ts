@@ -10,7 +10,7 @@
 // aynı fonksiyonları çağırır. BU DOSYA KASITLI OLARAK 'use server' DEĞİLDİR: istemciden çağrılamamalıdır.
 
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createR2UploadUrl, createR2ViewUrl, headR2Object, isR2Configured, r2FileStem, r2Ref } from '@/lib/r2'
+import { createR2UploadUrl, createR2ViewUrl, headR2Object, isR2UploadEnabled, r2FileStem, r2Ref } from '@/lib/r2'
 import {
   DELIVERABLE_FILE_TYPES,
   deliverableFileMaxBytes,
@@ -41,7 +41,7 @@ async function loadParties(collaborationId: string): Promise<CollabParties | nul
 
 /** R2 açık mı (arayüz dosya yükleme seçeneğini buna göre gösterir). */
 export function deliverableFilesEnabled(): boolean {
-  return isR2Configured()
+  return isR2UploadEnabled()
 }
 
 /**
@@ -55,7 +55,7 @@ export async function createDeliverableUploadAs(
   extension: string,
   size: number,
 ): Promise<{ success: true; uploadUrl: string; ref: string; contentType: string } | Fail> {
-  if (!isR2Configured()) return { error: 'Dosya yükleme şu an kapalı. Taslak linki gönderebilirsiniz.' }
+  if (!isR2UploadEnabled()) return { error: 'Dosya yükleme şu an kapalı. Taslak linki gönderebilirsiniz.' }
   const type = DELIVERABLE_FILE_TYPES[extension]
   if (!type) return { error: 'Yalnızca video (MP4, MOV, WEBM) veya görsel (JPEG, PNG, WEBP) yükleyebilirsiniz.' }
   if (!Number.isInteger(size) || size <= 0) return { error: 'Geçersiz dosya.' }

@@ -6,6 +6,9 @@
 
 ## 1. Şu anki durum (kısa)
 
+- **Yurt dışı aktarım (2026-12-07, avukat 3. tur T1, sahip kararı):** Supabase + Vercel'de kalınıyor, Kurul standart sözleşmesi süreci başladı (talep e-postaları,
+  ekler, Kurum üst yazısı: `avukat_gonder/standart_sozlesme_supabase_vercel.md`, repoda değil). Expo push kapalı, Speed Insights kaldırıldı, R2'ye yeni yükleme yok
+  (sohbet görseli Supabase, teslimat link). Apify / Resend açık; Google ile kayıt açılıyor — Supabase sağlayıcısı + Vercel env sahipte (SYSTEM_MAP 14.9-N1, N15–N17).
 - **Hukuk görüşü (2026-12-07, `claude/influmatch-kvkk-compliance-3qgdtr`):** sahibin hukuk yapay zekâsıyla görüşmesinin teknik karşılığı `docs/KVKK.md` bölüm 7,
   SYSTEM_MAP 14.8. Yapılan: barter adresi markaya yalnızca iş birliği aktifken ve "Ürünü gönderdim"e kadar açık (sunucuda), adres girilmeden önce marka + iş birliği
   adıyla açıklama, adres / telefonun markaya ve ilgisiz hesaba dönmediğini sınayan testler. `shipped_at` canlıda. Karar bekleyen: telefon zorunlu mu (14.8-N1),

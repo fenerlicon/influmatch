@@ -1,5 +1,6 @@
 import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
+import { PUSH_ENABLED } from '@/lib/push'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,6 +22,9 @@ export async function POST(request: Request) {
 
   const admin = createSupabaseAdminClient()
   if (!admin) return mobileJson({ error: 'Sistem yapılandırma hatası.' }, 500)
+
+  // Push kapalıyken (lib/push.ts PUSH_ENABLED) yeni token saklanmaz; yalnızca silme (çıkış) çalışır.
+  if (token && !PUSH_ENABLED) return mobileJson({ success: true, disabled: true })
 
   if (token) {
     await admin.from('users').update({ push_token: null }).eq('push_token', token).neq('id', ctx.user.id)

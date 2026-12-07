@@ -2,7 +2,7 @@
 // Supabase OAuth sayfası uygulama içi tarayıcıda açılır, dönüş influmatch://auth/callback (Expo Go'da exp://.../--/auth/callback).
 // Yeni hesap influencer rolüyle açılır; Kullanım Koşulları onayı ve davet kodu onboarding'de alınır (web lib/oauth-signup.ts).
 // Kurulum (kullanıcı adımı): Supabase → Authentication → Providers → Google açık; Redirect URLs'e influmatch://** eklenmeli.
-// Açılınca GOOGLE_AUTH_ENABLED true yapılır. iOS'ta mağaza yayınında Google ile giriş varsa Apple ile giriş de istenir (App Store 4.8).
+// 2026-12-07: kullanıcı kararıyla açıldı (web: Vercel NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true, Supabase'de Google sağlayıcısı açık olmalı). iOS'ta mağaza yayınında Google ile giriş varsa Apple ile giriş de istenir (App Store 4.8).
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,7 +10,7 @@ import { supabase } from './supabase';
 
 WebBrowser.maybeCompleteAuthSession();
 
-export const GOOGLE_AUTH_ENABLED = false;
+export const GOOGLE_AUTH_ENABLED = true;
 
 const INTENT_KEY = 'influmatch_oauth_signup';
 

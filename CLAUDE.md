@@ -82,6 +82,10 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
      `/admin/tasks`, geri alınmaz, ayrıcalık iddiası yok); mobil sohbette görsel gönderme var; fiyat kartı satıştan sonra da bütün doğrulanmış
      markalara açık (Spotlight kapısı yok); Supabase Frankfurt taşıması **Kasım'da** (plan `docs/REGION_MOVE.md`).
    - **2026-11-24:** iş birliği ödemesi platformdan geçmez; güven kayıt + hatırlatma + admin kararıyla askıya alma ile sağlanır (SYSTEM_MAP 15). Lisanslı kuruluş üzerinden isteğe bağlı "güvenli ödeme" (iyzico pazaryeri) ileride, avukat + muhasebeci görüşünden sonra; parayı kendi hesabımızda tutmak yok. **Influcash ilk etapta açılmaz** (bayrak kapalı kalır, kod hazır; SYSTEM_MAP 16).
+   - **2026-12-07 (yurt dışı aktarım, avukat 3. tur T1):** öncelik Supabase ve Vercel'de kalmak; ikisiyle Kurul standart sözleşmesi süreci başladı
+     (`avukat_gonder/`, repoda değil). Sözleşmeye kadar **Expo push kapalı** (`PUSH_ENABLED`), **Speed Insights kaldırıldı**, **R2'ye yeni yükleme yok**
+     (`R2_UPLOADS_PAUSED`; sohbet görseli Supabase'e, teslimat link ile). Apify ve Resend (geçişe kadar) açık. **Google ile kayıt açılır** (sosyal hesap OAuth'u
+     değil, giriş; Supabase sağlayıcısı + `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`). SYSTEM_MAP 14.9-N1/N15/N16.
    - Kuyruğun en sonu (sonda hatırlat): 5 Yıldız rozeti (puanlama sistemi, yayından sonra); avukattan gelecek yasal metinler.
 7. Arayüze iş/politika iddiası yazma (ör. "iade yapılmaz", fiyat, garanti) — kullanıcıya sor.
 8. Gizli bilgiler: Vercel ortam değişkenlerini **asla** açık metne çevirme/yazdırma. `supabase/cron/hourly_jobs.sql`

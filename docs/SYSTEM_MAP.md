@@ -1715,7 +1715,9 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.9-N1 [SAHİP, ACİL]** Yurt dışı aktarım (T1): Supabase, Vercel, R2, Resend, Expo, Apify için standart sözleşme (Kurul metni) imza + 5 iş günü içinde
   Kurum'a bildirim (noter onaylı çeviri; KEP teyitli değilse fiziki evrak). Ek metinleri ve üst yazı avukat cevabında. Avukat imzaya kadar Apify, mobil push,
   Speed Insights, isteğe bağlı e-postalar, R2'ye yeni yükleme ve yeni Google bağlantısını durdurmayı; Supabase / Vercel için imza ya da taşınmayı söylüyor.
-  **Sahip kararı bekleniyor** (durdurma anahtarları yapılmadı).
+  **Sahip kararı (2026-12-07):** öncelik Supabase ve Vercel'de kalmak → imza süreci başlatıldı (İngilizce talep e-postaları, doldurulmuş ekler,
+  Kurum üst yazısı ve adım listesi repoda değil, `avukat_gonder/standart_sozlesme_supabase_vercel.md`'de; kimlik içeriyor). Durdurulanlar 14.9-N15'te.
+  Apify ve Resend (geçişe kadar) açık kalıyor; Google ile kayıt açılıyor (14.9-N16) — avukat T1.4 üçü için de "durdurun" diyor, risk sahip kararıyla alındı.
 - **14.9-N2 [SAHİP]** Vercel'e `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` ve `NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS` girilip yeniden yayın.
 - **14.9-N3 [SAHİP]** BTK yer sağlayıcı bildirimi (S4) ve ETBİS kaydı (S5) şimdi, gerçek kişi adına; şirkette yeniden.
 - **14.9-N4 [SAHİP]** VERBİS: muafiyet mali ölçütü gerçek kişi / şirket için ayrı belgelenir; envanter ve saklama-imha politikası yine tutulur (T7 a–b).
@@ -1733,6 +1735,19 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.9-N14 [AVUKAT]** Aydınlatma 2.10 "uygulama veri tabanında genel amaçlı IP/trafik günlüğü tutulmaz" diyor; 5651 günlüğü (14.9-N7) kurulunca bu cümle
   ve saklama tablosu güncellenmeli ("devam" mesajında sor).
 - **14.9-N13 [ŞİRKET]** Şirkete geçişte sözleşme devri için ayrı onay ekranı (T7 e, TBK 205).
+- ✅ ~~**14.9-N15 [KOD]**~~ (2026-12-07, sahip kararı, avukat T1.4: **Expo push kapalı** — `lib/push.ts` `PUSH_ENABLED=false` (gönderim yok), `/api/mobile/push-token`
+  yeni token saklamaz (silme çalışır), mobil `utils/notifications.js` izin istemez / token almaz, Ayarlar'daki "Push bildirimleri" satırı gizli; canlıda kayıtlı token 0.
+  **Speed Insights kaldırıldı** (paket + bileşen); isteğe bağlı araç kalmadığı için çerez bandı kendiliğinden açılmaz, "Çerez tercihleri" yalnızca zorunlu çerez
+  bilgisini gösterir (`OPTIONAL_TOOLS_ACTIVE=false`). **R2'ye yeni yükleme durdu** — `R2_UPLOADS_PAUSED=true` (`lib/r2-shared.ts`), `isR2UploadEnabled()`:
+  sohbet görselleri Supabase'deki gizli `chat-attachments` kovasına sıkıştırılmış önizleme olarak doğrudan yüklenir (Vercel'den geçmez; tam boy saklanmaz),
+  teslimat taslakları link ile gönderilir. R2'de dosya yoktu, Vercel'de R2 anahtarları da tanımlı değil) Sözleşmeye kadar durdurulan aktarımlar.
+- **14.9-N16 [SAHİP]** Google ile kayıt açılıyor (sahip kararı): mobil `GOOGLE_AUTH_ENABLED=true`; web için Supabase → Authentication → Providers → Google açılmalı
+  (Google Cloud OAuth istemcisi, yönlendirme `https://aiftdpagcnwqzzemtkwt.supabase.co/auth/v1/callback`, Redirect URLs'e `influmatch://**`), sonra Vercel'e
+  `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` + yeniden yayın. Canlıda Google kimliği yok (yalnızca e-posta). Avukat: Google için veri sorumlusu → veri sorumlusu
+  değerlendirmesi ve giden verinin tespiti (T1.1, T1.2 "Google" satırı).
+- **14.9-N17 [DEPO]** Supabase ücretsiz 1 GB depolama: `avatars` 574 MB (421 dosya); 137 dosya / 138 MB hiçbir `users.avatar_url`'de geçmiyor (eski / değiştirilmiş
+  avatarlar, 186 dosya 1 MB üstü, en sonu 2026-11-11). Son 30 günde yüklenenler ortalama 137 KB (sıkıştırma çalışıyor). Sahipsiz dosyaların temizliği
+  (başka tabloda kullanılmadığı doğrulanarak, Storage API ile) ve eski büyük avatarların yeniden sıkıştırılması yapılmalı; silme olduğu için onay gerekir.
 
 ---
 

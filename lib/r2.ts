@@ -12,7 +12,7 @@
 // BU DOSYA KASITLI OLARAK 'use server' DEĞİLDİR: istemciden çağrılamamalıdır.
 
 import { AwsClient } from 'aws4fetch'
-import { isSafeR2Key } from '@/lib/r2-shared'
+import { R2_UPLOADS_PAUSED, isSafeR2Key } from '@/lib/r2-shared'
 
 export { R2_REF_PREFIX, isSafeR2Key, parseR2Ref, r2Ref, r2FileStem } from '@/lib/r2-shared'
 
@@ -37,6 +37,11 @@ function config(): { client: AwsClient; base: string } | null {
 
 export function isR2Configured(): boolean {
   return config() !== null
+}
+
+/** Yeni dosya R2'ye yüklenebilir mi (ayarlı ve R2_UPLOADS_PAUSED kapalı). Görüntüleme / silme isR2Configured ile kalır. */
+export function isR2UploadEnabled(): boolean {
+  return !R2_UPLOADS_PAUSED && isR2Configured()
 }
 
 function objectUrl(base: string, key: string): string {

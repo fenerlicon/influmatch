@@ -1,5 +1,13 @@
 // R2 referansları için istemci + sunucu ortak yardımcılar (sunucu bağımlılığı yok). İmzalama lib/r2.ts'de, yalnızca sunucuda.
 
+/**
+ * R2'ye YENİ yükleme durduruldu (2026-12-07, avukat 3. tur + kullanıcı kararı): Cloudflare ile yurt dışı aktarım sözleşmesi
+ * (standart sözleşme + Kurul bildirimi) tamamlanana kadar. Kapalıyken sohbet görselleri Supabase'deki gizli `chat-attachments`
+ * kovasına sıkıştırılmış önizleme olarak yüklenir (tam boy dosya saklanmaz), teslimat taslakları yalnızca link ile gönderilir.
+ * Var olan R2 nesneleri (yoksa da) görüntüleme ve hesap silmede çalışmaya devam eder. Sözleşme bitince false yapılır.
+ */
+export const R2_UPLOADS_PAUSED = true
+
 /** Mesajlarda / kayıtlarda R2 anahtarını Supabase yolundan ayıran önek. */
 export const R2_REF_PREFIX = 'r2://'
 

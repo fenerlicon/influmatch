@@ -7,6 +7,10 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+// 2026-12-07 (avukat 3. tur, kullanıcı kararı): Expo ile yurt dışı aktarım sözleşmesi olmadığı için push KAPALI.
+// Site içi bildirim ve e-posta sürer. Açmak için: Expo ile standart sözleşme + Kurul bildirimi, sonra true (mobil utils/notifications.js ile birlikte).
+export const PUSH_ENABLED = false
+
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send'
 const PUSH_TIMEOUT_MS = 5000
 const EXPO_TOKEN_PATTERN = /^Expo(nent)?PushToken\[[^\]]+\]$/
@@ -20,6 +24,7 @@ export interface PushInput {
 
 /** Kullanıcının kayıtlı cihazına push gönderir. Hata fırlatmaz. */
 export async function sendPushToUser(admin: SupabaseClient, userId: string, input: PushInput) {
+  if (!PUSH_ENABLED) return
   const { data: user } = await admin.from('users').select('push_token').eq('id', userId).maybeSingle()
   const token = user?.push_token as string | null | undefined
   if (!token || !EXPO_TOKEN_PATTERN.test(token)) return
