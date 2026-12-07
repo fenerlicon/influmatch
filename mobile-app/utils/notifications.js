@@ -7,6 +7,10 @@ import { apiRequest } from '../lib/api';
 // Push bildirimleri: sunucu (lib/notify.ts → lib/push.ts) site içi bildirimle birlikte push gönderir.
 // Token sunucu ucundan kaydedilir (/api/mobile/push-token); çıkışta silinir.
 
+// 2026-12-07: push KAPALI (Expo ile yurt dışı aktarım sözleşmesi yok; web lib/push.ts PUSH_ENABLED ile birlikte açılır).
+// Kapalıyken izin istenmez, token alınmaz ve sunucuya gönderilmez; site içi bildirimler sürer.
+export const PUSH_ENABLED = false;
+
 const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 // Expo Go'da (Android) push desteklenmiyor; modül yalnızca desteklenen ortamda yüklenir.
@@ -35,7 +39,7 @@ if (Notifications) {
 const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
 
 export async function registerForPushNotificationsAsync() {
-    if (!Notifications || !Device.isDevice) return null;
+    if (!PUSH_ENABLED || !Notifications || !Device.isDevice) return null;
     if (!projectId) {
         console.log('Push devre dışı: EAS proje kimliği tanımlı değil (app.json extra.eas.projectId).');
         return null;
@@ -68,7 +72,7 @@ export async function registerForPushNotificationsAsync() {
 
 /** Cihaz token'ını oturumdaki kullanıcıya bağlar. */
 export async function savePushToken(token) {
-    if (!token) return;
+    if (!token || !PUSH_ENABLED) return;
     const result = await apiRequest('push-token', { method: 'POST', body: { token } });
     if (result.error) console.log('Push token kaydedilemedi:', result.error);
 }

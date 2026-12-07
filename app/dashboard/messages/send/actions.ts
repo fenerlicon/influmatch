@@ -5,7 +5,7 @@ import { sendMessageAs } from '@/lib/messages'
 import { markRoomsRead } from '@/lib/room-reads'
 import { createChatUploadUrlAs } from '@/lib/chat-upload'
 import { chatAttachmentDownloadAs, signChatAttachmentsAs } from '@/lib/chat-attachments'
-import { isR2Configured } from '@/lib/r2'
+import { isR2UploadEnabled } from '@/lib/r2'
 
 export async function sendMessage(roomId: string, content: string) {
   const supabase = createSupabaseServerClient()
@@ -29,7 +29,7 @@ export async function sendMessage(roomId: string, content: string) {
  * eski yoldan (Supabase Storage, RLS ile doğrudan yükleme) devam eder.
  */
 export async function createChatUpload(roomId: string, extension: string, size: number, full?: { extension: string; size: number } | null) {
-  if (!isR2Configured()) return { success: true as const, provider: 'none' as const }
+  if (!isR2UploadEnabled()) return { success: true as const, provider: 'none' as const }
   const supabase = createSupabaseServerClient()
   const {
     data: { user },

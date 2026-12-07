@@ -3,16 +3,19 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from '@supabase/auth-helpers-react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { buttonClasses } from '@/components/ui'
 import { COOKIE_POLICY_VERSION, COOKIE_PREFERENCES_EVENT, decodeCookieChoice, encodeCookieChoice, type CookieChoice } from '@/lib/consent-shared'
 
 // Çerez tercihi (yalnızca web). Tercih birinci taraf çerezde 12 ay saklanır (değer: "all.<sürüm>" / "essential.<sürüm>").
-// Zorunlu olmayan araçlar (şu an yalnızca Vercel Speed Insights) yalnızca "Tümünü kabul et" sonrası yüklenir.
+// Zorunlu olmayan araç şu an YOK: Vercel Speed Insights 2026-12-07'de kaldırıldı (avukat 3. tur: yurt dışı aktarım sözleşmesi
+// imzalanana kadar isteğe bağlı ölçüm yok). OPTIONAL_TOOLS_ACTIVE false iken bant kendiliğinden açılmaz; "Çerez tercihleri"
+// bağlantısı yalnızca zorunlu çerez kullanıldığını söyleyen kısa bir bilgi gösterir. İsteğe bağlı bir araç eklenirse
+// true yapılır, araç `consent === 'all'` koşuluyla yüklenir ve COOKIE_POLICY_VERSION artırılır.
 // KVKK Çerez Rehberi mekaniği: reddetmek kabul etmek kadar kolay (iki düğme eşit görünümde), tercih sonradan
 // alt bilgideki / ayarlardaki "Çerez tercihleri" bağlantısıyla değiştirilebilir (COOKIE_PREFERENCES_EVENT),
 // politika sürümü değişince yeniden sorulur, giriş yapmış kullanıcının tercihi /api/consent ile kayda geçer.
 // Not: banner metni sade ve geçicidir; hukuki metin avukat onayından geçmeli (docs/KVKK.md).
+const OPTIONAL_TOOLS_ACTIVE = false
 const CONSENT_COOKIE = 'im_cookie_consent'
 const MAX_AGE_SECONDS = 365 * 24 * 60 * 60
 // Hangi kullanıcı + tercih + sürüm sunucuya bildirildi (aynı kaydı her sayfada tekrar göndermemek için).
@@ -84,11 +87,29 @@ export default function CookieConsent() {
     if (downgraded) window.setTimeout(() => window.location.reload(), 300)
   }
 
+  if (!OPTIONAL_TOOLS_ACTIVE) {
+    if (!reopened) return null
+    return (
+      <div role="dialog" aria-live="polite" aria-label="Çerez bilgisi" className="fixed inset-x-0 bottom-0 z-[100] p-4 sm:p-6">
+        <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-line-strong bg-surface-1 p-5 shadow-2xl sm:flex-row sm:items-center">
+          <p className="flex-1 text-[13.5px] leading-relaxed text-ink-muted">
+            Sitede yalnızca çalışması için zorunlu çerezler kullanılıyor; isteğe bağlı ölçüm aracı yok.{' '}
+            <Link href="/legal?tab=cookies" className="text-ink underline underline-offset-2 hover:text-gold">
+              Çerez Politikası
+            </Link>
+          </p>
+          <button type="button" onClick={() => setReopened(false)} className={buttonClasses({ variant: 'secondary' })}>
+            Kapat
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   const showBanner = consent === null || (consent !== undefined && reopened)
 
   return (
     <>
-      {consent === 'all' && <SpeedInsights />}
       {showBanner && (
         <div
           role="dialog"

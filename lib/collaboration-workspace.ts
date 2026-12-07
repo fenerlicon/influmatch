@@ -18,7 +18,7 @@
 
 import { isDeliverableFileRef } from '@/lib/deliverable-files-shared'
 import { validateDeliverableFileRef } from '@/lib/deliverable-files'
-import { isR2Configured } from '@/lib/r2'
+import { isR2UploadEnabled } from '@/lib/r2'
 import { shippingViewFor } from '@/lib/collaboration-shipping'
 import type { ShippingView } from '@/lib/collaboration-shipping-shared'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -515,7 +515,7 @@ export async function getCollaborationWorkspace(
   return {
     success: true,
     workspace: {
-      filesEnabled: isR2Configured(),
+      filesEnabled: isR2UploadEnabled(),
       shipping: await shippingViewFor(collaboration, userId, agreement).catch(() => null),
       collaboration,
       agreement,

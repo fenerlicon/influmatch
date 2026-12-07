@@ -13,7 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { checkRoomWritableAs } from '@/lib/messages'
 import { CHAT_FULL_EXTENSIONS, CHAT_FULL_IMAGE_MAX_BYTES, CHAT_IMAGE_MAX_BYTES, chatAttachmentUrl } from '@/lib/chat-image'
-import { createR2UploadUrl, isR2Configured, r2FileStem, r2Ref } from '@/lib/r2'
+import { createR2UploadUrl, isR2UploadEnabled, r2FileStem, r2Ref } from '@/lib/r2'
 
 export const CHAT_ATTACHMENT_BUCKET = 'chat-attachments'
 const CHAT_UPLOAD_TYPES: Record<string, string> = { jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png' }
@@ -47,7 +47,7 @@ export async function createChatUploadUrlAs(
   const access = await checkRoomWritableAs(supabase, userId, roomId)
   if (!access.ok) return { success: false, error: access.error }
 
-  if (size !== undefined && isR2Configured()) {
+  if (size !== undefined && isR2UploadEnabled()) {
     if (!Number.isInteger(size) || size <= 0) return { success: false, error: 'Geçersiz dosya.' }
     if (size > CHAT_IMAGE_MAX_BYTES) return { success: false, error: 'Görsel en fazla 5 MB olabilir.' }
     const stem = `chat/${roomId.toLowerCase()}/${userId.toLowerCase()}/${r2FileStem()}`
