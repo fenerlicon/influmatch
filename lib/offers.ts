@@ -175,7 +175,7 @@ const sameInstant = (a: string | null | undefined, b: string | null | undefined)
 const OFFER_EDITED_SINCE_SEEN = 'Marka bu teklifi az önce düzenledi. Yeni koşulları inceleyip tekrar deneyin.'
 
 /**
- * Influencer teklife yanıt verir. 'hold' = "Markayla görüş": durum değişmez, pazarlık için teklif odası açılır.
+ * Influencer teklife yanıt verir. 'hold' = "Soru sor": durum değişmez, pazarlık için teklif odası açılır.
  * seenEditedAt verilirse (ekrandaki teklifin edited_at değeri) ve marka o arada teklifi düzenlediyse kabul
  * reddedilir: influencer eski koşulları görerek kabul etmesin.
  */
@@ -275,8 +275,8 @@ export async function respondToOfferAs(
       ? {
           userId: offer.sender_user_id,
           event: 'offer_talk',
-          title: 'Influencer görüşmek istiyor',
-          message: `${influencerName}, ${campaign} için sizinle görüşmek istiyor. Sohbet açıldı.`,
+          title: 'Influencer teklif hakkında soru soruyor',
+          message: `${influencerName}, ${campaign} teklifi hakkında soru sormak istiyor; teklif beklemede. Sohbet açıldı.`,
           link: roomId ? `/dashboard/messages?roomId=${roomId}` : '/dashboard/works?stage=offers',
         }
       : {
@@ -374,7 +374,7 @@ export async function withdrawOfferAs(
   }
   if (!updated?.length) return { error: 'Bu teklif artık geri çekilemez (yanıtlanmış ya da süresi dolmuş olabilir).' }
 
-  // "Markayla görüş" ile açılmış oda kapanır, sistem mesajı yazılır (3.6-S8).
+  // "Soru sor" ile açılmış oda kapanır, sistem mesajı yazılır (3.6-S8).
   await closeOfferRoomOnWithdraw(admin, offer.id, userId)
 
   const brandName = await displayNameOf(admin, userId)

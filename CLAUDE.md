@@ -47,7 +47,7 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
      destek yanıtı); yeni mesaj e-postası en fazla saatte bir özet. Kullanıcının `email_notifications` tercihleri uygulanır.
    - Doğrudan mesaj (5.1-S1): **açılmayacak.** Sohbet yalnızca teklif veya başvuru üzerinden; teklifsiz sohbet yolları kaldırılır.
    - Eski sarı tikler (3.11-S1): kurala uymayanların tiki geri alınır, markaya bildirim gider; kuralı tamamlayan geri alır.
-   - Teklif "Beklet" (2.13-S1): davranış aynı, buton adı "Markayla görüş".
+   - Teklif "Beklet" (2.13-S1): davranış aynı, buton adı "Soru sor" (2026-12-07; önceki "Markayla görüş", kabul düğmesi "Görüşmeyi başlat" ile karışıyordu).
    - Ücretsiz marka kotası (3.13): 2026-10-10 (3. tur) kararıyla değişti — aşağıya bak.
    - E-posta (8.4-S1): Resend ücretsiz planda kalınır; doğrulama/şifre e-postaları öncelikli, kota %80'i geçince
      bildirim e-postaları durur (site içi bildirim sürer), admin'e uyarı.

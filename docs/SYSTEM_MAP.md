@@ -1697,6 +1697,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   silinmez: admin e-postadan doğrular, Kullanıcılar'dan siler. Mağaza formuna bu adres yazılmalı (sahip).
 - **14.8-N12 [AVUKAT]** Avukat 2. yanıtının kalanları: Supabase / Vercel standart sözleşme + 5 iş günü bildirim (acil), tüketiciye KDV dahil toplam (14.8-N11), cayma /
   ayrı satın alma metni, marka taahhüt metni, Kullanıcı Sözleşmesi md. 4/6/7, 5651 trafik kaydı, saklama takvimi, VERBİS; metinler avukattan.
+  3. tur paketi (son 3 cevap): `docs/AVUKAT_PAKETI_3.md`. Teklif "Markayla görüş" düğmesi "Soru sor" oldu (2026-12-07).
 
 ---
 
