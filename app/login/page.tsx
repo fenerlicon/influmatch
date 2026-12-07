@@ -6,6 +6,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import AuthShell from '@/components/auth/AuthShell'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
+import { PrivacyNotice } from '@/components/legal/SignupLegal'
 import { GOOGLE_AUTH_ENABLED } from '@/lib/oauth-signup-shared'
 import PasswordInput from '@/components/auth/PasswordInput'
 import { Button, Field, Input, Notice } from '@/components/ui'
@@ -94,6 +95,7 @@ function LoginPageContent() {
               ya da
               <span className="h-px flex-1 bg-line" />
             </div>
+            <PrivacyNotice google />
             <GoogleSignInButton />
           </>
         )}

@@ -1,5 +1,7 @@
 'use client'
 
+import { PrivacyNotice, TermsCheckbox } from '@/components/legal/SignupLegal'
+import { TERMS_REQUIRED_ERROR } from '@/lib/consent-shared'
 import { compressImage } from '@/lib/image-compress'
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -12,7 +14,7 @@ import { validateInstagram, validateTikTok, validateYouTube, validateWebsite } f
 import { getSignupRequirements, saveOnboardingProfile } from './actions'
 import Link from 'next/link'
 import { OAUTH_SIGNUP_STORAGE_KEY, readOAuthSignupIntent } from '@/lib/oauth-signup-shared'
-import { MARKETING_SMS_LABEL, PHONE_PURPOSE_NOTE, normalizePhone } from '@/lib/phone-shared'
+import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, normalizeOptionalPhone } from '@/lib/phone-shared'
 import { validateUsername } from '@/utils/usernameValidation'
 import { validateCorporateEmail } from '@/lib/corporate-email'
 import { ArrowRight } from 'lucide-react'
@@ -90,7 +92,6 @@ export default function OnboardingPage() {
   const [inviteCode, setInviteCode] = useState('')
   // Zorunlu telefon (2026-11-24): yalnızca platform görür.
   const [phone, setPhone] = useState('')
-  const [marketingSms, setMarketingSms] = useState(false)
 
   useEffect(() => {
     if (!session) return
@@ -311,14 +312,14 @@ export default function OnboardingPage() {
       return
     }
 
-    const phoneCheck = normalizePhone(phone)
+    const phoneCheck = normalizeOptionalPhone(phone)
     if ('error' in phoneCheck) {
       setErrorMessage(phoneCheck.error)
       return
     }
 
     if (needsConsent && !legalConsent) {
-      setErrorMessage("Devam etmek için Kullanım Koşulları ve Gizlilik Politikası'nı onaylayın.")
+      setErrorMessage(TERMS_REQUIRED_ERROR)
       return
     }
 
@@ -468,7 +469,6 @@ export default function OnboardingPage() {
       creatorType: role === 'influencer' ? influencerForm.creatorType : undefined,
       legalConsent: needsConsent ? legalConsent : undefined,
       phone,
-      marketingSms,
       inviteCode: needsConsent && /^[A-Z0-9]{6,12}$/.test(inviteCode) ? inviteCode : null,
     })
 
@@ -530,15 +530,11 @@ export default function OnboardingPage() {
               <InfluencerForm form={influencerForm} onChange={handleInfluencerChange} />
             )}
             <div className="grid gap-3 border-t border-line pt-5">
-              <Field label="Telefon numarası" hint={PHONE_PURPOSE_NOTE}>
+              <Field label={PHONE_FIELD_LABEL} hint={PHONE_PURPOSE_NOTE}>
                 {(props) => (
-                  <Input {...props} type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0532 123 45 67" />
+                  <Input {...props} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0532 123 45 67" />
                 )}
               </Field>
-              <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-muted">
-                <input type="checkbox" checked={marketingSms} onChange={(e) => setMarketingSms(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-gold" />
-                <span>{MARKETING_SMS_LABEL}</span>
-              </label>
             </div>
             {needsConsent && (
               <div className="grid gap-4 border-t border-line pt-5">
@@ -553,19 +549,8 @@ export default function OnboardingPage() {
                     />
                   )}
                 </Field>
-                <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-muted">
-                  <input type="checkbox" checked={legalConsent} onChange={(e) => setLegalConsent(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-gold" />
-                  <span>
-                    <Link href="/legal?tab=terms" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-[3px]">
-                      Kullanım Koşulları
-                    </Link>{' '}
-                    ve{' '}
-                    <Link href="/legal?tab=privacy" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-[3px]">
-                      Gizlilik Politikası
-                    </Link>
-                    &apos;nı okudum, kabul ediyorum.
-                  </span>
-                </label>
+                <TermsCheckbox checked={legalConsent} onChange={setLegalConsent} />
+                <PrivacyNotice />
               </div>
             )}
             {errorMessage && <Notice tone="danger">{errorMessage}</Notice>}

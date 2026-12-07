@@ -16,23 +16,25 @@ export const SHIPPING_LIMITS = { recipientMax: 120, addressMax: 300, districtMax
 export const SHIPPING_BRAND_LOCKED_NOTE = 'Teslimat adresi, anlaşma özeti iki tarafça onaylandıktan sonra görünür.'
 export const SHIPPING_BRAND_CLOSED_NOTE =
   'Teslimat adresi artık görünmüyor: ürün gönderildi olarak işaretlendi ya da iş birliği kapandı. Yeniden gönderim gerekirse influencer adresi yeniden paylaşabilir.'
-export const SHIPPING_SAVE_LABEL = 'Sonraki iş birliklerim için kaydet'
+export const SHIPPING_SAVE_LABEL = 'Sonraki iş birliklerim için kaydet (isteğe bağlı)'
 /** Kaydedilmeyen adres, ürün gönderildikten ya da iş birliği kapandıktan bu kadar gün sonra silinir (14.8-S11). */
 export const SHIPPING_RETENTION_DAYS = 30
 export const SHIPPING_SAVE_HINT =
-  "İşaretlersen adres, sonraki barter iş birliklerinde öneri olarak gelir; Ayarlar'dan istediğin zaman silebilirsin. Her iş birliğinde markaya ayrıca sen paylaşırsın."
+  'Bu adresi sonraki takaslarda yeniden kullanmak üzere hesabımda sakla. Yeni iş için ayrıca paylaşmadıkça marka adresi görmez; kayıtlı adresi ayarlardan silebilirim.'
+/** Başka bir alıcının bilgisi girilirse ona iletilecek aydınlatma (Aydınlatma Metni 2.6). */
+export const SHIPPING_RECIPIENT_NOTICE_URL = 'https://influmatch.net/legal?tab=privacy#teslimat'
+export const SHIPPING_RECIPIENT_NOTICE_LABEL = 'Teslimat Aydınlatması'
 export const SHIPPING_ALT_ADDRESS_HINT = 'Ev adresin olmak zorunda değil: iş yeri ya da ürünü teslim alabileceğin başka bir adres de girebilirsin.'
 
 /**
  * Adres girilmeden önce influencer'a gösterilen not (2026-12-07, hukuk görüşü): hangi marka, hangi iş birliği için, ne zamana kadar.
  * Yalnızca sistemin fiili davranışını anlatır (kural 7: politika / hukuki iddia yok).
  */
-export function shippingInfluencerNote(brandName: string, collabTitle: string): string {
+/** Avukat T3.b (2026-12-07) "Bu iş için paylaş" metni; Teslimat Aydınlatması bağlantısı arayüzde ayrıca gösterilir. */
+export function shippingInfluencerNote(brandName: string): string {
   return (
-    `Barter iş birliğinde ürünün gönderileceği adres. Bu adresi yalnızca "${brandName}" markası, "${collabTitle}" iş birliği için görür: ` +
-    'anlaşma özeti iki tarafça onaylandıktan sonra açılır; marka ürünü gönderildi olarak işaretleyince ya da iş birliği tamamlanınca / iptal edilince kapanır. ' +
-    'Diğer kullanıcılar göremez; adres e-posta ve bildirimlerde yer almaz. ' +
-    `"${SHIPPING_SAVE_LABEL}" kutusunu işaretlemezsen adres, ürün gönderildikten ya da iş birliği kapandıktan ${SHIPPING_RETENTION_DAYS} gün sonra silinir.`
+    `Adres "${brandName}" hesabına yalnızca bu iş için, iki taraf anlaşma özetini onayladıktan sonra ve gönderildi kaydına, tamamlanmaya veya iptale kadar gösterilir. ` +
+    `Kendi adresiniz dışında bir teslimat bilgisi girerseniz ilgili kişiye ${SHIPPING_RECIPIENT_NOTICE_LABEL} bağlantısını iletin; ev adresi kullanmanız gerekmez.`
   )
 }
 

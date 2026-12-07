@@ -10,6 +10,7 @@ import { disputeProofUploadAction, disputeProofUrlAction } from '@/app/dashboard
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
 import {
   DISPUTE_NOTE_MAX,
+  DISPUTE_REPORT_NOTE,
   DISPUTE_PROOF_BUCKET,
   DISPUTE_PROOF_MAX_BYTES,
   proofExtension,
@@ -225,6 +226,7 @@ function DisputeCard({ collaborationId, dispute: d }: { collaborationId: string;
             else run({ action: 'dispute_escalate', note })
           }}
         >
+          <p className="text-xs text-ink-faint">{DISPUTE_REPORT_NOTE}</p>
           <Textarea
             rows={3}
             maxLength={form === 'escalate' ? 500 : DISPUTE_NOTE_MAX}

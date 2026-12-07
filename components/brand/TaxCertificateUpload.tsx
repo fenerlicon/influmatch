@@ -1,5 +1,6 @@
 'use client'
 
+import { TAX_UPLOAD_MASK_HINT, TAX_UPLOAD_NOTE } from '@/lib/tax-upload-notes'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
@@ -138,7 +139,12 @@ export default function TaxCertificateUpload({ userId, taxIdVerified, canSubmit,
           </div>
           {!canSubmit && <p className="text-xs text-ink-faint">Önce resmi unvan, vergi numarası, vergi dairesi ve ili kaydedin.</p>}
           <p className="text-[11px] text-ink-faint">
-            Belgeniz yapay zekâ servislerine gönderilmez; kendi uygulamamızda kontrol edilir. Barındırma sağlayıcımızın (Supabase) gizli depolama alanında saklanır, yalnızca siz ve Influmatch ekibi görebilir; dosya karardan 30 gün sonra silinir, doğrulama sonucu kalır.
+            {TAX_UPLOAD_NOTE}{' '}
+            <a href="/legal?tab=privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-[3px]">
+              Aydınlatma Metni
+            </a>
+          </p>
+          <p className="text-[11px] text-ink-faint">{TAX_UPLOAD_MASK_HINT}
           </p>
         </div>
       )}

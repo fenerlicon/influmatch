@@ -9,7 +9,7 @@ import { Text, Button, FilterChip, Segment, TextField } from './ui';
 const SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri', 'KVKK Başvurusu'];
 // Web lib/support.ts KVKK_SUBJECT_HINT ile aynı.
 export const KVKK_SUBJECT_HINT =
-    'Kişisel verilerine ilişkin başvurular için (bilgi alma, düzeltme, silme, itiraz vb.). Başvuru tarihi kaydedilir; yanıt bu talep üzerinden verilir.';
+    'Talebinizi en kısa sürede ve en geç 30 gün içinde yanıtlarız. Başvurunun hesabın sahibi veya yetkili kişi tarafından yapıldığını doğrulamak için gerektiğinde talebinizle sınırlı ek doğrulama isteriz; bu alana parola veya kimlik belgesi yüklemeyin.';
 const PRIORITIES = ['Düşük', 'Orta', 'Acil'];
 
 export default function SupportTicketForm({ onSent }) {

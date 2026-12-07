@@ -1647,7 +1647,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - ✅ ~~**14.8-S3 [ORTA]**~~ (2026-12-07: `tests/shipping.test.ts`: markaya onay öncesi / gönderim sonrası / kapanmış iş birliğinde adres ve telefon dönmüyor, taraf olmayana
   hiçbir şey dönmüyor; `user_contacts` / `collaboration_shipping`'e yalnızca izinli dosyalar dokunuyor. Canlıda iki tablo yetkisiz + politikasız + RLS açık doğrulandı)
   Sunucu tarafı erişim kısıtının otomatik testi yoktu.
-- ✅ ~~**14.8-N1 [KARAR]**~~ (2026-12-07 sahip kararı: telefon zorunlu kalır; SMS doğrulaması ileride, 14.8-N9) Telefon zorunlu mu kalsın?
+- ✅ ~~**14.8-N1 [KARAR]**~~ (2026-12-07 sahip kararı: telefon zorunlu kalır — avukat T3.a ile isteğe bağlı oldu, 14.9-S4; SMS doğrulaması ileride, 14.8-N9) Telefon zorunlu mu kalsın?
 - **14.8-N2** Telefonu gösterme yetkisi bütün admin rolünde (bugün tek admin). Ekip büyürse ayrı yetki (ör. yalnızca belirli hesaplar) eklenmeli.
 - ✅ ~~**14.8-N3 [KARAR]**~~ (2026-12-07 sahip kararı: telefon hesap silinene kadar; barter adresi saklanır, influencer yeniden yazmaz, markaya yalnızca iki taraflı onay
   + süren iş birliği + gönderilene kadar açılır, influencer Ayarlar'dan silebilir (14.8-S7); vergi levhası süresiz, yalnızca yükleyen marka + yönetici görür (14.8-S5);
@@ -1698,6 +1698,39 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.8-N12 [AVUKAT]** Avukat 2. yanıtının kalanları: Supabase / Vercel standart sözleşme + 5 iş günü bildirim (acil), tüketiciye KDV dahil toplam (14.8-N11), cayma /
   ayrı satın alma metni, marka taahhüt metni, Kullanıcı Sözleşmesi md. 4/6/7, 5651 trafik kaydı, saklama takvimi, VERBİS; metinler avukattan.
   3. tur paketi (son 3 cevap): `docs/AVUKAT_PAKETI_3.md`. Teklif "Markayla görüş" düğmesi "Soru sor" oldu (2026-12-07).
+
+### 14.9 Avukat 3. tur cevabı (2026-12-07; metinler aynen yerleştirildi, Claude yasal metin yazmadı)
+- ✅ ~~**14.9-S1 [YÜKSEK]**~~ (2026-12-07) Yasal metinler: Aydınlatma Metni (T2), Kullanıcı Sözleşmesi (S1), yeni sekme İş Birliği ve Takas Koşulları (S2)
+  `app/legal/texts/`. İşletmeci adı / adresi açık repoya yazılmadı: `NEXT_PUBLIC_LEGAL_OPERATOR_NAME`, `NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS` (Vercel; sahip girer).
+  Aydınlatmadaki iki köşeli alan sitede "tamamlanacak" görünür (R2 / destek / yedek ülkeleri; aktarım dayanağı durumu). `LEGAL_CONSENT_VERSION` 2026-12-07.
+- ✅ ~~**14.9-S2 [ORTA]**~~ (2026-12-07, T3.e) Kayıt: tek zorunlu kutu yalnızca Kullanıcı Sözleşmesi; aydınlatma kutusuz bağlantı; Google düğmesinden önce
+  aydınlatma + Google'dan alınan veri notu (web kayıt / giriş / onboarding, mobil kayıt / giriş / onboarding; `components/legal/SignupLegal.tsx`, `mobile-app/components/LegalNotice.js`).
+- ✅ ~~**14.9-S3 [ORTA]**~~ (2026-12-07, T3.d) Yaş: sınır yılda (bu yıl − 18) doğum ayı ve günü de sorulur, saklanmaz; metin "18 yaşımı doldurduğumu beyan ederim.",
+  `AGE_POLICY_VERSION` 2026-12-07.2 (herkes bir kez yeniden onaylar).
+- ✅ ~~**14.9-S4 [ORTA]**~~ (2026-12-07, T3.a) Telefon isteğe bağlı: panel kapısı kapandı (`needsPhone` false), boş kayıt numarayı siler; alan altı notu avukat metni.
+  Birleşik "SMS / arama" pazarlama kutusu kaldırıldı (avukat: kanal başına ayrı kutu + gönderici; 14.9-N11). 14.8-N1 kararı bu yüzden değişti.
+- ✅ ~~**14.9-S5 [ORTA]**~~ (2026-12-07, T3 + S3) Ekran metinleri web + mobil: adres "bu iş için paylaş" + "Teslimat Aydınlatması" bağlantısı, kaydet kutusu;
+  vergi levhası notu + "yüklemeden önce kapatın" uyarısı; KVKK başvuru notu; hesap silme (uygulama içi + girişsiz sayfa); marka taahhüdü (sürüm 2026-12-07, kutu
+  "Marka taahhüdünü okudum ve kabul ediyorum."); anlaşma onayı metni; "Görüşmeyi başlat" açıklaması; anlaşmazlık bildirimi notu; askıya alma bildirimi şablonu; rozet çekincesi.
+- **14.9-N1 [SAHİP, ACİL]** Yurt dışı aktarım (T1): Supabase, Vercel, R2, Resend, Expo, Apify için standart sözleşme (Kurul metni) imza + 5 iş günü içinde
+  Kurum'a bildirim (noter onaylı çeviri; KEP teyitli değilse fiziki evrak). Ek metinleri ve üst yazı avukat cevabında. Avukat imzaya kadar Apify, mobil push,
+  Speed Insights, isteğe bağlı e-postalar, R2'ye yeni yükleme ve yeni Google bağlantısını durdurmayı; Supabase / Vercel için imza ya da taşınmayı söylüyor.
+  **Sahip kararı bekleniyor** (durdurma anahtarları yapılmadı).
+- **14.9-N2 [SAHİP]** Vercel'e `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` ve `NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS` girilip yeniden yayın.
+- **14.9-N3 [SAHİP]** BTK yer sağlayıcı bildirimi (S4) ve ETBİS kaydı (S5) şimdi, gerçek kişi adına; şirkette yeniden.
+- **14.9-N4 [SAHİP]** VERBİS: muafiyet mali ölçütü gerçek kişi / şirket için ayrı belgelenir; envanter ve saklama-imha politikası yine tutulur (T7 a–b).
+- **14.9-N5 [KOD]** Lisans belgesi kapısı (S2 "DEĞİŞTİRİN"): marka kullanımı seçildiyse imzalı lisans belgesi yüklenmeden "Marka içeriği kullanabilir" açılmaz.
+- **14.9-N6 [KOD]** Anlaşma özetine S2 tablosundaki alanlar (taraf kimliği ve temsil, kabul ölçütü, marka yanıt süresi, vergi / belge sorumlusu, vade başlangıcı,
+  ürün lojistiği ve kalıcı / ödünç, lisans başlangıcı, iptal ve teslim sorunu, reklam açıklaması) + sözleşme öncesi ekranda "hizmeti sunan / alan taraf" (S5).
+- **14.9-N7 [KOD]** 5651 trafik günlüğü (S4.1): IP, UTC zaman, işlem; en az 1 yıl, ekle-yalnız, bütünlük değeri + zaman damgası, otomatik imha.
+- **14.9-N8 [KOD]** Bildirim-kaldırma kayıt formu (S4.2) ve kayıt numaralı hak ihlali / şikâyet kanalı (S5).
+- **14.9-N9 [KOD]** Başka alıcının adresi girildiğinde alıcıya aydınlatmanın ulaştığını gösterebilen süreç (T3.b uygulama kararı).
+- **14.9-N10 [AVUKAT T4, YÜKSEK]** Hesap silmede onaylı anlaşma ve uyuşmazlık kanıtının ayrı saklanması, karşı tarafa indirme fırsatı (T7 d). Kısıtlı saklama modeli T4 ile gelecek.
+- **14.9-N11 [SONRA, sahip kararı]** Pazarlama izinleri: e-posta / SMS / arama için üç ayrı, işaretsiz kutu (T3.f); gönderici belli olunca (şirket / haftalık e-postalar).
+  Ayarlardaki "Pazarlama iletileri" e-posta tercihi de o zaman bu metne bağlanır.
+- **14.9-N12 [AVUKAT]** Yazılamayanlar ("devam" ile istenecek): T4 saklama tablosu, T5 başvuru usulü, T6 ihlal planı, S6 reklam / görevler, S7 fikrî mülkiyet,
+  M1–M4 satış / abonelik, M5 İYS, M6 çerez politikası, M7 mağaza beyanları, M8 şirkete geçiş, M9 ek riskler, M10 takvim.
+- **14.9-N13 [ŞİRKET]** Şirkete geçişte sözleşme devri için ayrı onay ekranı (T7 e, TBK 205).
 
 ---
 

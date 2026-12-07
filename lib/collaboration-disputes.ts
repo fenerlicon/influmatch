@@ -32,6 +32,7 @@ import {
   proofExtension,
   type DisputeKind,
   type DisputeStatus,
+  measureNoticeText,
 } from '@/lib/collaboration-trust-shared'
 import { DELIVERABLE_KIND_LABELS, formatTry, type DeliverableKind } from '@/lib/collaboration-workspace-shared'
 
@@ -832,7 +833,12 @@ export async function decideDisputeAsAdmin(
   }
 
   const respondentText: Record<AdminDisputeDecision, string> = {
-    suspend: `"${title}" iş birliğindeki ${DISPUTE_KIND_LABELS[dispute.kind].toLocaleLowerCase('tr-TR')} bildirimi incelendi ve hesabın askıya alındı. Neden: ${note}. Yeni ilan, teklif ve başvuru yapamazsın. Karara bir kez itiraz edebilirsin.`,
+    // Avukat S3.d tedbir bildirimi şablonu.
+    suspend: `${measureNoticeText(
+      `"${title}" iş birliğindeki ${DISPUTE_KIND_LABELS[dispute.kind].toLocaleLowerCase('tr-TR')} bildirimi incelemesi (${note})`,
+      'askıya alma tedbiri (yeni ilan, teklif ve başvuru kapalı)',
+      'Hesap durumu sayfasındaki itiraz bölümü',
+    )}`,
     dismiss: `"${title}" iş birliğindeki bildirim incelendi ve kapatıldı. Not: ${note}`,
     mark_paid: `"${title}" iş birliğindeki ödeme bildirimi ödendi olarak kapatıldı. Not: ${note}`,
   }

@@ -1,3 +1,4 @@
+import { BADGE_DISCLAIMER } from '@/lib/collaboration-trust-shared'
 import BadgeProgressInfo from '@/components/badges/BadgeProgressInfo'
 import BadgeCatalog from '@/components/badges/BadgeCatalog'
 import { PageHeader } from '@/components/ui'
@@ -7,6 +8,8 @@ export default function BadgesOverview({ userRole }: { userRole: 'influencer' | 
   return (
     <div className="grid max-w-5xl gap-5">
       <PageHeader title="Rozetler" description="Rozetler profilinde görünür; hangilerinin gösterileceğini profil düzenlemeden seçersin." />
+
+      <p className="text-[13px] text-ink-faint">{BADGE_DISCLAIMER}</p>
 
       <BadgeProgressInfo userRole={userRole} />
 

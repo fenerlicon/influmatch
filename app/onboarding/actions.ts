@@ -70,13 +70,13 @@ export async function getOwnPhoneAction(): Promise<{ phone: string | null; marke
 }
 
 /** 18 yaş onayı (panel kapısı /onboarding/age; lib/age.ts). Doğum yılı saklanmaz. */
-export async function confirmAgeAction(input: { birthYear: number | string; confirmed: boolean }): Promise<{ success: true } | { success: false; error: string }> {
+export async function confirmAgeAction(input: { birthYear: number | string; birthMonth?: number | string; birthDay?: number | string; confirmed: boolean }): Promise<{ success: true } | { success: false; error: string }> {
   const supabase = createSupabaseServerClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return { success: false, error: 'Oturum açmanız gerekiyor.' }
-  const result = await confirmAgeAs(user.id, { birthYear: input?.birthYear, confirmed: input?.confirmed }, 'web')
+  const result = await confirmAgeAs(user.id, { birthYear: input?.birthYear, birthMonth: input?.birthMonth, birthDay: input?.birthDay, confirmed: input?.confirmed }, 'web')
   if (!result.success) return result
   revalidatePath('/dashboard', 'layout')
   return { success: true }

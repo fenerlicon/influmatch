@@ -2,12 +2,12 @@
 // Influencer girer; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra, iş birliği aktifken ve ürünü "gönderildi"
 // işaretleyene kadar görür (2026-12-07; sunucu: lib/collaboration-shipping.ts).
 import React, { useState } from 'react';
-import { View, Alert } from 'react-native';
+import { View, Alert, Linking } from 'react-native';
 import { MapPin, Truck } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { formatPhone } from '../constants/phone';
 import {
-    SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS, SHIPPING_SAVE_HINT, SHIPPING_SAVE_LABEL,
+    SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS, SHIPPING_SAVE_HINT, SHIPPING_SAVE_LABEL, SHIPPING_RECIPIENT_NOTICE_URL, SHIPPING_RECIPIENT_NOTICE_LABEL,
 } from '../constants/shipping';
 import { Section, Card, Text, Button, TextField, Notice, Sheet, FilterChip } from './ui';
 
@@ -116,7 +116,10 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
             <Sheet visible={!!sheet} onClose={() => (busy ? null : setSheet(null))} title="Teslimat adresi" scroll>
                 {sheet ? (
                     <>
-                        <Text variant="caption" tone="fg3">{SHIPPING_ALT_ADDRESS_HINT}</Text>
+                        <Text variant="caption" tone="fg3">
+                            {SHIPPING_ALT_ADDRESS_HINT}{' '}
+                            <Text variant="caption" weight="medium" tone="gold" onPress={() => Linking.openURL(SHIPPING_RECIPIENT_NOTICE_URL).catch(() => null)}>{SHIPPING_RECIPIENT_NOTICE_LABEL}</Text>
+                        </Text>
                         {field('recipient_name', 'Alıcı adı soyadı', { maxLength: SHIPPING_LIMITS.recipientMax, autoComplete: 'name' })}
                         {field('phone', 'Telefon', { keyboardType: 'phone-pad', placeholder: '0532 123 45 67', maxLength: 20 })}
                         {field('address_line', 'Açık adres', { multiline: true, height: 80, maxLength: SHIPPING_LIMITS.addressMax, placeholder: 'Mahalle, cadde / sokak, no, daire' })}

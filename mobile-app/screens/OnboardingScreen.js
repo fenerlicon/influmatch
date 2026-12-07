@@ -14,7 +14,9 @@ import {
     Screen, StackHeader, BottomBar, Text, Button, TextField, SelectField, OptionSheet, FilterChip, Chip, Notice, Checkbox, colors, ICON_STROKE,
 } from '../components/ui';
 import { readGoogleSignupIntent, clearGoogleSignupIntent } from '../lib/googleAuth';
-import { MARKETING_SMS_LABEL, PHONE_PURPOSE_NOTE, normalizePhone } from '../constants/phone';
+import { PrivacyNotice, TermsCheckbox } from '../components/LegalNotice';
+import { TERMS_REQUIRED_ERROR } from '../constants/consent';
+import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, normalizeOptionalPhone } from '../constants/phone';
 
 // Web'deki seçeneklerle aynı (components/onboarding/InfluencerForm.tsx).
 const CREATOR_TYPES = [
@@ -74,7 +76,6 @@ export default function OnboardingScreen({ navigation }) {
     const [inviteCode, setInviteCode] = useState('');
     // Zorunlu telefon (2026-11-24; yalnızca Influmatch ekibi görür) ve isteğe bağlı pazarlama izni.
     const [phone, setPhone] = useState('');
-    const [marketingSms, setMarketingSms] = useState(false);
 
     useEffect(() => {
         getCurrentUser();
@@ -226,14 +227,14 @@ export default function OnboardingScreen({ navigation }) {
             return;
         }
 
-        const phoneCheck = normalizePhone(phone);
+        const phoneCheck = normalizeOptionalPhone(phone);
         if (phoneCheck.error) {
             showToast(phoneCheck.error, 'info');
             return;
         }
 
         if (needsConsent && !legalConsent) {
-            showToast('Lütfen Kullanım Koşulları ve Gizlilik Politikasını kabul edin.', 'info');
+            showToast(TERMS_REQUIRED_ERROR, 'info');
             return;
         }
 
@@ -252,7 +253,6 @@ export default function OnboardingScreen({ navigation }) {
                     avatarUrl: formData.avatar_url || null,
                     // Kullanıcı adı veya link; sunucu web kurallarıyla doğrulayıp normalize eder.
                     phone,
-                    marketingSms,
                     ...(needsConsent ? { legalConsent, inviteCode: /^[A-Z0-9]{6,12}$/.test(inviteCode) ? inviteCode : null } : {}),
                     socialLinks: {
                         instagram: formData.instagram.trim() || null,
@@ -463,7 +463,7 @@ export default function OnboardingScreen({ navigation }) {
             />
             <View style={{ gap: 12 }}>
                 <TextField
-                    label="Telefon numarası"
+                    label={PHONE_FIELD_LABEL}
                     hint={PHONE_PURPOSE_NOTE}
                     placeholder="0532 123 45 67"
                     keyboardType="phone-pad"
@@ -472,9 +472,6 @@ export default function OnboardingScreen({ navigation }) {
                     onChangeText={setPhone}
                     maxLength={20}
                 />
-                <Checkbox checked={marketingSms} onChange={setMarketingSms}>
-                    <Text variant="small" tone="fg2" style={{ lineHeight: 20 }}>{MARKETING_SMS_LABEL}</Text>
-                </Checkbox>
             </View>
             {needsConsent ? (
                 <View style={{ gap: 12 }}>
@@ -487,14 +484,8 @@ export default function OnboardingScreen({ navigation }) {
                         value={inviteCode}
                         onChangeText={(t) => setInviteCode(t.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 12))}
                     />
-                    <Checkbox checked={legalConsent} onChange={setLegalConsent}>
-                        <Text variant="small" tone="fg2" style={{ lineHeight: 20 }}>
-                            <Text variant="small" weight="medium" tone="gold" onPress={() => Linking.openURL('https://influmatch.net/legal?tab=terms').catch(() => null)}>Kullanım koşulları</Text>
-                            {' '}ve{' '}
-                            <Text variant="small" weight="medium" tone="gold" onPress={() => Linking.openURL('https://influmatch.net/legal?tab=privacy').catch(() => null)}>gizlilik politikasını</Text>
-                            {' '}okudum, kabul ediyorum.
-                        </Text>
-                    </Checkbox>
+                    <TermsCheckbox checked={legalConsent} onChange={setLegalConsent} />
+                    <PrivacyNotice />
                 </View>
             ) : null}
         </Screen>

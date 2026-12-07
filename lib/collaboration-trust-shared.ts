@@ -9,16 +9,27 @@
 // - Anlaşmazlık: bildirimden sonra karşı tarafın 7 günü var; kanıt yoksa hesap incelemeye alınır, son kararı admin verir.
 
 /** Taahhüt metni sürümü. Metin değişirse sürüm de değişir ve markalar yeniden onaylar. */
-export const COMMITMENT_VERSION = '2026-11-23'
+export const COMMITMENT_VERSION = '2026-12-07'
 
 /** Avukat kontrolü bekliyor (docs/SYSTEM_MAP.md 15). Metin kullanıcı kararıyla aynen yazıldı. */
 export const COMMITMENT_TEXT =
-  'Bu iş birliğinin tüm yazışma, onay ve teslim kayıtları saklanır. Ödeme yapılmazsa influencer bu kayıtları yasal süreçte kullanabilir; ödeme yapmayan markaların hesabı askıya alınır.'
+  'Onayladığım iş birliklerindeki ödeme, gönderim ve diğer yükümlülükleri kararlaştırılan koşullarda yerine getireceğimi kabul ederim. Onaylı kayıtları erişilebilirken indirebileceğimi, Influmatch’in ödeme garantisi vermediğini ve ihlal bildiriminde gerekçeli, itiraza açık hesap tedbiri uygulayabileceğini biliyorum.'
 
 /** Anlaşma özeti ve ödeme bölümündeki kısa hali (aynı uyarı). */
-export const COMMITMENT_SHORT = 'Yazışma, onay ve teslim kayıtları saklanır; ödeme yapmayan markaların hesabı askıya alınır.'
+export const COMMITMENT_SHORT = 'Influmatch ödeme garantisi vermez; ihlal bildiriminde gerekçeli, itiraza açık hesap tedbiri uygulayabilir.'
 
-export const COMMITMENT_CHECKBOX_LABEL = 'Okudum, kabul ediyorum.'
+export const COMMITMENT_CHECKBOX_LABEL = 'Marka taahhüdünü okudum ve kabul ediyorum.'
+
+// Avukat S3 (2026-12-07) ekran metinleri.
+export const DISPUTE_REPORT_NOTE =
+  'Bu bildirim, Influmatch’in platform kuralları bakımından inceleme yapmasını sağlar; alacak veya teslim uyuşmazlığınızı hukuken karara bağlamaz. Yalnızca ilgili kanıtları ekleyin ve gerekli kayıtları kendi kullanımınız için indirin.'
+export const BADGE_DISCLAIMER =
+  'Mavi tik ve Zamanında Ödeme dâhil rozetler, doğrulama kurallarını veya geçmiş platform kayıtlarını yansıtır; kimlik, ödeme veya performans garantisi vermez.'
+
+/** Hesap tedbiri bildirimi (avukat S3.d şablonu). */
+export function measureNoticeText(reason: string, measure: string, appealChannel: string): string {
+  return `${reason} nedeniyle hesabınıza ${measure} uygulanmıştır; ${appealChannel} üzerinden insan incelemesi isteyebilirsiniz. Bu karar, taraflar arasındaki borç veya teslim uyuşmazlığını hükme bağlamaz.`
+}
 
 /** Sunucunun taahhüt eksikken döndürdüğü hata; web ve mobil bu metni görünce taahhüt penceresini açar. */
 export const COMMITMENT_REQUIRED_ERROR = 'Devam etmeden önce iş birliği taahhüdünü onaylaman gerekiyor.'

@@ -1,15 +1,21 @@
 // Güvenli iş birliği (2026-11-23). Web'deki lib/collaboration-trust-shared.ts ile aynı tutulmalı
 // (tests/mobile-parity.test.ts denetler). Kurallar sunucuda; burada yalnızca ekran metinleri ve sınırlar.
 
-export const COMMITMENT_VERSION = '2026-11-23';
+export const COMMITMENT_VERSION = '2026-12-07';
 
 // Avukat kontrolü bekliyor (docs/SYSTEM_MAP.md 15).
 export const COMMITMENT_TEXT =
-    'Bu iş birliğinin tüm yazışma, onay ve teslim kayıtları saklanır. Ödeme yapılmazsa influencer bu kayıtları yasal süreçte kullanabilir; ödeme yapmayan markaların hesabı askıya alınır.';
+    'Onayladığım iş birliklerindeki ödeme, gönderim ve diğer yükümlülükleri kararlaştırılan koşullarda yerine getireceğimi kabul ederim. Onaylı kayıtları erişilebilirken indirebileceğimi, Influmatch’in ödeme garantisi vermediğini ve ihlal bildiriminde gerekçeli, itiraza açık hesap tedbiri uygulayabileceğini biliyorum.';
 
-export const COMMITMENT_SHORT = 'Yazışma, onay ve teslim kayıtları saklanır; ödeme yapmayan markaların hesabı askıya alınır.';
+export const COMMITMENT_SHORT = 'Influmatch ödeme garantisi vermez; ihlal bildiriminde gerekçeli, itiraza açık hesap tedbiri uygulayabilir.';
 
-export const COMMITMENT_CHECKBOX_LABEL = 'Okudum, kabul ediyorum.';
+export const COMMITMENT_CHECKBOX_LABEL = 'Marka taahhüdünü okudum ve kabul ediyorum.';
+
+// Avukat S3 (2026-12-07) ekran metinleri.
+export const DISPUTE_REPORT_NOTE =
+    'Bu bildirim, Influmatch’in platform kuralları bakımından inceleme yapmasını sağlar; alacak veya teslim uyuşmazlığınızı hukuken karara bağlamaz. Yalnızca ilgili kanıtları ekleyin ve gerekli kayıtları kendi kullanımınız için indirin.';
+export const BADGE_DISCLAIMER =
+    'Mavi tik ve Zamanında Ödeme dâhil rozetler, doğrulama kurallarını veya geçmiş platform kayıtlarını yansıtır; kimlik, ödeme veya performans garantisi vermez.';
 
 /** Sunucunun taahhüt eksikken döndürdüğü hata; bu metin gelince taahhüt penceresi açılır. */
 export const COMMITMENT_REQUIRED_ERROR = 'Devam etmeden önce iş birliği taahhüdünü onaylaman gerekiyor.';

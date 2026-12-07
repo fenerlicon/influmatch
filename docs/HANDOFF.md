@@ -16,6 +16,9 @@
   3. tur (avukatın 2. yanıtı + sahip seçimleri): teklif "Görüşmeyi başlat" / "Görüşülüyor", onaylı anlaşma sürümü indirilir, e-posta paylaşımı kalktı (14.8-S8);
   lisans alanları (S9); vergi levhası dosyası 30 gün sonra silinir (S10); adres "kaydet" kutusu + 30 gün (S11); KVKK başvuru türü (S12); silmeden önce kayıt indirme (S13);
   girişsiz `/hesap-silme` (S14). Şema `20261207000040` canlıda. Kalan avukat/sahip işleri 14.8-N12.
+  4. tur (avukatın 3. tur cevabı, SYSTEM_MAP 14.9): Aydınlatma, Kullanıcı Sözleşmesi, İş Birliği ve Takas Koşulları `/legal`'e aynen yerleşti (işletmeci adı /
+  adresi Vercel ortam değişkeninden, repoda yok); kayıt tek sözleşme kutusu; yaş sınır yılda ay + gün; telefon isteğe bağlı; ekran metinleri. Acil sahip işi:
+  yurt dışı aktarım standart sözleşmeleri + bildirim (14.9-N1). Kod işleri 14.9-N5…N9; avukattan kalanlar "devam" ile (14.9-N12).
 
 - **Eksik profilin otomatik reddi (2026-11-29, `claude/auto-reject-incomplete`):** 14 gün içinde fotoğraf / logo + sosyal medya eklemeyen
   bekleyen hesaplar saatlik görevde neden + itiraz hakkıyla reddedilir (SYSTEM_MAP 1.8-N1). Telefon numarası erişimi aynı gün denetlendi:

@@ -24,9 +24,9 @@ import { escapeHtml, renderCollaborationRecordHtml, type CollaborationRecord } f
 const day = (iso: string, plusDays = 0, hour = 9) => new Date(Date.parse(`${iso}T00:00:00Z`) + plusDays * 86_400_000 + hour * 3_600_000)
 
 describe('taahhüt metni', () => {
-  it('kullanıcının verdiği metinle aynı', () => {
+  it('avukatın verdiği metinle aynı (S3.c)', () => {
     expect(COMMITMENT_TEXT).toBe(
-      'Bu iş birliğinin tüm yazışma, onay ve teslim kayıtları saklanır. Ödeme yapılmazsa influencer bu kayıtları yasal süreçte kullanabilir; ödeme yapmayan markaların hesabı askıya alınır.',
+      'Onayladığım iş birliklerindeki ödeme, gönderim ve diğer yükümlülükleri kararlaştırılan koşullarda yerine getireceğimi kabul ederim. Onaylı kayıtları erişilebilirken indirebileceğimi, Influmatch’in ödeme garantisi vermediğini ve ihlal bildiriminde gerekçeli, itiraza açık hesap tedbiri uygulayabileceğini biliyorum.',
     )
   })
 })

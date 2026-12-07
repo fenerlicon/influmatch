@@ -1,5 +1,6 @@
 'use client'
 
+import { DELETE_ACCOUNT_NOTICE } from '@/lib/account-deletion-notes'
 import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { deleteAccount } from '@/app/dashboard/influencer/settings/actions'
@@ -83,11 +84,8 @@ export default function DeleteAccountModal({ isOpen, onClose }: DeleteAccountMod
       }
     >
       <form id="delete-account" onSubmit={handleSubmit} className="grid gap-4">
-        <ul className="grid gap-1 text-[13px] text-ink-muted">
-          <li>• Tüm verileriniz kalıcı olarak silinecektir.</li>
-          <li>• Profiliniz artık görüntülenemeyecektir.</li>
-          <li>• Aktif Spotlight üyeliğiniz varsa hesabınızla birlikte sona erer.</li>
-        </ul>
+        <p className="text-[13px] leading-relaxed text-ink-muted">{DELETE_ACCOUNT_NOTICE}</p>
+        <p className="text-[13px] text-ink-muted">Aktif Spotlight üyeliğiniz varsa hesabınızla birlikte sona erer.</p>
         {preview && preview.openDisputes > 0 && (
           <Notice tone="danger">
             {preview.openDisputes} açık anlaşmazlığınız var. Hesabı silerseniz bu bildirimleri platform üzerinden takip edemezsiniz.

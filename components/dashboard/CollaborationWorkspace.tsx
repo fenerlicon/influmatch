@@ -17,6 +17,7 @@ import { AUTO_COMPLETE_DAYS, COLLABORATION_STATUS_LABELS, type CollaborationActi
 import {
   AGREEMENT_LIMITS,
   AGREEMENT_SUMMARY_NOTE,
+  agreementConfirmText,
   DELIVERABLE_KIND_LABELS,
   DELIVERABLE_KINDS,
   DELIVERABLE_STATUS_LABELS,
@@ -619,6 +620,7 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
                   </div>
                   <p className="text-xs text-ink-faint">{AGREEMENT_SUMMARY_NOTE}</p>
                   {trust.enabled && <p className="text-xs text-ink-muted">{COMMITMENT_SHORT}</p>}
+                  {permissions.canConfirmAgreement && <p className="text-xs text-ink-muted">{agreementConfirmText(otherName)}</p>}
                   {(permissions.canConfirmAgreement || permissions.canEditAgreement) && (
                     <div className="flex flex-wrap gap-2">
                       {permissions.canConfirmAgreement && (

@@ -29,6 +29,14 @@ export const PAYMENT_TYPE_LABELS: Record<AgreementPaymentType, string> = {
 }
 
 /** Anlaşma özetinin altındaki tek nötr satır. Hukuki şablon metni avukattan gelecek; buraya yazılmaz. */
+/** Avukat S3.a: "Özeti onayla" yanındaki onay metni. */
+export function agreementConfirmText(counterparty: string): string {
+  return `Bu sürümü onaylıyorum. İki taraf aynı sürümü onayladığında, özetteki iş birliği şartları ${counterparty} ile aramızda bağlayıcı olur; değişiklikler yeni onay gerektirir.`
+}
+
+/** Avukat S3.b: "Görüşmeyi başlat" açıklaması. */
+export const START_CONVERSATION_NOTE = 'Bu işlem yalnızca uygulama içi görüşmeyi açar; bir iş birliği veya ödeme yükümlülüğü doğurmaz.'
+
 export const AGREEMENT_SUMMARY_NOTE =
   'Bu özet iki tarafın uygulamada onayladığı bilgileri gösterir. İki taraf onaylayınca kesinleşir; onaylanan sürümü indirebilirsiniz.'
 

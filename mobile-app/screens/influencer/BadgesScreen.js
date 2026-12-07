@@ -4,6 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Award, Lock } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { influencerBadges, brandBadges, badgeRequirement } from '../../constants/badges';
+import { BADGE_DISCLAIMER } from '../../constants/trust';
 import {
     Screen, StackHeader, Section, Text, Card, ListGroup, ListRow, IconBox, Chip, ProgressBar, colors, ICON_STROKE,
 } from '../../components/ui';
@@ -53,6 +54,7 @@ export default function BadgesScreen({ navigation }) {
             onRefresh={() => { setRefreshing(true); fetchData(); }}
             header={<StackHeader title="Rozetler" onBack={() => navigation.goBack()} />}
         >
+            <Text variant="caption" tone="fg3">{BADGE_DISCLAIMER}</Text>
             <Card style={{ gap: 10 }}>
                 <View className="flex-row items-center" style={{ gap: 12 }}>
                     <IconBox icon={Award} tone="gold" size={40} />

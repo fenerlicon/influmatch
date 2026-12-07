@@ -3,7 +3,7 @@ import { View, ActivityIndicator, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Mail, Handshake, MessageCircle, Bell } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
-import { reliabilityText } from '../constants/collaborationWorkspace';
+import { reliabilityText, START_CONVERSATION_NOTE } from '../constants/collaborationWorkspace';
 import { COLLAB_STAGE_SHORT } from '../constants/collaborations';
 import CampaignBrief from '../components/CampaignBrief';
 import { formatTRY, formatDate, timeAgo } from '../lib/format';
@@ -256,6 +256,7 @@ export default function JobsScreen({ navigation, route }) {
                     <Text weight="semibold" style={{ fontSize: 18 }}>{offer.budget == null ? 'Belirtilmedi' : formatTRY(offer.budget)}</Text>
                 </View>
                 <Button title="Görüşmeyi başlat" onPress={() => respond(offer, 'accepted')} loading={busy === `${offer.id}:accepted`} disabled={!!busy} block />
+                <Text variant="caption" tone="fg3">{START_CONVERSATION_NOTE}</Text>
                 <View className="flex-row" style={{ gap: 8 }}>
                     <View className="flex-1"><Button title="Soru sor" variant="secondary" size="md" onPress={() => respond(offer, 'hold')} loading={busy === `${offer.id}:hold`} disabled={!!busy} block /></View>
                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(offer)} loading={busy === `${offer.id}:rejected`} disabled={!!busy} block /></View>
@@ -453,6 +454,7 @@ export default function JobsScreen({ navigation, route }) {
                         {!isBrand && sel.status === 'pending' ? (
                             <>
                                 <Button title="Görüşmeyi başlat" onPress={() => respond(sel, 'accepted')} loading={busy === `${sel.id}:accepted`} disabled={!!busy} block />
+                                <Text variant="caption" tone="fg3">{START_CONVERSATION_NOTE}</Text>
                                 <View className="flex-row" style={{ gap: 8 }}>
                                     <View className="flex-1"><Button title="Soru sor" variant="secondary" size="md" onPress={() => respond(sel, 'hold')} loading={busy === `${sel.id}:hold`} disabled={!!busy} block /></View>
                                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(sel)} disabled={!!busy} block /></View>

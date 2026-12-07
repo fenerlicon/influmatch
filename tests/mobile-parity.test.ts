@@ -49,11 +49,12 @@ describe('web ↔ mobil sabitleri', () => {
     expect(mobileShipping.SHIPPING_SAVE_LABEL).toBe(webShipping.SHIPPING_SAVE_LABEL)
     expect(mobileShipping.SHIPPING_SAVE_HINT).toBe(webShipping.SHIPPING_SAVE_HINT)
     expect(mobileShipping.SHIPPING_RETENTION_DAYS).toBe(webShipping.SHIPPING_RETENTION_DAYS)
-    expect(mobileShipping.shippingInfluencerNote('Marka', 'İş')).toBe(webShipping.shippingInfluencerNote('Marka', 'İş'))
+    expect(mobileShipping.shippingInfluencerNote('Marka')).toBe(webShipping.shippingInfluencerNote('Marka'))
+    expect(mobileShipping.SHIPPING_RECIPIENT_NOTICE_URL).toBe(webShipping.SHIPPING_RECIPIENT_NOTICE_URL)
   })
 
   it('telefon numarası', () => {
-    for (const key of ['PHONE_REQUIRED_ERROR', 'PHONE_INVALID_ERROR', 'PHONE_PURPOSE_NOTE', 'MARKETING_SMS_LABEL'] as const) {
+    for (const key of ['PHONE_REQUIRED_ERROR', 'PHONE_INVALID_ERROR', 'PHONE_PURPOSE_NOTE', 'PHONE_FIELD_LABEL'] as const) {
       expect((mobilePhone as Record<string, unknown>)[key], key).toBe(webPhone[key])
     }
     for (const v of ['0532 123 45 67', '5321234567', '+90 (532) 123-45-67', '00905321234567', '+44 20 7946 0958', '0123', '', 'abc', '+90 012 345 67 89']) {
@@ -82,6 +83,8 @@ describe('web ↔ mobil sabitleri', () => {
     expect(mobileWorkspace.DELIVERABLE_KIND_LABELS).toEqual(webWorkspace.DELIVERABLE_KIND_LABELS)
     expect(mobileWorkspace.PAYMENT_TYPE_LABELS).toEqual(webWorkspace.PAYMENT_TYPE_LABELS)
     expect(mobileWorkspace.AGREEMENT_SUMMARY_NOTE).toBe(webWorkspace.AGREEMENT_SUMMARY_NOTE)
+    expect(mobileWorkspace.START_CONVERSATION_NOTE).toBe(webWorkspace.START_CONVERSATION_NOTE)
+    expect(mobileWorkspace.agreementConfirmText('X')).toBe(webWorkspace.agreementConfirmText('X'))
     const statusLabels = Object.fromEntries(Object.entries(mobileWorkspace.DELIVERABLE_STATUS).map(([k, v]) => [k, (v as { label: string }).label]))
     expect(statusLabels).toEqual(webWorkspace.DELIVERABLE_STATUS_LABELS)
     for (const [key, value] of Object.entries(mobileWorkspace.AGREEMENT_LIMITS)) {
@@ -126,6 +129,9 @@ describe('web ↔ mobil sabitleri', () => {
   it('KVKK rıza sürümü ve veri indirme sınırı', () => {
     expect(mobileConsent.LEGAL_CONSENT_VERSION).toBe(webConsent.LEGAL_CONSENT_VERSION)
     expect(mobileConsent.DATA_EXPORT_COOLDOWN_MINUTES).toBe(webConsent.DATA_EXPORT_COOLDOWN_MINUTES)
+    for (const key of ['TERMS_LINK_TEXT', 'TERMS_LABEL_AFTER', 'PRIVACY_NOTICE_BEFORE', 'PRIVACY_LINK_TEXT', 'PRIVACY_NOTICE_AFTER', 'GOOGLE_DATA_NOTICE', 'TERMS_REQUIRED_ERROR'] as const) {
+      expect((mobileConsent as Record<string, unknown>)[key], key).toBe(webConsent[key])
+    }
   })
 
   it('güvenli iş birliği', () => {
@@ -134,6 +140,8 @@ describe('web ↔ mobil sabitleri', () => {
     expect(mobileTrust.COMMITMENT_SHORT).toBe(webTrust.COMMITMENT_SHORT)
     expect(mobileTrust.COMMITMENT_CHECKBOX_LABEL).toBe(webTrust.COMMITMENT_CHECKBOX_LABEL)
     expect(mobileTrust.COMMITMENT_REQUIRED_ERROR).toBe(webTrust.COMMITMENT_REQUIRED_ERROR)
+    expect(mobileTrust.DISPUTE_REPORT_NOTE).toBe(webTrust.DISPUTE_REPORT_NOTE)
+    expect(mobileTrust.BADGE_DISCLAIMER).toBe(webTrust.BADGE_DISCLAIMER)
     expect(mobileTrust.DISPUTE_RESPONSE_DAYS).toBe(webTrust.DISPUTE_RESPONSE_DAYS)
     expect(mobileTrust.PAYMENT_CONFIRM_HOURS).toBe(webTrust.PAYMENT_CONFIRM_HOURS)
     expect(mobileTrust.DISPUTE_PROOF_BUCKET).toBe(webTrust.DISPUTE_PROOF_BUCKET)
@@ -154,5 +162,19 @@ describe('web ↔ mobil sabitleri', () => {
 
   it('influencer kategorileri', () => {
     expect(MOBILE_INFLUENCER_CATEGORIES).toEqual(INFLUENCER_CATEGORIES)
+  })
+})
+
+describe('avukat ekran metinleri (2026-12-07)', () => {
+  it('vergi levhası notları aynı', async () => {
+    const web = await import('@/lib/tax-upload-notes')
+    const mobile = await import('@/mobile-app/constants/taxUploadNotes.js')
+    expect(mobile.TAX_UPLOAD_NOTE).toBe(web.TAX_UPLOAD_NOTE)
+    expect(mobile.TAX_UPLOAD_MASK_HINT).toBe(web.TAX_UPLOAD_MASK_HINT)
+  })
+  it('hesap silme notu aynı', async () => {
+    const web = await import('@/lib/account-deletion-notes')
+    const mobile = await import('@/mobile-app/constants/accountDeletion.js')
+    expect(mobile.DELETE_ACCOUNT_NOTICE).toBe(web.DELETE_ACCOUNT_NOTICE)
   })
 })

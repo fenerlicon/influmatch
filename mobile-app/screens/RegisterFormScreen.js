@@ -4,7 +4,8 @@ import { Mail, Lock, User, Briefcase, Eye, EyeOff } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { CustomToast } from '../components/CustomToast';
 import { getTurkishErrorMessage } from '../lib/errorUtils';
-import { LEGAL_CONSENT_VERSION } from '../constants/consent';
+import { LEGAL_CONSENT_VERSION, TERMS_REQUIRED_ERROR } from '../constants/consent';
+import { PrivacyNotice, TermsCheckbox } from '../components/LegalNotice';
 import { GOOGLE_AUTH_ENABLED, signInWithGoogle, saveGoogleSignupIntent } from '../lib/googleAuth';
 import { resolveHomeRoute } from '../lib/routing';
 import { Screen, StackHeader, BottomBar, Text, Button, TextField, Checkbox, colors } from '../components/ui';
@@ -50,9 +51,6 @@ export default function RegisterFormScreen({ route, navigation }) {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
-    const openLink = (url) => {
-        Linking.openURL(url).catch(err => console.error("Could not load page", err));
-    };
 
     async function handleRegister() {
         if (!formData.fullName || !formData.email || !formData.password || !formData.confirmPassword) {
@@ -66,7 +64,7 @@ export default function RegisterFormScreen({ route, navigation }) {
         }
 
         if (!formData.isAgreed) {
-            showToast('Lütfen Kullanım Koşulları ve Gizlilik Politikasını kabul edin.', 'info');
+            showToast(TERMS_REQUIRED_ERROR, 'info');
             return;
         }
 
@@ -140,6 +138,7 @@ export default function RegisterFormScreen({ route, navigation }) {
             {/* Google ile kayıt yalnızca influencer / UGC (markalar kurumsal e-postayla). Onay ve davet kodu onboarding'de. */}
             {GOOGLE_AUTH_ENABLED && role !== 'brand' ? (
                 <View style={{ gap: 10 }}>
+                    <PrivacyNotice google />
                     <Button title="Google ile kaydol" variant="secondary" loading={googleLoading} disabled={loading} onPress={registerWithGoogle} block />
                     <Text variant="caption" tone="fg3" style={{ textAlign: 'center' }}>ya da e-postayla</Text>
                 </View>
@@ -196,14 +195,8 @@ export default function RegisterFormScreen({ route, navigation }) {
                 onChangeText={(t) => updateField('inviteCode', t.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 12))}
             />
 
-            <Checkbox checked={formData.isAgreed} onChange={(v) => updateField('isAgreed', v)}>
-                <Text variant="small" tone="fg2" style={{ lineHeight: 20 }}>
-                    <Text variant="small" weight="medium" tone="gold" onPress={() => openLink('https://influmatch.net/legal?tab=terms')}>Kullanım koşulları</Text>
-                    {' '}ve{' '}
-                    <Text variant="small" weight="medium" tone="gold" onPress={() => openLink('https://influmatch.net/legal?tab=privacy')}>gizlilik politikasını</Text>
-                    {' '}okudum, kabul ediyorum.
-                </Text>
-            </Checkbox>
+            <TermsCheckbox checked={formData.isAgreed} onChange={(v) => updateField('isAgreed', v)} />
+            {!(GOOGLE_AUTH_ENABLED && role !== 'brand') ? <PrivacyNotice /> : null}
 
             <Text variant="small" tone="fg2" style={{ textAlign: 'center' }} className="mt-1">
                 Zaten hesabın var mı?{' '}
