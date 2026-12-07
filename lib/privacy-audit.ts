@@ -13,6 +13,7 @@ export type PrivacyAuditAction =
   | 'collab_record_export'
   | 'payment_proof_view'
   | 'contact_view'
+  | 'own_tax_document_view'
 
 export async function logPrivacyAccess(
   admin: SupabaseClient | null,

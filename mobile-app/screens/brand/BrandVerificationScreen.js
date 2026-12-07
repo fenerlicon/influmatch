@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react';
-import { View, Alert, ActivityIndicator } from 'react-native';
+import { View, Alert, ActivityIndicator, Linking } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import { decode } from 'base64-arraybuffer';
-import { Building2, FileText, Mail, MapPin, CircleCheck, Clock, XCircle, AlertCircle, Upload, Image as ImageIcon } from 'lucide-react-native';
+import { Building2, FileText, Mail, MapPin, CircleCheck, Clock, XCircle, AlertCircle, Upload, Image as ImageIcon, Eye } from 'lucide-react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { supabase } from '../../lib/supabase';
 import { apiRequest } from '../../lib/api';
@@ -114,6 +114,15 @@ export default function BrandVerificationScreen({ navigation }) {
     };
 
     // Kovaya doğrudan yükleme kapalı: sunucu günlük sınırı kontrol edip imzalı yükleme adresi verir (web ile aynı).
+    // Kendi yüklediği son vergi levhası (2026-12-07; 10 dk imzalı bağlantı, sunucuda günlüklü).
+    const viewOwnDocument = async () => {
+        setBusy('view');
+        const result = await apiRequest('brand-verification', { method: 'POST', body: { action: 'view-document' } }).catch(() => null);
+        setBusy(null);
+        if (!result?.url) return Alert.alert('Açılamadı', result?.error || 'Tekrar dene.');
+        Linking.openURL(result.url).catch(() => null);
+    };
+
     const uploadTaxDocument = async (bytes, extension, contentType) => {
         const upload = await apiRequest('brand-verification', { method: 'POST', body: { action: 'upload-url', extension } });
         if (upload.error || !upload.path || !upload.token) throw new Error(upload.error || 'Belge yüklenemedi. Lütfen tekrar deneyin.');
@@ -305,6 +314,13 @@ export default function BrandVerificationScreen({ navigation }) {
                         <Text variant="caption" tone="fg3">
                             Belgeniz sadece Influmatch sunucularında kontrol edilir; yapay zeka servislerine veya üçüncü taraflara gönderilmez. İnceleme için güvenli bir alanda saklanır.
                         </Text>
+                    </>
+                ) : null}
+
+                {latest ? (
+                    <>
+                        <Button title="Yüklediğim belgeyi görüntüle" icon={Eye} variant="secondary" size="sm" loading={busy === 'view'} disabled={!!busy} onPress={viewOwnDocument} />
+                        <Text variant="caption" tone="fg3">Belgenizi yalnızca siz ve Influmatch ekibi görebilir; diğer kullanıcılar göremez.</Text>
                     </>
                 ) : null}
             </Card>

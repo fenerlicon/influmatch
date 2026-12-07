@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createTaxUploadUrlAs, submitTaxCertificateAs, type TaxSubmitResult, type TaxUploadUrlResult } from '@/lib/brand-verification'
+import { createTaxUploadUrlAs, ownTaxDocumentUrlAs, submitTaxCertificateAs, type TaxSubmitResult, type TaxUploadUrlResult } from '@/lib/brand-verification'
 
 /**
  * Vergi levhası için imzalı yükleme adresi ister (günlük sınır ve ön koşullar burada kontrol edilir).
@@ -43,4 +43,16 @@ export async function submitTaxCertificate(filePath: string): Promise<TaxSubmitR
     revalidatePath('/admin')
   }
   return result
+}
+
+/** Marka kendi yüklediği vergi levhasını açar (10 dk imzalı bağlantı, günlüklü). */
+export async function viewOwnTaxDocument(): Promise<{ success: true; url: string } | { success: false; error: string }> {
+  const supabase = createSupabaseServerClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { success: false, error: 'Oturum açmanız gerekiyor.' }
+  const admin = createSupabaseAdminClient()
+  if (!admin) return { success: false, error: 'Sistem yapılandırma hatası.' }
+  return ownTaxDocumentUrlAs(admin, user.id)
 }

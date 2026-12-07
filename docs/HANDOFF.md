@@ -10,6 +10,9 @@
   SYSTEM_MAP 14.8. Yapılan: barter adresi markaya yalnızca iş birliği aktifken ve "Ürünü gönderdim"e kadar açık (sunucuda), adres girilmeden önce marka + iş birliği
   adıyla açıklama, adres / telefonun markaya ve ilgisiz hesaba dönmediğini sınayan testler. `shipped_at` canlıda. Karar bekleyen: telefon zorunlu mu (14.8-N1),
   saklama süreleri (14.8-N3), okundu bilgisi ayarı (14.8-N6), yaş (14.6-N9). Yurt dışı aktarım dayanağı sahibin + avukatın acil işi.
+  2. tur (aynı gün, sahip kararları): telefon zorunlu kalır, **SMS doğrulaması yapılacaklarda** (14.8-N9); kayıtlı adres tek tıkla paylaşılır + Ayarlar'dan silinir (14.8-S7);
+  vergi levhası süresiz, marka kendi belgesini açabilir (14.8-S5); **18 yaş kapısı** web + mobil (14.8-S6); okundu ayarı eklenmedi. Hata: yönetici telefon görüntüleme
+  günlüğü kısıt yüzünden yazılmıyordu, düzeltildi (14.8-S4). Avukata 4 mesaj: `docs/AVUKAT_PAKETI.md`.
 
 - **Eksik profilin otomatik reddi (2026-11-29, `claude/auto-reject-incomplete`):** 14 gün içinde fotoğraf / logo + sosyal medya eklemeyen
   bekleyen hesaplar saatlik görevde neden + itiraz hakkıyla reddedilir (SYSTEM_MAP 1.8-N1). Telefon numarası erişimi aynı gün denetlendi:
@@ -202,6 +205,8 @@
    oturum haritayı günceller, ilk erişimli oturum `scripts/tracker_sync.py` ile eşitler.
 6. **Kuyruğun en sonu:** bölüm 8 ("ne kaldı" sorulunca hatırlat).
 7. Kullanıcı daha sonra **strateji** konuşmak istiyor.
+8. **SMS doğrulaması** (14.8-N9): sağlayıcı seçilince telefon kodla doğrulanır.
+9. **Avukat paketi** (`docs/AVUKAT_PAKETI.md`): gelen metinler `app/legal/page.tsx`'e.
 
 ## 3. Kullanıcının verdiği kararlar (kronolojik, 6–7 Ekim 2026)
 

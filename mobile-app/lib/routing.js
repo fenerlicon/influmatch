@@ -3,9 +3,12 @@ import { apiRequest } from './api';
 
 // Zorunlu telefon (2026-11-24): numarası olmayan influencer / marka bir kez PhoneGate ekranına gider. Tablo istemciye kapalı;
 // durum web sunucusundan okunur. Okunamazsa kapı uygulanmaz (web ile aynı).
+// 18 yaş onayı (2026-12-07): telefondan sonra, bir kez AgeGate ekranı (web /onboarding/age ile aynı).
 async function phoneRoute(fallback) {
     const r = await apiRequest('contact').catch(() => null);
-    return r?.success && r.required ? 'PhoneGate' : fallback;
+    if (r?.success && r.required) return 'PhoneGate';
+    const age = await apiRequest('age').catch(() => null);
+    return age?.success && age.required ? 'AgeGate' : fallback;
 }
 
 // Girişten sonra kullanıcının gideceği ekran. Web ile aynı kurallar (app/dashboard/layout.tsx):

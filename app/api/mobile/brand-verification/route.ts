@@ -1,6 +1,6 @@
 import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createTaxUploadUrlAs, loadBrandVerificationState, saveBrandIdentityAs, submitTaxCertificateAs } from '@/lib/brand-verification'
+import { createTaxUploadUrlAs, loadBrandVerificationState, ownTaxDocumentUrlAs, saveBrandIdentityAs, submitTaxCertificateAs } from '@/lib/brand-verification'
 import { saveCorporateEmail, sendCorporateEmailCode, verifyCorporateEmailCode } from '@/lib/corporate-email-verification'
 
 export const dynamic = 'force-dynamic'
@@ -27,6 +27,7 @@ export async function GET(request: Request) {
  * - email: { email }   (kaydeder ve kod gönderir)
  * - resend: {}
  * - confirm: { code }
+ * - view-document: {}  (kendi son vergi levhası: 10 dk imzalı { url }, günlüklü)
  */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
@@ -57,6 +58,9 @@ export async function POST(request: Request) {
       }
       case 'resend':
         result = await sendCorporateEmailCode(admin, userId)
+        break
+      case 'view-document':
+        result = await ownTaxDocumentUrlAs(admin, userId)
         break
       case 'confirm':
         result = await verifyCorporateEmailCode(admin, userId, String(body.code ?? ''))

@@ -44,6 +44,15 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
         onSaved?.();
     };
 
+    // Kayıtlı adresi tek dokunuşla bu iş birliği için paylaş (2026-12-07).
+    const shareSuggested = async () => {
+        setBusy(true);
+        const result = await apiRequest(`collaborations/${collaborationId}/shipping`, { method: 'POST', body: shipping.address });
+        setBusy(false);
+        if (!result?.success) return Alert.alert('Kaydedilemedi', result?.error || 'Tekrar dene.');
+        onSaved?.();
+    };
+
     const markShipped = () => {
         Alert.alert('Ürünü gönderdim', 'İşaretleyince teslimat adresi size artık görünmez.', [
             { text: 'Vazgeç', style: 'cancel' },
@@ -87,8 +96,15 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
                         {shippedLabel ? <Text variant="caption" tone="fg3">Marka ürünü {shippedLabel} tarihinde gönderdi; adres markaya artık görünmüyor. Yeniden gönderim gerekirse adresi düzenleyip kaydet.</Text> : null}
                         {shipping.canEdit ? <Button title="Düzenle" variant="secondary" size="sm" onPress={open} /> : null}
                     </>
+                ) : shipping.canEdit && shipping.suggested && shipping.address ? (
+                    <>
+                        <Text variant="caption" tone="fg3">Kayıtlı adresin. Bu iş birliği için paylaşmak üzere onayla ya da farklı bir adres gir.</Text>
+                        <AddressText a={shipping.address} />
+                        <Button title="Bu adresi paylaş" icon={MapPin} size="sm" loading={busy} onPress={shareSuggested} />
+                        <Button title="Farklı adres gir" variant="secondary" size="sm" onPress={open} />
+                    </>
                 ) : shipping.canEdit ? (
-                    <Button title={shipping.suggested ? 'Önceki adresimi kullan / düzenle' : 'Adres ekle'} icon={MapPin} size="sm" onPress={open} />
+                    <Button title="Adres ekle" icon={MapPin} size="sm" onPress={open} />
                 ) : (
                     <Text variant="small" tone="fg2">Adres eklenmedi.</Text>
                 )}

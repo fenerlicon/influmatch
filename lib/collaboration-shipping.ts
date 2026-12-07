@@ -199,3 +199,35 @@ export async function saveShippingAs(userId: string, collaborationId: string, in
   }
   return { success: true, message: 'Teslimat adresi kaydedildi.' }
 }
+
+/**
+ * Influencer kayıtlı teslimat adreslerini siler (2026-12-07 sahip kararı: isteyen kendi verisini silebilir).
+ * Gönderimi süren iş birliğinin (aktif ve henüz "gönderildi" işaretlenmemiş) adresi kalır; diğerleri silinir.
+ * Silinen adres sonraki iş birliklerinde öneri olarak da gelmez.
+ */
+export async function deleteSavedShippingAs(userId: string): Promise<{ success: true; deleted: number; kept: number } | { success: false; error: string }> {
+  const admin = createSupabaseAdminClient()
+  if (!admin) return { success: false, error: 'Sistem yapılandırma hatası.' }
+  const { data, error } = await admin.from('collaboration_shipping').select('collaboration_id, shipped_at, collaborations(status)').eq('influencer_id', userId)
+  if (error) {
+    if (isMissingTableError(error)) return { success: true, deleted: 0, kept: 0 }
+    console.error('[shipping] liste okunamadı:', error.message)
+    return { success: false, error: 'Adresler silinemedi. Lütfen tekrar deneyin.' }
+  }
+  const rows = (data ?? []) as unknown as Array<{ collaboration_id: string; shipped_at: string | null; collaborations: { status: string } | { status: string }[] | null }>
+  const statusOf = (r: (typeof rows)[number]) => (Array.isArray(r.collaborations) ? r.collaborations[0]?.status : r.collaborations?.status) ?? ''
+  const removable = rows.filter((r) => r.shipped_at || !ACTIVE_STATUSES.includes(statusOf(r))).map((r) => r.collaboration_id)
+  if (removable.length) {
+    const { error: delError } = await admin.from('collaboration_shipping').delete().eq('influencer_id', userId).in('collaboration_id', removable)
+    if (delError) {
+      console.error('[shipping] silinemedi:', delError.message)
+      return { success: false, error: 'Adresler silinemedi. Lütfen tekrar deneyin.' }
+    }
+  }
+  return { success: true, deleted: removable.length, kept: rows.length - removable.length }
+}
+
+export function deletedShippingMessage(r: { deleted: number; kept: number }): string {
+  const base = r.deleted ? `${r.deleted} kayıtlı adres silindi.` : 'Silinecek kayıtlı adres yok.'
+  return r.kept ? `${base} Gönderimi süren ${r.kept} iş birliğinin adresi, ürün gönderilene kadar kalır.` : base
+}

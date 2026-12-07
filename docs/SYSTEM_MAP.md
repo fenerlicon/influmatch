@@ -1629,7 +1629,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.6-N6** Aydınlatma Tebliği bölümleri eksik: hukuki sebepler, toplama yöntemi, alıcı grupları, md. 11 hakların tamamı, başvuru yöntemi, saklama süresi.
 - **14.6-N7** Otomatik değerlendirmeler (güven skoru, mavi tik, liyakat sıralaması, keşif çarkı, gönderisiz hesap reddi) metinde adlandırılmamış.
 - **14.6-N8** Çerez politikası Google Analytics ve pazarlama çerezlerini anıyor (yok); Speed Insights ve gerçek çerez listesi yok.
-- **14.6-N9 [KARAR]** Sözleşme "18 yaşından büyük" diyor; kayıtta yaş sorulmuyor, beyan alınmıyor. Alt sınır ve yöntem sahibin kararı.
+- ✅ ~~**14.6-N9 [KARAR]**~~ (2026-12-07: 14.8-S6) Sözleşme "18 yaşından büyük" diyor; kayıtta yaş sorulmuyor, beyan alınmıyor. Alt sınır ve yöntem sahibin kararı.
 - **14.6-N10** "Devam eden iş birliği varken hesap kapatılamaz" sistemde uygulanmıyor (14.2-S3).
 - **14.6-N11** Mesajlar "adli kayıt, silinemez" (kullanıcıya), ama hesap silinince siliniyor; 5651 trafik bilgisi / delil saklama ile silme hakkı dengesi.
 - **14.6-N12** Çerez bandı metni geçici, avukat onayı yok.
@@ -1647,14 +1647,33 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - ✅ ~~**14.8-S3 [ORTA]**~~ (2026-12-07: `tests/shipping.test.ts`: markaya onay öncesi / gönderim sonrası / kapanmış iş birliğinde adres ve telefon dönmüyor, taraf olmayana
   hiçbir şey dönmüyor; `user_contacts` / `collaboration_shipping`'e yalnızca izinli dosyalar dokunuyor. Canlıda iki tablo yetkisiz + politikasız + RLS açık doğrulandı)
   Sunucu tarafı erişim kısıtının otomatik testi yoktu.
-- **14.8-N1 [KARAR]** Telefon zorunlu mu kalsın? SMS doğrulaması yok; amaç acil durum iletişimi. Hukuk görüşü: doğrulama / fiili arama yoksa zorunlu olmamalı.
+- ✅ ~~**14.8-N1 [KARAR]**~~ (2026-12-07 sahip kararı: telefon zorunlu kalır; SMS doğrulaması ileride, 14.8-N9) Telefon zorunlu mu kalsın?
 - **14.8-N2** Telefonu gösterme yetkisi bütün admin rolünde (bugün tek admin). Ekip büyürse ayrı yetki (ör. yalnızca belirli hesaplar) eklenmeli.
-- **14.8-N3 [KARAR]** Saklama süreleri: barter adresi (iş birliği kapandıktan sonra), vergi levhası dosyası (onaydan sonra; yalnızca sonuç kalsın), telefon (hesap silinene kadar). 14.4-S5'in parçası.
+- ✅ ~~**14.8-N3 [KARAR]**~~ (2026-12-07 sahip kararı: telefon hesap silinene kadar; barter adresi saklanır, influencer yeniden yazmaz, markaya yalnızca iki taraflı onay
+  + süren iş birliği + gönderilene kadar açılır, influencer Ayarlar'dan silebilir (14.8-S7); vergi levhası süresiz, yalnızca yükleyen marka + yönetici görür (14.8-S5);
+  hesap silinince hepsi silinir. Avukata Mesaj 1 madde 4 ile soruldu) Saklama süreleri.
 - **14.8-N4 [AVUKAT]** Markanın adresi yalnızca gönderim için kullanacağı, pazarlamada kullanamayacağı, taşıyıcı dışında paylaşamayacağı koşulu (iş birliği / takas koşulları).
 - **14.8-N5 [AVUKAT]** Şirket kurulana kadar veri sorumlusu gerçek kişi; şirkete geçişte kayıt devri, sağlayıcı hesapları, sözleşme tarafı değişikliği, yeni aydınlatma (yeniden açık rıza kutusu değil).
-- **14.8-N6 [KARAR]** Okundu bilgisini kapatma ayarı yok (profil görüntüleyen kimliği zaten gösterilmiyor, son görülme yalnızca admin'de).
+- ~~**14.8-N6 [KARAR]**~~ (2026-12-07: sahip "çok elzemse ekle" dedi; zorunlu değil — kimlik yerine yalnızca karşı tarafa okundu işareti, profil görüntüleyen
+  kimliği zaten gösterilmiyor, son görülme yalnızca yönetici. Eklenmedi, avukat isterse eklenir) Okundu bilgisini kapatma ayarı yok.
 - **14.8-N7 [AVUKAT]** Teklif kabulünün hukuki etkisi (6563 aracı hizmet sağlayıcı / ETBİS), 5651 yer sağlayıcı; satıştan ve mağaza yayınından önce.
 - **14.8-N8 [AVUKAT]** Takas şablonu: gönderim masrafı, teslim edilememe / iade, reklam açıklaması; anlaşma özetine alan eklenmesi avukat metni + sahip onayıyla.
+- **14.8-N9** SMS doğrulaması (yapılacak; sahip kararı 2026-12-07): sağlayıcı seçilince telefon kodla doğrulanır (`user_contacts.phone_verified_at` hazır).
+  Sağlayıcı Türkiye'de olmalı ya da yurt dışı aktarım dayanağıyla; numara dışında veri gönderilmez.
+- ✅ ~~**14.8-S4 [YÜKSEK]**~~ (2026-12-07: `20261207000020`, canlıda) `privacy_audit_log` eylem kısıtında `contact_view` yoktu: yöneticinin telefon görüntülemeleri
+  2026-11-24'ten beri **kayda geçmiyordu** (yazım hatası sessizce yutuluyordu). Kısıt genişletildi, `own_tax_document_view` eklendi.
+- ✅ ~~**14.8-S5 [ORTA]**~~ (2026-12-07 sahip kararı: vergi levhası süresiz saklanır; yalnızca yükleyen marka + yönetici görür. `ownTaxDocumentUrlAs`
+  (`lib/brand-verification.ts`), web "Yüklediğim belgeyi görüntüle" (`TaxCertificateUpload`), mobil `BrandVerification` + `POST brand-verification {action:'view-document'}`;
+  10 dk imzalı bağlantı, yol kullanıcının kendi klasörü değilse açılmaz, her açılış günlükte) Marka kendi yüklediği vergi levhasını göremiyordu.
+- ✅ ~~**14.8-S6 [YÜKSEK]**~~ (2026-12-07 sahip kararı: 18 yaş kontrolü. `lib/age-shared.ts` (+ mobil `constants/age.js`, parite testi), `lib/age.ts`; web `/onboarding/age`
+  kapısı (`app/dashboard/layout.tsx`, telefondan sonra), mobil `AgeGate` + `/api/mobile/age`. Doğum yılı + "18 yaşından büyük olduğumu beyan ederim"; 18'den küçük yıl
+  reddedilir; yıl saklanmaz, `consent_records` `age_18_plus` + sürüm. Kısıt `20261207000030` canlıda. Yeni ve mevcut bütün influencer / UGC / markalar bir kez görür)
+  Kayıtta yaş sorulmuyordu, yalnızca sözleşme beyanı vardı (14.6-N9).
+- ✅ ~~**14.8-S7 [ORTA]**~~ (2026-12-07 sahip kararı: influencer adresi sürekli yazmasın. Kayıtlı adres önerisi tek tıkla "Bu adresi paylaş" (web + mobil; markaya ancak
+  bu tıkla açılır), Ayarlar → Verilerin → "Kayıtlı teslimat adreslerim" sil (`deleteSavedShippingAs`; gönderimi süren iş birliğinin adresi kalır), web
+  `DELETE /api/account/shipping-addresses`, mobil `DELETE /api/mobile/account/shipping-addresses`) Kayıtlı adres her iş birliğinde formdan yeniden kaydediliyordu; adresi hesabı
+  silmeden silme yolu yoktu.
+- **14.8-N10** Avukat paketi `docs/AVUKAT_PAKETI.md` (4 mesaj + teslim edilecek belge listesi). Gelen metinler `app/legal/page.tsx`'e, sürüm `lib/consent-shared.ts`'e.
 
 ---
 

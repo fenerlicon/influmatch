@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { saveOnboarding, type OnboardingPayload, type OnboardingResult } from '@/lib/onboarding'
 import { needsSignupConsent } from '@/lib/oauth-signup'
 import { getOwnContact, saveOwnContact } from '@/lib/user-contact'
+import { confirmAgeAs } from '@/lib/age'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 interface SaveOnboardingPayload extends OnboardingPayload {
@@ -66,4 +67,17 @@ export async function getOwnPhoneAction(): Promise<{ phone: string | null; marke
   if (!user) return { phone: null, marketingSms: false }
   const contact = await getOwnContact(user.id)
   return { phone: contact?.phone ?? null, marketingSms: !!contact?.marketingSms }
+}
+
+/** 18 yaş onayı (panel kapısı /onboarding/age; lib/age.ts). Doğum yılı saklanmaz. */
+export async function confirmAgeAction(input: { birthYear: number | string; confirmed: boolean }): Promise<{ success: true } | { success: false; error: string }> {
+  const supabase = createSupabaseServerClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { success: false, error: 'Oturum açmanız gerekiyor.' }
+  const result = await confirmAgeAs(user.id, { birthYear: input?.birthYear, confirmed: input?.confirmed }, 'web')
+  if (!result.success) return result
+  revalidatePath('/dashboard', 'layout')
+  return { success: true }
 }

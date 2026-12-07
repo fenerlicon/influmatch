@@ -1,4 +1,5 @@
 import { needsPhone } from '@/lib/user-contact'
+import { needsAgeConfirmation } from '@/lib/age'
 import type { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
 import AppShell from '@/components/shell/AppShell'
@@ -149,6 +150,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // Zorunlu telefon (2026-11-24): numarası olmayan influencer / UGC / marka bir kez numara sayfasına gider (lib/user-contact.ts).
   if (await needsPhone(user.id, finalUserProfile.role, trustAdmin)) {
     redirect('/onboarding/phone')
+  }
+  // 18 yaş onayı (2026-12-07): yeni ve mevcut influencer / UGC / marka bir kez (lib/age.ts).
+  if (await needsAgeConfirmation(user.id, finalUserProfile.role, trustAdmin)) {
+    redirect('/onboarding/age')
   }
   const adminNotices = (adminNoticeResult.data ?? []) as AdminNotice[]
 
