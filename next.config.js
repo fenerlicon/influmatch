@@ -2,7 +2,7 @@
 const nextConfig = {
   experimental: {
     // Vergi levhası PDF okuyucusu webpack ile paketlenmeden Node tarafından yüklenir.
-    serverComponentsExternalPackages: ['unpdf'],
+    serverComponentsExternalPackages: ['unpdf', 'sharp'],
   },
   images: {
     // Yalnızca kendi depomuz ve sosyal platform CDN'leri optimize edilir. Önceki '**' kalıbı
