@@ -3,7 +3,7 @@ import { Alert, Linking, Share } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import Constants from 'expo-constants';
 import {
-    UserRound, AtSign, KeyRound, BellRing, Link2, LifeBuoy, Mail, FileText, LogOut, Eye, EyeOff, ExternalLink, CalendarClock, Download, Trash2, Phone,
+    UserRound, AtSign, KeyRound, BellRing, Link2, LifeBuoy, Mail, FileText, LogOut, Eye, EyeOff, ExternalLink, CalendarClock, Download, Trash2, Phone, MapPin,
 } from 'lucide-react-native';
 import { MARKETING_SMS_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizePhone } from '../constants/phone';
 import { supabase } from '../lib/supabase';
@@ -291,6 +291,21 @@ export default function SettingsScreen({ navigation }) {
         }
     };
 
+    // Kayıtlı barter teslimat adreslerini sil (2026-12-07; web ile aynı kod).
+    const deleteAddresses = () => {
+        Alert.alert('Kayıtlı adresler', 'Kayıtlı teslimat adreslerin silinsin mi? Gönderimi süren iş birliğinin adresi, ürün gönderilene kadar kalır.', [
+            { text: 'Vazgeç', style: 'cancel' },
+            {
+                text: 'Sil',
+                style: 'destructive',
+                onPress: async () => {
+                    const result = await apiRequest('account/shipping-addresses', { method: 'DELETE' }).catch(() => null);
+                    Alert.alert(result?.success ? 'Tamam' : 'Silinemedi', result?.message || result?.error || 'Tekrar dene.');
+                },
+            },
+        ]);
+    };
+
     const handleDeleted = async () => {
         setDeleteOpen(false);
         await supabase.auth.signOut().catch(() => null);
@@ -427,6 +442,15 @@ export default function SettingsScreen({ navigation }) {
                     onPress={exportData}
                     chevron
                 />
+                {role === 'influencer' ? (
+                    <ListRow
+                        left={<IconBox icon={MapPin} />}
+                        title="Kayıtlı teslimat adreslerim"
+                        subtitle="Barter adreslerin sonraki iş birliklerinde hazır gelir; istersen sil"
+                        onPress={deleteAddresses}
+                        chevron
+                    />
+                ) : null}
                 <ListRow
                     left={<IconBox icon={Trash2} />}
                     title="Hesabı sil"

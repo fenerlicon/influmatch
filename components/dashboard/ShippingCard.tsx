@@ -32,17 +32,19 @@ function AddressText({ a }: { a: ShippingAddress }) {
 export default function ShippingCard({ collaborationId, shipping, isBrand }: { collaborationId: string; shipping: ShippingView; isBrand: boolean }) {
   const router = useRouter()
   const saved = !isBrand && shipping.address && !shipping.suggested ? shipping.address : null
-  const [editing, setEditing] = useState(!isBrand && !saved)
+  // Kayıtlı adres önerisi varsa form açılmaz: influencer tek tıkla paylaşır (2026-12-07 sahip kararı).
+  const suggestion = !isBrand && shipping.suggested ? shipping.address : null
+  const [editing, setEditing] = useState(!isBrand && !saved && !suggestion)
   const [form, setForm] = useState<ShippingAddress>({ ...EMPTY, ...(shipping.address ?? {}), phone: shipping.address ? formatPhone(shipping.address.phone) : '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const set = (key: keyof ShippingAddress) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [key]: e.target.value })
 
-  const save = async () => {
+  const save = async (input: ShippingAddress = form) => {
     setError(null)
     setBusy(true)
-    const result = await saveShippingAction(collaborationId, { ...form }).catch(() => ({ error: 'Bağlantı hatası.' }))
+    const result = await saveShippingAction(collaborationId, { ...input }).catch(() => ({ error: 'Bağlantı hatası.' }))
     setBusy(false)
     if (!('success' in result) || !result.success) return setError(('error' in result && result.error) || 'Kaydedilemedi.')
     toast.success(result.message)
@@ -128,13 +130,27 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
               <Button type="submit" size="sm" variant="primary" loading={busy} leftIcon={<MapPin />}>
                 Adresi kaydet
               </Button>
-              {saved && (
+              {(saved || suggestion) && (
                 <Button type="button" size="sm" variant="ghost" onClick={() => setEditing(false)}>
                   Vazgeç
                 </Button>
               )}
             </div>
           </form>
+        ) : suggestion && shipping.canEdit ? (
+          <div className="grid gap-3">
+            <p className="text-xs text-ink-faint">Kayıtlı adresin. Bu iş birliği için paylaşmak üzere onayla ya da farklı bir adres gir.</p>
+            <AddressText a={suggestion} />
+            {error && <Notice tone="danger">{error}</Notice>}
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="primary" loading={busy} leftIcon={<MapPin />} onClick={() => void save(suggestion)}>
+                Bu adresi paylaş
+              </Button>
+              <Button size="sm" variant="ghost" leftIcon={<Pencil />} onClick={() => setEditing(true)}>
+                Farklı adres gir
+              </Button>
+            </div>
+          </div>
         ) : saved ? (
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="grid gap-1">

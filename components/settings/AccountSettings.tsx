@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Cookie, Download, KeyRound, Trash2 } from 'lucide-react'
+import { Cookie, Download, KeyRound, MapPin, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button, Card, CardHeader, ListRow } from '@/components/ui'
 import { COOKIE_PREFERENCES_EVENT } from '@/lib/consent-shared'
@@ -38,6 +38,23 @@ export default function AccountSettings() {
       toast.error('Veriler indirilemedi. Bağlantını kontrol et.')
     } finally {
       setIsExporting(false)
+    }
+  }
+
+  // Kayıtlı barter teslimat adreslerini sil (2026-12-07): gönderimi süren iş birliğinin adresi kalır.
+  const [isDeletingAddresses, setIsDeletingAddresses] = useState(false)
+  const deleteAddresses = async () => {
+    if (!window.confirm('Kayıtlı teslimat adreslerin silinsin mi? Gönderimi süren iş birliğinin adresi, ürün gönderilene kadar kalır.')) return
+    setIsDeletingAddresses(true)
+    try {
+      const response = await fetch('/api/account/shipping-addresses', { method: 'DELETE' })
+      const body = await response.json().catch(() => null)
+      if (!response.ok) toast.error(body?.error || 'Adresler silinemedi.')
+      else toast.success(body?.message || 'Adresler silindi.')
+    } catch {
+      toast.error('Adresler silinemedi. Bağlantını kontrol et.')
+    } finally {
+      setIsDeletingAddresses(false)
     }
   }
 
@@ -80,6 +97,13 @@ export default function AccountSettings() {
             <p className="text-xs text-ink-faint">Profil, teklif, iş birliği, yazdığın mesajlar ve diğer kayıtların (JSON dosyası).</p>
           </div>
           <Button size="sm" leftIcon={<Download />} onClick={downloadData} loading={isExporting}>İndir</Button>
+        </ListRow>
+        <ListRow>
+          <div className="min-w-0 flex-1">
+            <p className="text-[14px] text-ink">Kayıtlı teslimat adreslerim</p>
+            <p className="text-xs text-ink-faint">Barter iş birliklerinde girdiğin adresler sonraki iş birliklerinde hazır gelir. İstersen sil.</p>
+          </div>
+          <Button size="sm" leftIcon={<MapPin />} onClick={() => void deleteAddresses()} loading={isDeletingAddresses}>Sil</Button>
         </ListRow>
         <ListRow>
           <div className="min-w-0 flex-1">

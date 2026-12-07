@@ -6,7 +6,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { validateTaxNumber } from '@/lib/tax-id'
-import { MAX_SUBMISSIONS_PER_DAY, processTaxCertificate } from '@/lib/tax-verification'
+import { MAX_SUBMISSIONS_PER_DAY, processTaxCertificate, TAX_DOCUMENTS_BUCKET } from '@/lib/tax-verification'
+import { logPrivacyAccess } from '@/lib/privacy-audit'
 
 export interface BrandIdentityInput {
   companyLegalName?: string | null
@@ -215,4 +216,26 @@ export async function loadBrandVerificationState(admin: SupabaseClient, userId: 
     corporateEmailVerified: !!user.corporate_email_verified_at,
     latestTaxVerification: (latest as BrandVerificationState['latestTaxVerification']) ?? null,
   }
+}
+
+/**
+ * Marka kendi yüklediği son vergi levhasını açar (2026-12-07 sahip kararı: levha saklanır, yalnızca platform ve yükleyen hesap görür).
+ * 10 dakikalık imzalı bağlantı; her açılış privacy_audit_log'a (own_tax_document_view). Başka kullanıcıya hiçbir yoldan açılmaz.
+ */
+export async function ownTaxDocumentUrlAs(admin: SupabaseClient, userId: string): Promise<{ success: true; url: string } | { success: false; error: string }> {
+  const { data } = await admin
+    .from('tax_verifications')
+    .select('id, file_path')
+    .eq('user_id', userId)
+    .not('file_path', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  const path = data?.file_path as string | undefined
+  // Yol her zaman kullanıcının kendi klasöründe olmalı (savunma amaçlı ikinci kontrol).
+  if (!path || !path.startsWith(`${userId}/`)) return { success: false, error: 'Yüklenmiş bir vergi levhası bulunamadı.' }
+  const { data: signed, error } = await admin.storage.from(TAX_DOCUMENTS_BUCKET).createSignedUrl(path, 600)
+  if (error || !signed) return { success: false, error: 'Belge bağlantısı oluşturulamadı.' }
+  await logPrivacyAccess(admin, { actorId: userId, action: 'own_tax_document_view', subjectUserId: userId, resourceId: String(data?.id ?? '') })
+  return { success: true, url: signed.signedUrl }
 }

@@ -3,9 +3,9 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import { CheckCircle, Clock, FileUp, XCircle } from 'lucide-react'
+import { CheckCircle, Clock, Eye, FileUp, XCircle } from 'lucide-react'
 import { Button, Notice } from '@/components/ui'
-import { requestTaxUploadUrl, submitTaxCertificate } from '@/app/dashboard/brand/profile/tax-actions'
+import { requestTaxUploadUrl, submitTaxCertificate, viewOwnTaxDocument } from '@/app/dashboard/brand/profile/tax-actions'
 import AppealBox from '@/components/appeals/AppealBox'
 import type { DecisionView } from '@/lib/moderation-shared'
 
@@ -89,6 +89,16 @@ export default function TaxCertificateUpload({ userId, taxIdVerified, canSubmit,
     }
   }
 
+  const [opening, setOpening] = useState(false)
+  const openOwnDocument = async () => {
+    setError(null)
+    setOpening(true)
+    const result = await viewOwnTaxDocument().catch(() => ({ success: false as const, error: 'Bağlantı hatası.' }))
+    setOpening(false)
+    if (!result.success) return setError(result.error)
+    window.open(result.url, '_blank', 'noopener,noreferrer')
+  }
+
   // Onaylı levha sonrası yasal bilgiler değiştiyse onay düşmüştür; eski "doğrulandı" sonucu gösterilmez.
   const isApproved = current?.status === 'approved' || current?.status === 'auto_approved'
   const approvedButReset = !submittedNow && !taxIdVerified && isApproved
@@ -131,6 +141,15 @@ export default function TaxCertificateUpload({ userId, taxIdVerified, canSubmit,
             Belgeniz sadece Influmatch sunucularında kontrol edilir; yapay zeka servislerine veya üçüncü taraflara gönderilmez.
             İnceleme için güvenli bir alanda saklanır.
           </p>
+        </div>
+      )}
+
+      {current && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="ghost" loading={opening} leftIcon={<Eye />} onClick={() => void openOwnDocument()}>
+            Yüklediğim belgeyi görüntüle
+          </Button>
+          <span className="text-[11px] text-ink-faint">Belgenizi yalnızca siz ve Influmatch ekibi görebilir; diğer kullanıcılar göremez.</span>
         </div>
       )}
 
