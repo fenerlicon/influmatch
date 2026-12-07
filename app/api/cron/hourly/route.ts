@@ -22,6 +22,7 @@ import { sweepInflucashCollaborations } from '@/lib/influcash'
 import { rejectExpiredIncompleteProfiles } from '@/lib/incomplete-profiles'
 import { purgeTaxDocuments } from '@/lib/brand-verification'
 import { purgeExpiredShipping } from '@/lib/collaboration-shipping'
+import { purgeOrphanAvatars, shrinkLargeAvatars } from '@/lib/storage-maintenance'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -47,6 +48,7 @@ const HOURLY_STATS_START_BUDGET_MS = 10_000
  * - Yayınlanan teslimatların gönderi ölçümleri (sonuç raporu, lib/post-metrics.ts): tek Apify koşusu, en fazla 10 gönderi.
  * - Güvenli iş birliği (lib/collaboration-trust.ts, lib/collaboration-disputes.ts, lib/trust-badges.ts): ödeme / teyit hatırlatmaları,
  *   7 gün yanıtsız anlaşmazlıkların incelemeye alınması, Zamanında Ödeme / Teslim rozetleri. Tablolar yoksa atlanır.
+ * - Depo bakımı (lib/storage-maintenance.ts): sahipsiz avatarlar silinir, eski büyük avatarlar küçültülür (Supabase 1 GB sınırı).
  * - Abonelikler (lib/payments/billing-jobs.ts): kaçan iyzico/mağaza bildirimleri, ödemesi alınamayanların ek süre sonu,
  *   hatırlatmalar, 0₺ dönemi Pro dağıtımı. İstatistikle paralel, kendi süre bütçesiyle (45. saniyede durur).
  */
@@ -196,6 +198,8 @@ export async function GET(req: Request) {
   try {
     result.taxDocumentPurge = await purgeTaxDocuments(admin, { limit: 20 })
     result.shippingPurge = await purgeExpiredShipping(admin, { limit: 100 })
+    // Depo (14.9-N17): 1 günden eski, hiçbir profilde kullanılmayan avatar dosyaları.
+    result.orphanAvatarPurge = await purgeOrphanAvatars(admin, { limit: 200 })
   } catch (error) {
     console.error('[cron/hourly] Saklama süresi temizliği başarısız:', error)
     result.retentionError = error instanceof Error ? error.message : String(error)
@@ -207,11 +211,13 @@ export async function GET(req: Request) {
   // sürdüyse bu turda yapılmaz; istatistiği günlük cron, ölçümü bir sonraki saat sürdürür.
   const statsDeadline = startedAt + HOURLY_STATS_START_BUDGET_MS
   // Görev ölçümü (tanıtım videoları, lib/tasks.ts) de aynı turda: tek koşu, en fazla 10 gönderi.
-  const [stats, metrics, taskMetrics, billing] = await Promise.allSettled([
+  const [stats, metrics, taskMetrics, billing, avatars] = await Promise.allSettled([
     refreshStaleAccounts(admin, { deadline: statsDeadline, limit: 10 }),
     processDueMetrics(admin, { deadline: statsDeadline }),
     processDueTaskMeasurements(admin, { deadline: statsDeadline }),
     runBillingJobs(admin, { deadline: startedAt + 45_000 }),
+    // Depo (14.9-N17): eski büyük avatarlar 512 px WebP'ye küçültülür (tur başına en fazla 15).
+    shrinkLargeAvatars(admin, { limit: 15, deadline: startedAt + 40_000 }),
   ])
   if (stats.status === 'fulfilled') result.statsRefresh = stats.value
   else {
@@ -233,6 +239,12 @@ export async function GET(req: Request) {
   else {
     console.error('[cron/hourly] Abonelik görevleri başarısız:', billing.reason)
     result.billingError = billing.reason instanceof Error ? billing.reason.message : String(billing.reason)
+  }
+
+  if (avatars.status === 'fulfilled') result.avatarShrink = avatars.value
+  else {
+    console.error('[cron/hourly] Avatar küçültme başarısız:', avatars.reason)
+    result.avatarShrinkError = avatars.reason instanceof Error ? avatars.reason.message : String(avatars.reason)
   }
 
   return NextResponse.json(result)

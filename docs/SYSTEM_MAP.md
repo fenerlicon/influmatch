@@ -1745,9 +1745,11 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   (Google Cloud OAuth istemcisi, yönlendirme `https://aiftdpagcnwqzzemtkwt.supabase.co/auth/v1/callback`, Redirect URLs'e `influmatch://**`), sonra Vercel'e
   `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` + yeniden yayın. Canlıda Google kimliği yok (yalnızca e-posta). Avukat: Google için veri sorumlusu → veri sorumlusu
   değerlendirmesi ve giden verinin tespiti (T1.1, T1.2 "Google" satırı).
-- **14.9-N17 [DEPO]** Supabase ücretsiz 1 GB depolama: `avatars` 574 MB (421 dosya); 137 dosya / 138 MB hiçbir `users.avatar_url`'de geçmiyor (eski / değiştirilmiş
-  avatarlar, 186 dosya 1 MB üstü, en sonu 2026-11-11). Son 30 günde yüklenenler ortalama 137 KB (sıkıştırma çalışıyor). Sahipsiz dosyaların temizliği
-  (başka tabloda kullanılmadığı doğrulanarak, Storage API ile) ve eski büyük avatarların yeniden sıkıştırılması yapılmalı; silme olduğu için onay gerekir.
+- ✅ ~~**14.9-N17 [DEPO]**~~ (2026-12-07, sahip onayıyla: `storage_avatar_orphans` / `storage_large_avatars` (`20261207000070`, canlıda, yalnızca service_role),
+  `lib/storage-maintenance.ts` saatlik bakımda: 1 günden eski ve hiçbir `users.avatar_url`'de geçmeyen avatarlar silinir (ilk turda 137 dosya / 138 MB; başka
+  tabloda ve auth meta verisinde geçmedikleri doğrulandı), 300 KB üstü kullanılan avatarlar sunucuda (sharp) 512 px WebP'ye küçültülür, adres yalnızca hâlâ
+  eskisiyse güncellenir, eski dosya silinir (tur başına 15; ~193 dosya / 427 MB). Fotoğraf değiştirince kalan eski dosyalar da artık kendiliğinden temizlenir.
+  Mobil avatar yüklemesi küçültmeden yüklüyor; büyükse aynı bakım küçültür) Supabase 1 GB depo: `avatars` 574 MB tutuyordu.
 
 ---
 
