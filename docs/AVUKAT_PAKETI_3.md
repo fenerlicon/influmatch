@@ -167,7 +167,7 @@ Sonraki mesajda sözleşmeleri ve platform kurallarını göndereceğim.
   Ödeme yapılmazsa influencer bu kayıtları yasal süreçte kullanabilir; ödeme yapmayan markaların hesabı askıya alınır." Önceki uyarınıza
   göre (silmede kayıt kaybı, garanti dili, yöneticinin merci gibi görünmesi) yeniden yazılmalı.
 - Hesap her zaman silinebilir (yukarıdaki T4 kararınıza göre kısıtlı saklama ekleyeceğiz).
-- "Influmatch" adı için marka tescili başvurusu: [YAPILMADI / YAPILDI — sahip doldursun]. Alan adı influmatch.net.
+- "Influmatch" adı için marka tescili başvurusu: YAPILMADI. Alan adı influmatch.net.
 
 TESLİM LİSTESİ (öncelik sırasıyla)
 
@@ -239,7 +239,7 @@ SATIŞ GERÇEKLERİ
 
 MAĞAZA GERÇEKLERİ
 - Mobil uygulama Expo ile, paket adı net.influmatch.app; önce bireysel geliştirici hesabıyla yayın planlanıyor. Uygulamanın ilettiği veriler:
-  Mesaj 1'deki envanter + push anahtarı + çökme kaydı [VAR/YOK — sahip doldursun]. Uygulama içinde hesap silme + influmatch.net/hesap-silme var.
+  Mesaj 1'deki envanter + push anahtarı; çökme kaydı aracı YOK. Uygulama içinde hesap silme + influmatch.net/hesap-silme var.
 
 TESLİM LİSTESİ (öncelik sırasıyla)
 
