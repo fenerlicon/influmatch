@@ -49,7 +49,7 @@ export default function AgeGateScreen({ navigation }) {
         >
             <View style={{ gap: 6 }} className="mb-1">
                 <Text variant="title" style={{ fontSize: 28, lineHeight: 32 }}>Son bir adım</Text>
-                <Text tone="fg2">Hesabını kullanmaya devam etmek için 18 yaşından büyük olduğunu onaylaman gerekiyor.</Text>
+                <Text tone="fg2">Hesabını kullanmaya devam etmek için 18 yaşını doldurduğunu onaylaman gerekiyor.</Text>
             </View>
             <SelectField label="Doğum yılı" hint={AGE_NOTE} value={birthYear ? options.find((o) => o.value === birthYear)?.label : ''} placeholder="Seç" onPress={() => setPickerOpen(true)} />
             <Checkbox checked={confirmed} onChange={setConfirmed}>

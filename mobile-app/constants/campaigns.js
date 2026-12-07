@@ -7,14 +7,14 @@ export const CAMPAIGN_OPEN_STATUSES = ['draft', 'active'];
 
 export const CAMPAIGN_OFFER_STATUS = {
     pending: { label: 'Yanıt bekliyor', tone: 'warning' },
-    accepted: { label: 'Kabul edildi', tone: 'success' },
+    accepted: { label: 'Görüşme başladı', tone: 'success' },
     rejected: { label: 'Reddedildi', tone: 'danger' },
     expired: { label: 'Süresi doldu', tone: 'neutral' },
     withdrawn: { label: 'Geri çekildi', tone: 'neutral' },
 };
 
 export const COLLAB_STATUS_LABELS = {
-    agreed: 'Anlaşıldı',
+    agreed: 'Görüşülüyor',
     in_progress: 'İçerik hazırlanıyor',
     published: 'Yayında, onay bekliyor',
     completed: 'Tamamlandı',

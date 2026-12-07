@@ -163,7 +163,7 @@ export interface CampaignSuggestion {
 export type CampaignOfferStatus = 'pending' | 'accepted' | 'rejected' | 'expired' | 'withdrawn'
 export const CAMPAIGN_OFFER_STATUS_LABELS: Record<CampaignOfferStatus, string> = {
   pending: 'Yanıt bekliyor',
-  accepted: 'Kabul edildi',
+  accepted: 'Görüşme başladı',
   rejected: 'Reddedildi',
   expired: 'Süresi doldu',
   withdrawn: 'Geri çekildi',

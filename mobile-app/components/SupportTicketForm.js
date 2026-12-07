@@ -6,7 +6,10 @@ import { Text, Button, FilterChip, Segment, TextField } from './ui';
 
 // Web'deki destek formuyla aynı alanlar (konu ve öncelik listeleri lib/support.ts ile aynı);
 // talep web'in sunucu kodu üzerinden açılır: /api/mobile/support
-const SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri'];
+const SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri', 'KVKK Başvurusu'];
+// Web lib/support.ts KVKK_SUBJECT_HINT ile aynı.
+export const KVKK_SUBJECT_HINT =
+    'Kişisel verilerine ilişkin başvurular için (bilgi alma, düzeltme, silme, itiraz vb.). Başvuru tarihi kaydedilir; yanıt bu talep üzerinden verilir.';
 const PRIORITIES = ['Düşük', 'Orta', 'Acil'];
 
 export default function SupportTicketForm({ onSent }) {
@@ -33,6 +36,7 @@ export default function SupportTicketForm({ onSent }) {
                 <View className="flex-row flex-wrap" style={{ gap: 8 }}>
                     {SUBJECTS.map((opt) => <FilterChip key={opt} label={opt} selected={subject === opt} onPress={() => setSubject(opt)} />)}
                 </View>
+                {subject === 'KVKK Başvurusu' ? <Text variant="caption" tone="fg3">{KVKK_SUBJECT_HINT}</Text> : null}
             </View>
             <View style={{ gap: 7 }}>
                 <Text variant="small" weight="medium" tone="fg2">Öncelik</Text>

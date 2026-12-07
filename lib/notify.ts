@@ -61,6 +61,7 @@ export type NotificationEvent =
   | 'collab_dispute'
   | 'account_hold'
   | 'influcash'
+  | 'privacy_request'
 
 type EmailPreferenceKey = 'offers' | 'advert_applications' | 'messages' | 'updates'
 
@@ -117,6 +118,8 @@ const EVENT_CONFIG: Record<NotificationEvent, { preference: EmailPreferenceKey; 
   account_hold: { preference: 'updates', email: true },
   // Influcash (2026-11-23, SYSTEM_MAP 16): puan kazanımı / kullanımı yalnızca site içi + push (e-posta kotası korunur).
   influcash: { preference: 'updates', email: false },
+  // Giriş yapmadan hesap silme talebi (14.8-S14): yalnızca admin'e site içi bildirim.
+  privacy_request: { preference: 'updates', email: false },
 }
 
 /** E-postası alıcı + bağlantı başına saatte en fazla bir kez giden olaylar (site içi bildirim her seferinde yazılır). */

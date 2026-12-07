@@ -138,8 +138,7 @@ export default function TaxCertificateUpload({ userId, taxIdVerified, canSubmit,
           </div>
           {!canSubmit && <p className="text-xs text-ink-faint">Önce resmi unvan, vergi numarası, vergi dairesi ve ili kaydedin.</p>}
           <p className="text-[11px] text-ink-faint">
-            Belgeniz sadece Influmatch sunucularında kontrol edilir; yapay zeka servislerine veya üçüncü taraflara gönderilmez.
-            İnceleme için güvenli bir alanda saklanır.
+            Belgeniz yapay zekâ servislerine gönderilmez; kendi uygulamamızda kontrol edilir. Barındırma sağlayıcımızın (Supabase) gizli depolama alanında saklanır, yalnızca siz ve Influmatch ekibi görebilir; dosya karardan 30 gün sonra silinir, doğrulama sonucu kalır.
           </p>
         </div>
       )}

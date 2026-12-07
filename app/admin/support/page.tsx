@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import SupportTicketsPanel from '@/components/admin/SupportTicketsPanel'
+import DeletionRequestsPanel from '@/components/admin/DeletionRequestsPanel'
+import { listDeletionRequests } from '@/lib/public-deletion-request'
 
 
 export default async function AdminSupportPage() {
@@ -49,6 +51,7 @@ export default async function AdminSupportPage() {
       admin_response,
       created_at,
       updated_at,
+      due_at,
       users:user_id (
         id,
         full_name,
@@ -64,6 +67,13 @@ export default async function AdminSupportPage() {
     console.error('[AdminSupportPage] error:', error)
   }
 
-  return <SupportTicketsPanel initialTickets={(tickets ?? []) as any} />
+  const deletionRequests = await listDeletionRequests()
+
+  return (
+    <>
+      <SupportTicketsPanel initialTickets={(tickets ?? []) as any} />
+      <DeletionRequestsPanel requests={deletionRequests} />
+    </>
+  )
 }
 

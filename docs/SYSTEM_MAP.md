@@ -1676,6 +1676,27 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.8-N10** Avukat paketi `docs/AVUKAT_PAKETI.md` (4 mesaj + teslim edilecek belge listesi). Gelen metinler `app/legal/page.tsx`'e, sürüm `lib/consent-shared.ts`'e.
 - **14.8-N11 [SATIŞ ÖNCESİ]** Fiyatlar KDV hariç (sahip kararı 2026-12-07). Bugün `SPOTLIGHT_PLAN_AMOUNTS` gösterilen tutarı aynen tahsil ediyor ve arayüzde
   KDV notu yok. Satış açılmadan önce: tahsilata KDV eklenmesi (oran muhasebeciyle), fiyat yanında "+ KDV", iyzico planlarının yeniden üretilmesi, mağaza fiyatları.
+- ✅ ~~**14.8-S8 [YÜKSEK]**~~ (2026-12-07, avukat 2. yanıtı + sahip kararı) Teklif "Kabul et" bağlayıcı sözleşme gibi okunuyordu: düğme "Görüşmeyi başlat",
+  teklif durumu "Görüşme başladı", iş birliği aşaması "Görüşülüyor" (web + mobil + bildirim). Bağlayıcı an = iki tarafın anlaşma özetini onaylaması; o anın değişmez kopyası
+  `collaboration_agreement_versions` (yalnızca service role) ve "Onaylanan anlaşma özetini indir" (`/api/collaborations/[id]/record?belge=anlasma`, mobilde imzalı bağlantı).
+  Markanın hesap e-postası teklif kabulünde artık açılmıyor (`get_offer_contact_email` yetkisi kaldırıldı, `20261207000040`).
+- ✅ ~~**14.8-S9 [ORTA]**~~ (2026-12-07) Kullanım hakkı serbest metindi: yapılandırılmış lisans alanları (mecra, süre, ülke, ücretli reklam, düzenleme, üçüncü kişiye
+  kullandırma) `collaboration_agreements.license_terms`; serbest metin "ek not". Değişince onaylar sıfırlanır. Web + mobil, kayıt ve onaylı sürümde. Test `tests/license-terms.test.ts`.
+- ✅ ~~**14.8-S10 [ORTA]**~~ (2026-12-07 sahip kararı "onaydan 30 gün sonra sil") Vergi levhası dosyası karardan 30 gün sonra depodan silinir (reddedilende açık itiraz /
+  yeni itiraz kararı beklenir); doğrulama sonucu kalır, `tax_verifications.file_purged_at`. Saatlik görev `purgeTaxDocuments`. Belge ekranındaki metin düzeltildi
+  ("üçüncü taraflara gönderilmez" yanlıştı: Supabase'te saklanıyor).
+- ✅ ~~**14.8-S11 [ORTA]**~~ (2026-12-07 sahip kararı) Adres yalnızca açık seçimle saklanır: "Sonraki iş birliklerim için kaydet" kutusu (varsayılan boş),
+  `collaboration_shipping.save_for_reuse`; öneri yalnızca kaydedilmiş adresten. Kaydedilmeyen adres ürün gönderildikten ya da iş birliği kapandıktan 30 gün sonra silinir
+  (saatlik `purgeExpiredShipping`). Web + mobil.
+- ✅ ~~**14.8-S12 [ORTA]**~~ (2026-12-07) KVKK başvuru usulü: destek talebinde "KVKK Başvurusu" türü (web + mobil), `support_tickets.due_at` = başvuru + 30 gün
+  (tetikleyici), admin destek panelinde kalan gün.
+- ✅ ~~**14.8-S13 [ORTA]**~~ (2026-12-07) Hesap silmeden önce: pencerede iş birliği kayıtlarını indirme bağlantıları ve açık anlaşmazlık uyarısı (web + mobil,
+  `/api/account/deletion-preview`, `/api/mobile/account/deletion-preview`).
+- ✅ ~~**14.8-S14 [YÜKSEK]**~~ (2026-12-07, Google Play şartı) Giriş yapmadan hesap silme talebi: `/hesap-silme` (alt bilgi + site haritası), `account_deletion_requests`
+  (yalnızca service role, IP başına günde 3, yanıt hesap var/yok bilgisini sızdırmaz), admin'e bildirim, `/admin/support`'ta liste + 30 gün sayacı. Hesap otomatik
+  silinmez: admin e-postadan doğrular, Kullanıcılar'dan siler. Mağaza formuna bu adres yazılmalı (sahip).
+- **14.8-N12 [AVUKAT]** Avukat 2. yanıtının kalanları: Supabase / Vercel standart sözleşme + 5 iş günü bildirim (acil), tüketiciye KDV dahil toplam (14.8-N11), cayma /
+  ayrı satın alma metni, marka taahhüt metni, Kullanıcı Sözleşmesi md. 4/6/7, 5651 trafik kaydı, saklama takvimi, VERBİS; metinler avukattan.
 
 ---
 

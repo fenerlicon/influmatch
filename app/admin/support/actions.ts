@@ -118,3 +118,20 @@ export async function addAdminResponse(
   }
 }
 
+
+/** Giriş yapmadan gelen hesap silme talebini kapatır (14.8-S14). Hesabın kendisi Kullanıcılar ekranından silinir. */
+export async function resolveDeletionRequest(requestId: string, status: 'done' | 'rejected') {
+  const access = await checkAdminAccess()
+  if (!access.isAdmin) return { error: access.error }
+  if (!/^[0-9a-f-]{36}$/i.test(requestId) || !['done', 'rejected'].includes(status)) return { error: 'Geçersiz talep.' }
+  const admin = createSupabaseAdminClient()
+  if (!admin) return { error: 'Sistem yapılandırma hatası.' }
+  const { error } = await admin
+    .from('account_deletion_requests')
+    .update({ status, handled_at: new Date().toISOString() })
+    .eq('id', requestId)
+    .eq('status', 'open')
+  if (error) return { error: 'Güncellenemedi.' }
+  revalidatePath('/admin/support')
+  return { success: true }
+}

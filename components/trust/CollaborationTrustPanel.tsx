@@ -87,6 +87,14 @@ export default function CollaborationTrustPanel({ collaborationId, trust }: { co
         </ButtonLink>
         <p className="mt-1 text-[11.5px] text-ink-faint">Anlaşma, teslimatlar, ödeme işaretleri, olaylar ve sohbet; yazdırılabilir sayfa.</p>
       </div>
+      {trust.confirmedAgreementUrl && (
+        <div>
+          <ButtonLink href={trust.confirmedAgreementUrl} target="_blank" rel="noopener" size="sm" variant="ghost" leftIcon={<FileDown />}>
+            Onaylanan anlaşma özetini indir
+          </ButtonLink>
+          <p className="mt-1 text-[11.5px] text-ink-faint">İki tarafın onayladığı son sürümün onay anındaki kopyası.</p>
+        </div>
+      )}
     </div>
   )
 }

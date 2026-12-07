@@ -28,7 +28,7 @@ export interface RoomSource {
 
 const OFFER_STATUS: Record<string, { label: string; tone: ChipTone }> = {
   pending: { label: 'Yanıt bekliyor', tone: 'warning' },
-  accepted: { label: 'Kabul edildi', tone: 'success' },
+  accepted: { label: 'Görüşme başladı', tone: 'success' },
   rejected: { label: 'Reddedildi', tone: 'neutral' },
   expired: { label: 'Süresi doldu', tone: 'neutral' },
   withdrawn: { label: 'Geri çekildi', tone: 'neutral' },

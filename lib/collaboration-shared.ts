@@ -7,7 +7,7 @@ export type CollaborationAction = 'start' | 'publish' | 'approve' | 'cancel' | '
 export const COLLABORATION_STATUSES: CollaborationStatus[] = ['agreed', 'in_progress', 'published', 'completed', 'cancelled']
 
 export const COLLABORATION_STATUS_LABELS: Record<CollaborationStatus, string> = {
-  agreed: 'Anlaşıldı',
+  agreed: 'Görüşülüyor',
   in_progress: 'İçerik hazırlanıyor',
   published: 'Yayında, onay bekliyor',
   completed: 'Tamamlandı',
@@ -25,7 +25,7 @@ export interface CollaborationStageRef {
 
 /** Listelerde kısa aşama etiketi. */
 export const COLLABORATION_STAGE_SHORT_LABELS: Record<CollaborationStatus, string> = {
-  agreed: 'Anlaşıldı',
+  agreed: 'Görüşülüyor',
   in_progress: 'Devam ediyor',
   published: 'Yayında',
   completed: 'Tamamlandı',

@@ -9,7 +9,13 @@ import { MapPin, Pencil, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button, Card, CardBody, CardHeader, Field, Input, Notice, Textarea } from '@/components/ui'
 import { markShippedAction, saveShippingAction } from '@/app/dashboard/collaborations/[id]/actions'
-import { SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
+import {
+  SHIPPING_ALT_ADDRESS_HINT,
+  SHIPPING_BRAND_CLOSED_NOTE,
+  SHIPPING_BRAND_LOCKED_NOTE,
+  SHIPPING_LIMITS,
+  SHIPPING_SAVE_HINT,
+  SHIPPING_SAVE_LABEL, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
 import { formatPhone } from '@/lib/phone-shared'
 
 const EMPTY: ShippingAddress = { recipient_name: '', phone: '', address_line: '', district: '', city: '', postal_code: null, note: null }
@@ -38,13 +44,15 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
   const [form, setForm] = useState<ShippingAddress>({ ...EMPTY, ...(shipping.address ?? {}), phone: shipping.address ? formatPhone(shipping.address.phone) : '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Açık seçim, varsayılan boş (14.8-S11). Kayıtlı adresi düzenlerken mevcut seçim gelir.
+  const [saveForReuse, setSaveForReuse] = useState(!!saved && !!shipping.saveForReuse)
 
   const set = (key: keyof ShippingAddress) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [key]: e.target.value })
 
-  const save = async (input: ShippingAddress = form) => {
+  const save = async (input: ShippingAddress = form, reuse: boolean = saveForReuse) => {
     setError(null)
     setBusy(true)
-    const result = await saveShippingAction(collaborationId, { ...input }).catch(() => ({ error: 'Bağlantı hatası.' }))
+    const result = await saveShippingAction(collaborationId, { ...input, save_for_reuse: reuse }).catch(() => ({ error: 'Bağlantı hatası.' }))
     setBusy(false)
     if (!('success' in result) || !result.success) return setError(('error' in result && result.error) || 'Kaydedilemedi.')
     toast.success(result.message)
@@ -125,6 +133,13 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
             <Field label="Not" hint="İsteğe bağlı (ör. kapıcıya bırakılabilir)">
               {(p) => <Input {...p} maxLength={SHIPPING_LIMITS.noteMax} value={form.note ?? ''} onChange={set('note')} />}
             </Field>
+            <label className="flex items-start gap-2 text-[13px] text-ink">
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-gold" checked={saveForReuse} onChange={(e) => setSaveForReuse(e.target.checked)} />
+              <span>
+                {SHIPPING_SAVE_LABEL}
+                <span className="block text-xs text-ink-faint">{SHIPPING_SAVE_HINT}</span>
+              </span>
+            </label>
             {error && <Notice tone="danger">{error}</Notice>}
             <div className="flex gap-2">
               <Button type="submit" size="sm" variant="primary" loading={busy} leftIcon={<MapPin />}>
@@ -143,7 +158,7 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
             <AddressText a={suggestion} />
             {error && <Notice tone="danger">{error}</Notice>}
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="primary" loading={busy} leftIcon={<MapPin />} onClick={() => void save(suggestion)}>
+              <Button size="sm" variant="primary" loading={busy} leftIcon={<MapPin />} onClick={() => void save(suggestion, true)}>
                 Bu adresi paylaş
               </Button>
               <Button size="sm" variant="ghost" leftIcon={<Pencil />} onClick={() => setEditing(true)}>

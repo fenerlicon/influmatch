@@ -46,6 +46,9 @@ describe('web ↔ mobil sabitleri', () => {
     expect(mobileShipping.SHIPPING_BRAND_LOCKED_NOTE).toBe(webShipping.SHIPPING_BRAND_LOCKED_NOTE)
     expect(mobileShipping.SHIPPING_BRAND_CLOSED_NOTE).toBe(webShipping.SHIPPING_BRAND_CLOSED_NOTE)
     expect(mobileShipping.SHIPPING_ALT_ADDRESS_HINT).toBe(webShipping.SHIPPING_ALT_ADDRESS_HINT)
+    expect(mobileShipping.SHIPPING_SAVE_LABEL).toBe(webShipping.SHIPPING_SAVE_LABEL)
+    expect(mobileShipping.SHIPPING_SAVE_HINT).toBe(webShipping.SHIPPING_SAVE_HINT)
+    expect(mobileShipping.SHIPPING_RETENTION_DAYS).toBe(webShipping.SHIPPING_RETENTION_DAYS)
     expect(mobileShipping.shippingInfluencerNote('Marka', 'İş')).toBe(webShipping.shippingInfluencerNote('Marka', 'İş'))
   })
 
@@ -86,6 +89,14 @@ describe('web ↔ mobil sabitleri', () => {
     }
     expect(mobileWorkspace.revisionUsageText(1, 2)).toBe(webWorkspace.revisionUsageText(1, 2))
     expect(mobileWorkspace.reliabilityText(3, 2)).toBe(webWorkspace.reliabilityText(3, 2))
+    expect(mobileWorkspace.LICENSE_CHANNELS).toEqual(webWorkspace.LICENSE_CHANNELS)
+    expect(mobileWorkspace.LICENSE_CHANNEL_LABELS).toEqual(webWorkspace.LICENSE_CHANNEL_LABELS)
+    expect(mobileWorkspace.LICENSE_DURATION_LABELS).toEqual(webWorkspace.LICENSE_DURATION_LABELS)
+    expect(mobileWorkspace.LICENSE_REGION_LABELS).toEqual(webWorkspace.LICENSE_REGION_LABELS)
+    expect(mobileWorkspace.DEFAULT_LICENSE_TERMS).toEqual(webWorkspace.DEFAULT_LICENSE_TERMS)
+    const terms = { channels: ['brand_social' as const], duration: '3m' as const, region: 'tr' as const, paid_ads: true, editing: false, third_party: false }
+    expect(mobileWorkspace.licenseSummaryRows(terms)).toEqual(webWorkspace.licenseSummaryRows(terms))
+    expect(mobileWorkspace.licenseNeedsDuration(terms)).toBe(webWorkspace.licenseNeedsDuration(terms))
   })
 
   it('müsaitlik', () => {

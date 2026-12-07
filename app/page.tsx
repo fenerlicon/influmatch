@@ -150,7 +150,7 @@ export default function Home({ searchParams }: HomeProps) {
                   </div>
                   <span className="chip">
                     <i className="d" />
-                    Anlaşıldı
+                    Görüşülüyor
                   </span>
                 </div>
                 <div className="row">
@@ -203,7 +203,7 @@ export default function Home({ searchParams }: HomeProps) {
                 <div className="k">İş akışı</div>
                 <p className="cur">Şu an: İçerik hazırlanıyor</p>
                 <div className="stages">
-                  <span className="stg done">Anlaşıldı</span>
+                  <span className="stg done">Görüşülüyor</span>
                   <span className="stg now">İçerik</span>
                   <span className="stg">Yayında</span>
                   <span className="stg">Bitti</span>
@@ -350,7 +350,7 @@ export default function Home({ searchParams }: HomeProps) {
                   Anlaşmadan ödemeye, <em>hiçbir şey</em> kaybolmaz.
                 </h3>
                 <p>
-                  Anlaşıldı, İçerik hazırlanıyor, Yayında, Tamamlandı. Her aşamada anlaşma özeti, teslimatlar, revize sayacı, yayın
+                  Görüşülüyor, İçerik hazırlanıyor, Yayında, Tamamlandı. Her aşamada anlaşma özeti, teslimatlar, revize sayacı, yayın
                   linki ve ödeme teyidi aynı yerde.
                 </p>
               </div>
@@ -364,7 +364,7 @@ export default function Home({ searchParams }: HomeProps) {
                     </span>
                   </div>
                   <div className="stages">
-                    <span className="stg done">Anlaşıldı</span>
+                    <span className="stg done">Görüşülüyor</span>
                     <span className="stg done">İçerik hazırlanıyor</span>
                     <span className="stg now">Yayında</span>
                     <span className="stg">Tamamlandı</span>

@@ -11,10 +11,10 @@ import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { displayNameOf, notifyUser } from '@/lib/notify'
 import { isMissingTableError } from '@/lib/consent'
 import { normalizePhone } from '@/lib/phone-shared'
-import { SHIPPING_LIMITS, shippingInfluencerNote, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
+import { SHIPPING_LIMITS, SHIPPING_RETENTION_DAYS, shippingInfluencerNote, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
 
 const COLUMNS = 'recipient_name, phone, address_line, district, city, postal_code, note'
-const COLUMNS_WITH_SHIPPED = `${COLUMNS}, shipped_at`
+const COLUMNS_WITH_SHIPPED = `${COLUMNS}, shipped_at, save_for_reuse`
 const ACTIVE_STATUSES = ['agreed', 'in_progress', 'published']
 
 interface CollabLite {
@@ -91,7 +91,7 @@ export async function shippingViewFor(
     if (!isMissingTableError(error)) console.error('[shipping] okunamadı:', error.message)
     return null
   }
-  const row = (data as ShippingRow | null) ?? null
+  const row = (data as (ShippingRow & { save_for_reuse?: boolean | null }) | null) ?? null
   const shippedAt = row?.shipped_at ?? null
 
   if (isBrand) {
@@ -104,16 +104,17 @@ export async function shippingViewFor(
 
   const canEdit = ACTIVE_STATUSES.includes(collab.status)
   const note = shippingInfluencerNote(await displayNameOf(admin, collab.brand_id), collab.title || 'İş birliği')
-  if (row) return { needed: true, address: pickAddress(row), suggested: false, canEdit, lockedForBrand: false, shippedAt, note }
-  // Öneri: influencer'ın en son girdiği adres (yeniden yazmasın diye; kaydetmeden markaya görünmez).
+  if (row) return { needed: true, address: pickAddress(row), suggested: false, canEdit, lockedForBrand: false, shippedAt, note, saveForReuse: !!row.save_for_reuse }
+  // Öneri: influencer'ın "sonraki iş birliklerim için kaydet" dediği en son adres (14.8-S11; kaydetmeden markaya görünmez).
   const { data: last } = await admin
     .from('collaboration_shipping')
     .select(COLUMNS)
     .eq('influencer_id', viewerId)
+    .eq('save_for_reuse', true)
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  return { needed: true, address: last ? pickAddress(last as ShippingRow) : null, suggested: !!last, canEdit, lockedForBrand: false, shippedAt: null, note }
+  return { needed: true, address: last ? pickAddress(last as ShippingRow) : null, suggested: !!last, canEdit, lockedForBrand: false, shippedAt: null, note, saveForReuse: !!last }
 }
 
 /** Marka ürünü gönderdi olarak işaretler; adres markaya kapanır, influencer'a bildirim (adres içermez). */
@@ -175,11 +176,13 @@ export async function saveShippingAs(userId: string, collaborationId: string, in
 
   const checked = validateShipping(input as Record<string, unknown>)
   if ('error' in checked) return { error: checked.error }
+  // Açık seçim (14.8-S11): yalnızca kutu işaretliyse sonraki iş birlikleri için saklanır; varsayılan hayır.
+  const saveForReuse = !!input && typeof input === 'object' && (input as Record<string, unknown>).save_for_reuse === true
   const now = new Date().toISOString()
   const { error } = await admin
     .from('collaboration_shipping')
     // Yeniden kaydetmek yeni bir gönderim demektir: "gönderildi" işareti sıfırlanır, adres markaya yeniden açılır.
-    .upsert({ collaboration_id: c.id, influencer_id: userId, ...checked.value, shipped_at: null, updated_at: now }, { onConflict: 'collaboration_id' })
+    .upsert({ collaboration_id: c.id, influencer_id: userId, ...checked.value, save_for_reuse: saveForReuse, shipped_at: null, updated_at: now }, { onConflict: 'collaboration_id' })
   if (error) {
     console.error('[shipping] kaydedilemedi:', error.message)
     return { error: 'Adres kaydedilemedi. Lütfen tekrar deneyin.' }
@@ -224,7 +227,48 @@ export async function deleteSavedShippingAs(userId: string): Promise<{ success: 
       return { success: false, error: 'Adresler silinemedi. Lütfen tekrar deneyin.' }
     }
   }
+  // Kalan (gönderimi süren) adresler artık öneri olmaz ve gönderimden 30 gün sonra silinir.
+  if (rows.length > removable.length) {
+    await admin.from('collaboration_shipping').update({ save_for_reuse: false }).eq('influencer_id', userId)
+  }
   return { success: true, deleted: removable.length, kept: rows.length - removable.length }
+}
+
+/**
+ * Saklama süresi (14.8-S11): "sonraki iş birliklerim için kaydet" işaretlenmemiş adres, ürün gönderildikten ya da iş birliği
+ * tamamlandıktan / iptal edildikten SHIPPING_RETENTION_DAYS gün sonra silinir. Saatlik görev çağırır.
+ */
+export async function purgeExpiredShipping(admin: SupabaseClient, opts: { limit?: number } = {}): Promise<{ deleted: number }> {
+  const cutoff = new Date(Date.now() - SHIPPING_RETENTION_DAYS * 86_400_000).toISOString()
+  const limit = opts.limit ?? 200
+  const { data, error } = await admin
+    .from('collaboration_shipping')
+    .select('collaboration_id, shipped_at, collaborations(status, completed_at, cancelled_at)')
+    .eq('save_for_reuse', false)
+    .limit(limit * 5)
+  if (error) {
+    if (!isMissingTableError(error)) console.error('[shipping] saklama taraması:', error.message)
+    return { deleted: 0 }
+  }
+  type Row = { collaboration_id: string; shipped_at: string | null; collaborations: CollabDates | CollabDates[] | null }
+  type CollabDates = { status: string; completed_at: string | null; cancelled_at: string | null }
+  const expired = ((data ?? []) as unknown as Row[])
+    .filter((r) => {
+      const c = Array.isArray(r.collaborations) ? r.collaborations[0] : r.collaborations
+      if (!c) return true // iş birliği silinmiş: adresin dayanağı kalmadı
+      if (r.shipped_at && r.shipped_at < cutoff) return true
+      const closedAt = c.status === 'completed' ? c.completed_at : c.status === 'cancelled' ? c.cancelled_at : null
+      return !!closedAt && closedAt < cutoff
+    })
+    .slice(0, limit)
+    .map((r) => r.collaboration_id)
+  if (!expired.length) return { deleted: 0 }
+  const { error: delError } = await admin.from('collaboration_shipping').delete().in('collaboration_id', expired).eq('save_for_reuse', false)
+  if (delError) {
+    console.error('[shipping] saklama silme:', delError.message)
+    return { deleted: 0 }
+  }
+  return { deleted: expired.length }
 }
 
 export function deletedShippingMessage(r: { deleted: number; kept: number }): string {

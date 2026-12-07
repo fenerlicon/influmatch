@@ -19,7 +19,7 @@ export default async function OnboardingAgePage() {
   if (!(await needsAgeConfirmation(user.id, profile.role as string | null))) redirect('/dashboard')
 
   return (
-    <OnboardingShell eyebrow="Son bir adım" title="Yaş onayı" description="Hesabını kullanmaya devam etmek için 18 yaşından büyük olduğunu onaylaman gerekiyor.">
+    <OnboardingShell eyebrow="Son bir adım" title="Yaş onayı" description="Hesabını kullanmaya devam etmek için 18 yaşını doldurduğunu onaylaman gerekiyor.">
       <AgeForm />
     </OnboardingShell>
   )

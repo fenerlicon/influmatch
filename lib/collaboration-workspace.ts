@@ -26,6 +26,7 @@ import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { displayNameOf, notifyUser } from '@/lib/notify'
 import { listCollaborationsFor, validatePublishUrl, type CollaborationListItem, type CollaborationRow } from '@/lib/collaborations'
 import { ticketCode } from '@/lib/support-ticket'
+import type { ConfirmedAgreementSnapshot } from '@/lib/collaboration-record'
 import { campaignBriefForCollaboration } from '@/lib/campaigns'
 import type { CampaignBrief } from '@/lib/campaigns-shared'
 import { getDeliverableMetricsFor, startDeliverableTracking } from '@/lib/post-metrics'
@@ -61,7 +62,9 @@ import {
   PAYMENT_TYPE_LABELS,
   WORKSPACE_ACTIONS,
   formatTry,
+  normalizeLicenseTerms,
   type AgreementInput,
+  type LicenseTerms,
   type AgreementPaymentType,
   type DeliverableAction,
   type DeliverableKind,
@@ -83,6 +86,8 @@ export interface AgreementRow {
   fee_amount: number | null
   payment_type: AgreementPaymentType
   usage_rights: string | null
+  /** Yapılandırılmış lisans koşulları (14.8-S9); eski kayıtlarda null. */
+  license_terms: LicenseTerms | null
   revision_limit: number
   /** Ödeme vadesi (2026-11-23). Tablo / kolon canlıda değilse alan gelmez. */
   payment_due_date?: string | null
@@ -200,10 +205,12 @@ export interface WorkspaceTrust {
   /** Karşı tarafın gecikme sayıları (marka: geç ödeme, influencer: geç teslim). */
   otherLateStats: LateStats | null
   recordUrl: string
+  /** İki tarafın onayladığı son anlaşma özeti sürümü (14.8-S8); henüz yoksa null. */
+  confirmedAgreementUrl: string | null
 }
 
 const AGREEMENT_COLUMNS =
-  'collaboration_id, fee_amount, payment_type, usage_rights, revision_limit, version, drafted_by, updated_by, brand_confirmed_at, influencer_confirmed_at, created_at, updated_at'
+  'collaboration_id, fee_amount, payment_type, usage_rights, license_terms, revision_limit, version, drafted_by, updated_by, brand_confirmed_at, influencer_confirmed_at, created_at, updated_at'
 /** Ödeme vadesi kolonu canlıdaysa (güvenli iş birliği SQL'i çalıştıysa). */
 const AGREEMENT_COLUMNS_TRUST = `${AGREEMENT_COLUMNS}, payment_due_date`
 const agreementColumns = (ready: boolean) => (ready ? AGREEMENT_COLUMNS_TRUST : AGREEMENT_COLUMNS)
@@ -255,6 +262,7 @@ interface NormalizedAgreement {
   fee_amount: number | null
   payment_type: AgreementPaymentType
   usage_rights: string | null
+  license_terms: LicenseTerms
   revision_limit: number
   deliverables: Array<{ id: string | null; kind: DeliverableKind; quantity: number; note: string | null; due_date: string | null }>
 }
@@ -288,6 +296,9 @@ function normalizeAgreement(
   if (!Number.isInteger(revision) || revision < 0 || revision > AGREEMENT_LIMITS.maxRevisions) {
     return { error: `Revize sayısı 0 ile ${AGREEMENT_LIMITS.maxRevisions} arasında olmalı.` }
   }
+
+  const license = normalizeLicenseTerms(input.license_terms)
+  if ('error' in license) return { error: license.error }
 
   const list = Array.isArray(input.deliverables) ? input.deliverables : []
   if (list.length === 0) return { error: 'En az bir teslimat ekleyin.' }
@@ -324,6 +335,7 @@ function normalizeAgreement(
       fee_amount: fee,
       payment_type: paymentType,
       usage_rights: cleanText(input.usage_rights, AGREEMENT_LIMITS.usageRightsMax) || null,
+      license_terms: license.value,
       revision_limit: revision,
       deliverables,
     },
@@ -534,6 +546,18 @@ async function buildTrust(
   deliverables: DeliverableRow[],
   enabled: boolean,
 ): Promise<WorkspaceTrust> {
+  // Onaylı sürüm tablosu yalnızca service role ile okunur; taraf olduğu yukarıda RLS ile doğrulandı.
+  let hasConfirmedVersion = false
+  {
+    const adminClient = createSupabaseAdminClient()
+    if (adminClient) {
+      const { count } = await adminClient
+        .from('collaboration_agreement_versions')
+        .select('version', { count: 'exact', head: true })
+        .eq('collaboration_id', collab.id)
+      hasConfirmedVersion = (count ?? 0) > 0
+    }
+  }
   const finished =
     collab.status === 'cancelled'
       ? null
@@ -551,6 +575,7 @@ async function buildTrust(
     nondeliveryAvailableAt: {},
     otherLateStats: null,
     recordUrl: `/api/collaborations/${collab.id}/record`,
+    confirmedAgreementUrl: hasConfirmedVersion ? `/api/collaborations/${collab.id}/record?belge=anlasma` : null,
   }
   if (!enabled) return base
   const [reminders, disputes, otherLateStats] = await Promise.all([
@@ -611,12 +636,16 @@ export function parseWorkspaceInput(body: unknown): WorkspaceActionInput | null 
 
 const stale = { error: 'İş birliği bu arada güncellenmiş. Sayfayı yenileyip tekrar deneyin.' } as const
 
-function agreementSignature(a: Pick<NormalizedAgreement, 'payment_due_date' | 'fee_amount' | 'payment_type' | 'usage_rights' | 'revision_limit' | 'deliverables'>) {
+function agreementSignature(
+  a: Pick<NormalizedAgreement, 'payment_due_date' | 'fee_amount' | 'payment_type' | 'usage_rights' | 'revision_limit' | 'deliverables'> & { license_terms: LicenseTerms | null },
+) {
+  const l = a.license_terms
   return JSON.stringify([
     a.payment_due_date,
     a.fee_amount,
     a.payment_type,
     a.usage_rights,
+    l ? [l.channels, l.duration, l.region, l.paid_ads, l.editing, l.third_party] : null,
     a.revision_limit,
     a.deliverables.map((d) => [d.id, d.kind, d.quantity, d.note, d.due_date]),
   ])
@@ -663,6 +692,8 @@ export async function runWorkspaceAction(userId: string, collaborationId: string
         .select('brand_confirmed_at, influencer_confirmed_at')
       if (!updated?.length) return stale
       const both = isConfirmed(updated[0] as AgreementRow)
+      // İki taraf onayladıysa bu sürümün değişmez kopyası saklanır (indirilebilir, 14.8-S8).
+      if (both) await storeConfirmedAgreement(admin, collab, agreement, updated[0] as AgreementRow)
       const name = await displayNameOf(admin, userId)
       await notifyUser(
         {
@@ -764,6 +795,47 @@ export async function runWorkspaceAction(userId: string, collaborationId: string
   }
 }
 
+/**
+ * İki tarafın onayladığı anlaşma özetinin değişmez kopyası (14.8-S8). Sonraki değişiklikler yeni sürüm olur;
+ * taraflar /api/collaborations/[id]/record?belge=anlasma ile son onaylanan sürümü indirir. Yazılamazsa onay yine geçerli.
+ */
+async function storeConfirmedAgreement(admin: SupabaseClient, collab: CollaborationRow, agreement: AgreementRow, confirmed: AgreementRow) {
+  try {
+    const [{ data: deliverables }, { data: users }] = await Promise.all([
+      admin.from('collaboration_deliverables').select('kind, quantity, note, due_date, position, created_at').eq('collaboration_id', collab.id).order('position').order('created_at'),
+      admin.from('users').select('id, full_name, username').in('id', [collab.brand_id, collab.influencer_id]),
+    ])
+    const people = new Map(((users ?? []) as Array<{ id: string; full_name: string | null; username: string | null }>).map((u) => [u.id, u]))
+    const party = (id: string) => ({ name: people.get(id)?.full_name || (people.get(id)?.username ? `@${people.get(id)?.username}` : '—'), username: people.get(id)?.username ?? null })
+    const snapshot: ConfirmedAgreementSnapshot = {
+      collaborationId: collab.id,
+      title: collab.title,
+      brand: party(collab.brand_id),
+      influencer: party(collab.influencer_id),
+      fee: formatTry(agreement.fee_amount),
+      paymentType: PAYMENT_TYPE_LABELS[agreement.payment_type] ?? agreement.payment_type,
+      paymentDueDate: agreement.payment_due_date ?? null,
+      usageRights: agreement.usage_rights,
+      license: agreement.license_terms ?? null,
+      revisionLimit: agreement.revision_limit,
+      version: agreement.version,
+      brandConfirmedAt: confirmed.brand_confirmed_at,
+      influencerConfirmedAt: confirmed.influencer_confirmed_at,
+      deliverables: ((deliverables ?? []) as Array<{ kind: DeliverableKind; quantity: number; note: string | null; due_date: string | null }>).map((d) => ({
+        label: `${DELIVERABLE_KIND_LABELS[d.kind] ?? d.kind}${d.quantity > 1 ? ` ×${d.quantity}` : ''}`,
+        note: d.note,
+        dueDate: d.due_date,
+      })),
+    }
+    const { error } = await admin
+      .from('collaboration_agreement_versions')
+      .upsert({ collaboration_id: collab.id, version: agreement.version, snapshot }, { onConflict: 'collaboration_id,version', ignoreDuplicates: true })
+    if (error) console.error('[collaboration-workspace] onaylı sürüm:', error.message)
+  } catch (e) {
+    console.error('[collaboration-workspace] onaylı sürüm:', e)
+  }
+}
+
 async function saveAgreement(
   admin: SupabaseClient,
   collab: CollaborationRow,
@@ -809,6 +881,7 @@ async function saveAgreement(
       fee_amount: agreement.fee_amount,
       payment_type: agreement.payment_type,
       usage_rights: agreement.usage_rights,
+      license_terms: agreement.license_terms ?? null,
       revision_limit: agreement.revision_limit,
       deliverables: [...existing]
         .sort((a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at))
@@ -852,6 +925,12 @@ async function saveAgreement(
     }
     const fallback = await saveAgreementSequential(admin, collab.id, agreement, userId, next, removed, fields, now)
     if (fallback) return fallback
+  }
+
+  // Lisans koşulları ayrı yazılır (save_collaboration_agreement fonksiyonu bilmez); onaylar RPC'de zaten sıfırlandı.
+  {
+    const { error: licenseError } = await admin.from('collaboration_agreements').update({ license_terms: next.license_terms }).eq('collaboration_id', collab.id)
+    if (licenseError) console.error('[collaboration-workspace] lisans koşulları:', licenseError.message)
   }
 
   // Ödeme vadesi ayrı yazılır (save_collaboration_agreement fonksiyonu vadeyi bilmez). Yazılamazsa kayıt yine geçerli; hata günlüğe.

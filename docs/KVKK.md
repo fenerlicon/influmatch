@@ -280,3 +280,17 @@ Metinler **değiştirilmedi**; aşağıdaki liste avukata verilecek. Kaynak: `ap
 | Takas şablonu (gönderim masrafı, iade, revizyon, reklam açıklaması, içerik kullanım hakkı) şimdi belirlenmeli | Anlaşma özetinde teslimat, kullanım hakkı, revize sayısı alanları var; masraf / iade / teslim edilememe alanı yok | Avukat metni + sahibin onayıyla anlaşma özetine alan eklenebilir (14.8-N8) |
 
 Avukata gidecek 4 mesaj ve teslim edilecek belge listesi: `docs/AVUKAT_PAKETI.md`.
+
+### 7.1 Avukatın 2. yanıtı (2026-12-07) — yapılanlar
+
+| Bulgu | Yapılan |
+|---|---|
+| "Kabul et" sözleşme kurulmuş gibi okunuyor | Düğme "Görüşmeyi başlat", aşama "Görüşülüyor"; bağlayıcı an iki tarafın anlaşma özeti onayı; onaylı sürüm indirilebilir; e-posta otomatik paylaşılmıyor (14.8-S8) |
+| Kullanım hakkı yapılandırılmalı | Mecra, süre, ülke, ücretli reklam, düzenleme, üçüncü kişiye kullandırma alanları (14.8-S9) |
+| Vergi levhası ekranı "üçüncü taraflara gönderilmez" diyor, yanlış | Metin düzeltildi; dosya karardan 30 gün sonra silinir, sonuç kalır (14.8-S10) |
+| Adres "bu iş için paylaş" ile "kaydet" ayrılmalı | Ayrı, varsayılan boş kutu; kaydedilmeyen adres 30 gün sonra silinir (14.8-S11) |
+| KVKK başvuru usulü, 30 gün | Destek talebinde KVKK türü + 30 gün sayacı (14.8-S12) |
+| Silmeden önce kayıt koruma | Silme penceresinde kayıt indirme + açık anlaşmazlık uyarısı (14.8-S13) |
+| Mağaza: girişsiz hesap silme | `/hesap-silme` (14.8-S14) |
+| "18 yaşını doldurdum" ifadesi | Onay metni buna göre (14.8-S6) |
+| Kalanlar (sahip + avukat) | Yurt dışı aktarım sözleşmesi + bildirim (acil), KDV dahil gösterim, cayma, marka taahhüdü, sözleşme maddeleri, 5651, saklama takvimi, VERBİS (14.8-N12) |

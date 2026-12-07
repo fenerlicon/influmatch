@@ -19,6 +19,15 @@ import {
     DELIVERABLE_KIND_LABELS,
     DELIVERABLE_STATUS,
     PAYMENT_TYPE_LABELS,
+    DEFAULT_LICENSE_TERMS,
+    LICENSE_CHANNELS,
+    LICENSE_CHANNEL_LABELS,
+    LICENSE_DURATIONS,
+    LICENSE_DURATION_LABELS,
+    LICENSE_REGIONS,
+    LICENSE_REGION_LABELS,
+    licenseNeedsDuration,
+    licenseSummaryRows,
     formatTryAmount,
     reliabilityText,
     revisionUsageText,
@@ -33,8 +42,52 @@ import {
 // web'in sunucu kodundan geçer (lib/collaboration-workspace.ts). Taslak link ya da R2'ye yüklenen dosya (2026-11-24, teslim kilidi:
 // marka önizler, indirme influencer "Ödeme alındı" işaretleyince açılır; components/DeliverableFile.js).
 
+// Yapılandırılmış lisans koşulları (14.8-S9); web components/dashboard/CollaborationWorkspace.tsx LicenseEditor ile aynı alanlar.
+function LicenseEditor({ value, onChange }) {
+    const needsDuration = licenseNeedsDuration(value);
+    const toggleChannel = (c) => {
+        const has = value.channels.includes(c);
+        onChange({ ...value, channels: has ? value.channels.filter((x) => x !== c) : [...value.channels, c] });
+    };
+    const flags = [
+        ['paid_ads', 'Ücretli reklamda kullanılabilir'],
+        ['editing', 'Marka içeriği düzenleyebilir (kırpma, altyazı vb.)'],
+        ['third_party', 'Üçüncü kişilere kullandırılabilir (ajans, bayi vb.)'],
+    ];
+    return (
+        <View className="bg-s2 border border-line rounded-2xl p-3" style={{ gap: 10 }}>
+            <Text variant="small" weight="medium" tone="fg2">Kullanım hakkı</Text>
+            <Text variant="caption" tone="fg3">İçerik nerede kullanılabilir?</Text>
+            <View style={{ gap: 6 }}>
+                {LICENSE_CHANNELS.map((c) => (
+                    <FilterChip key={c} label={LICENSE_CHANNEL_LABELS[c]} selected={value.channels.includes(c)} onPress={() => toggleChannel(c)} />
+                ))}
+            </View>
+            <Text variant="caption" tone="fg3">Markanın kullanım süresi{needsDuration ? '' : ': yalnızca üreticinin paylaşımı'}</Text>
+            {needsDuration ? (
+                <ChipRow>
+                    {LICENSE_DURATIONS.map((d) => (
+                        <FilterChip key={d} label={LICENSE_DURATION_LABELS[d]} selected={value.duration === d} onPress={() => onChange({ ...value, duration: d })} />
+                    ))}
+                </ChipRow>
+            ) : null}
+            <Text variant="caption" tone="fg3">Ülke</Text>
+            <ChipRow>
+                {LICENSE_REGIONS.map((r) => (
+                    <FilterChip key={r} label={LICENSE_REGION_LABELS[r]} selected={value.region === r} onPress={() => onChange({ ...value, region: r })} />
+                ))}
+            </ChipRow>
+            <View style={{ gap: 6 }}>
+                {flags.map(([key, label]) => (
+                    <FilterChip key={key} label={label} selected={!!value[key]} onPress={() => onChange({ ...value, [key]: !value[key] })} />
+                ))}
+            </View>
+        </View>
+    );
+}
+
 const COLLAB_STATUS = {
-    agreed: { label: 'Anlaşıldı', tone: 'info', stage: 1 },
+    agreed: { label: 'Görüşülüyor', tone: 'info', stage: 1 },
     in_progress: { label: 'İçerik hazırlanıyor', tone: 'warning', stage: 2 },
     published: { label: 'Yayında, onay bekliyor', tone: 'gold', stage: 3 },
     completed: { label: 'Tamamlandı', tone: 'success', stage: 5 },
@@ -160,6 +213,7 @@ export default function CollaborationDetailScreen({ navigation, route }) {
             fee_amount: agreement?.fee_amount != null ? String(agreement.fee_amount) : '',
             revision_limit: String(agreement?.revision_limit ?? 2),
             usage_rights: agreement?.usage_rights || '',
+            license_terms: agreement?.license_terms || { ...DEFAULT_LICENSE_TERMS },
             payment_due_date: agreement?.payment_due_date || '',
             // Teslimat yoksa kampanyanın varsayılan teslimatlarıyla (3.19) ya da tek Reels satırıyla başlar.
             deliverables: deliverables.length
@@ -180,6 +234,7 @@ export default function CollaborationDetailScreen({ navigation, route }) {
                     fee_amount: draft.fee_amount.trim() === '' ? null : Number(draft.fee_amount),
                     revision_limit: Number(draft.revision_limit),
                     usage_rights: draft.usage_rights,
+                    license_terms: draft.license_terms,
                     ...(ws?.trust?.enabled ? { payment_due_date: draft.payment_due_date || null } : {}),
                     deliverables: draft.deliverables.map((d) => ({
                         id: d.id,
@@ -366,7 +421,10 @@ export default function CollaborationDetailScreen({ navigation, route }) {
                             <KeyValue label="Ücret" value={`${formatTryAmount(agreement.fee_amount)} · ${PAYMENT_TYPE_LABELS[agreement.payment_type] || ''}`} />
                             <KeyValue label="Revize hakkı" value={String(agreement.revision_limit)} />
                             {ws.trust?.enabled ? <KeyValue label="Ödeme vadesi" value={agreement.payment_due_date ? formatDate(agreement.payment_due_date) : '—'} /> : null}
-                            <KeyValue label="Kullanım hakkı" value={agreement.usage_rights || '—'} />
+                            {licenseSummaryRows(agreement.license_terms).map((row) => (
+                                <KeyValue key={row.label} label={row.label} value={row.value} />
+                            ))}
+                            <KeyValue label={agreement.license_terms ? 'Kullanım hakkı notu' : 'Kullanım hakkı'} value={agreement.usage_rights || '—'} />
                             <KeyValue label="Marka onayı" value={agreement.brand_confirmed_at ? formatDateTime(agreement.brand_confirmed_at) : 'Bekleniyor'} valueTone={agreement.brand_confirmed_at ? undefined : 'fg3'} />
                             <KeyValue label="Influencer onayı" value={agreement.influencer_confirmed_at ? formatDateTime(agreement.influencer_confirmed_at) : 'Bekleniyor'} valueTone={agreement.influencer_confirmed_at ? undefined : 'fg3'} last />
                         </View>
@@ -683,8 +741,9 @@ export default function CollaborationDetailScreen({ navigation, route }) {
                                 onChange={(v) => setDraft({ ...draft, payment_due_date: v || '' })}
                             />
                         ) : null}
+                        <LicenseEditor value={draft.license_terms} onChange={(license_terms) => setDraft({ ...draft, license_terms })} />
                         <TextField
-                            label="Kullanım hakkı (kısa)"
+                            label="Kullanım hakkı ek notu (isteğe bağlı)"
                             value={draft.usage_rights}
                             onChangeText={(v) => setDraft({ ...draft, usage_rights: v })}
                             multiline
