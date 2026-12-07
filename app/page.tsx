@@ -182,7 +182,7 @@ export default function Home({ searchParams }: HomeProps) {
                 </div>
                 <div className="acts">
                   <span className="mbtn solid">Teklifi incele</span>
-                  <span className="mbtn">Markayla görüş</span>
+                  <span className="mbtn">Soru sor</span>
                 </div>
               </div>
               <div className="win s-chat rv d2" aria-hidden="true">

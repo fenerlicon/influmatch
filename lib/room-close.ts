@@ -1,5 +1,5 @@
 // Teklif odasının kapatılması (3.6-S8, 2026-10-14). Marka teklifini geri çekince o teklif için açılmış
-// sohbet ("Markayla görüş") salt okunur olur: geçmiş görünür, iki taraf da yeni mesaj yazamaz.
+// sohbet ("Soru sor") salt okunur olur: geçmiş görünür, iki taraf da yeni mesaj yazamaz.
 // Yalnızca sunucudan, service role istemcisiyle çağrılır. DB yedeği: kapalı odaya istemciden mesaj eklenemez
 // (`enforce_room_open_on_message`, migration 20261014000050).
 //

@@ -257,7 +257,7 @@ export default function JobsScreen({ navigation, route }) {
                 </View>
                 <Button title="Görüşmeyi başlat" onPress={() => respond(offer, 'accepted')} loading={busy === `${offer.id}:accepted`} disabled={!!busy} block />
                 <View className="flex-row" style={{ gap: 8 }}>
-                    <View className="flex-1"><Button title="Markayla görüş" variant="secondary" size="md" onPress={() => respond(offer, 'hold')} loading={busy === `${offer.id}:hold`} disabled={!!busy} block /></View>
+                    <View className="flex-1"><Button title="Soru sor" variant="secondary" size="md" onPress={() => respond(offer, 'hold')} loading={busy === `${offer.id}:hold`} disabled={!!busy} block /></View>
                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(offer)} loading={busy === `${offer.id}:rejected`} disabled={!!busy} block /></View>
                 </View>
             </Card>
@@ -454,7 +454,7 @@ export default function JobsScreen({ navigation, route }) {
                             <>
                                 <Button title="Görüşmeyi başlat" onPress={() => respond(sel, 'accepted')} loading={busy === `${sel.id}:accepted`} disabled={!!busy} block />
                                 <View className="flex-row" style={{ gap: 8 }}>
-                                    <View className="flex-1"><Button title="Markayla görüş" variant="secondary" size="md" onPress={() => respond(sel, 'hold')} loading={busy === `${sel.id}:hold`} disabled={!!busy} block /></View>
+                                    <View className="flex-1"><Button title="Soru sor" variant="secondary" size="md" onPress={() => respond(sel, 'hold')} loading={busy === `${sel.id}:hold`} disabled={!!busy} block /></View>
                                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(sel)} disabled={!!busy} block /></View>
                                 </View>
                             </>

@@ -19,7 +19,7 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
   const [isPending, startTransition] = useTransition()
   const [confirmReject, setConfirmReject] = useState(false)
 
-  // "Markayla görüş" (hold): teklif beklemede kalır, pazarlık için sohbet açılır (kullanıcı kararı, 2026-10-09).
+  // "Soru sor" (hold): teklif beklemede kalır, pazarlık için sohbet açılır (kullanıcı kararı, 2026-10-09).
   const handleAction = (status: 'accepted' | 'rejected' | 'hold') => {
     startTransition(async () => {
       const result = await updateOfferStatus(offerId, status, editedAt)
@@ -45,7 +45,7 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
         Reddet
       </Button>
       <Button size={size} disabled={isPending} onClick={() => handleAction('hold')}>
-        Markayla görüş
+        Soru sor
       </Button>
       <Button variant="primary" size={size} loading={isPending} onClick={() => handleAction('accepted')}>
         Görüşmeyi başlat
