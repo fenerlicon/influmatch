@@ -20,7 +20,7 @@ export default function PhoneSettings() {
       <CardHeader title="Telefon" description="Acil durumda sana ulaşabilmemiz için. Numaranı yalnızca Influmatch ekibi görür." />
       <CardBody>
         {data ? (
-          <PhoneForm mode="settings" initialPhone={data.phone} initialMarketing={data.marketingSms} />
+          <PhoneForm mode="settings" initialPhone={data.phone} />
         ) : (
           <p className="text-[13px] text-ink-muted">Yükleniyor…</p>
         )}

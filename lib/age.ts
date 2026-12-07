@@ -27,7 +27,7 @@ export async function needsAgeConfirmation(userId: string, role: string | null |
   return !data
 }
 
-export async function confirmAgeAs(userId: string, input: { birthYear: unknown; confirmed: unknown }, source: ConsentSource): Promise<{ success: true } | { success: false; error: string }> {
+export async function confirmAgeAs(userId: string, input: { birthYear: unknown; birthMonth?: unknown; birthDay?: unknown; confirmed: unknown }, source: ConsentSource): Promise<{ success: true } | { success: false; error: string }> {
   const checked = checkAge(input)
   if ('error' in checked) return { success: false, error: checked.error }
   const admin = createSupabaseAdminClient()

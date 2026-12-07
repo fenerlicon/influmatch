@@ -6,6 +6,7 @@ import { supabase } from '../lib/supabase';
 import { resolveHomeRoute, REJECTED_MESSAGE } from '../lib/routing';
 import { GOOGLE_AUTH_ENABLED, signInWithGoogle } from '../lib/googleAuth';
 import { CustomToast } from '../components/CustomToast';
+import { PrivacyNotice } from '../components/LegalNotice';
 import { Text, Button, TextField, colors } from '../components/ui';
 
 // Türkçe Hata Mesajları Çevirisi
@@ -166,6 +167,7 @@ export default function LoginScreen({ navigation }) {
 
                     <View style={{ gap: 14 }}>
                         <Button title="Giriş yap" onPress={signInWithEmail} loading={loading} block />
+                        {GOOGLE_AUTH_ENABLED ? <PrivacyNotice google /> : null}
                         {GOOGLE_AUTH_ENABLED ? (
                             <Button title="Google ile devam et" variant="secondary" onPress={signInGoogle} loading={googleLoading} disabled={loading} block />
                         ) : null}

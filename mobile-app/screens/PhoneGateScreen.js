@@ -1,4 +1,4 @@
-// Zorunlu telefon (2026-11-24; web /onboarding/phone ile aynı): numarası olmayan influencer / UGC / marka panele girmeden
+// Eski zorunlu telefon kapısı (2026-11-24; avukat T3.a ile kapı kapandı, sunucu required=false döner; web /onboarding/phone ile aynı): numarası olmayan influencer / UGC / marka panele girmeden
 // önce bir kez numarasını ekler. Numarayı yalnızca Influmatch ekibi görür (web lib/user-contact.ts).
 import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
@@ -7,12 +7,11 @@ import { apiRequest } from '../lib/api';
 import { resolveHomeRoute } from '../lib/routing';
 import { supabase } from '../lib/supabase';
 import { signOutAndClearPush } from '../utils/notifications';
-import { MARKETING_SMS_LABEL, PHONE_PURPOSE_NOTE, normalizePhone } from '../constants/phone';
+import { PHONE_PURPOSE_NOTE, normalizePhone } from '../constants/phone';
 import { Screen, StackHeader, BottomBar, Text, Button, IconButton, TextField, Checkbox } from '../components/ui';
 
 export default function PhoneGateScreen({ navigation }) {
     const [phone, setPhone] = useState('');
-    const [marketingSms, setMarketingSms] = useState(false);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState(null);
 
@@ -23,7 +22,7 @@ export default function PhoneGateScreen({ navigation }) {
         const checked = normalizePhone(phone);
         if (checked.error) return setError(checked.error);
         setSaving(true);
-        const result = await apiRequest('contact', { method: 'POST', body: { phone: checked.phone, marketingSms } });
+        const result = await apiRequest('contact', { method: 'POST', body: { phone: checked.phone } });
         if (!result?.success) {
             setSaving(false);
             return setError(result?.error || 'Kaydedilemedi. Tekrar dene.');
@@ -57,9 +56,6 @@ export default function PhoneGateScreen({ navigation }) {
                 onChangeText={setPhone}
                 maxLength={20}
             />
-            <Checkbox checked={marketingSms} onChange={setMarketingSms}>
-                <Text variant="small" tone="fg2" style={{ lineHeight: 20 }}>{MARKETING_SMS_LABEL}</Text>
-            </Checkbox>
         </Screen>
     );
 }

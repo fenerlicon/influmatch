@@ -103,7 +103,7 @@ export async function shippingViewFor(
   }
 
   const canEdit = ACTIVE_STATUSES.includes(collab.status)
-  const note = shippingInfluencerNote(await displayNameOf(admin, collab.brand_id), collab.title || 'İş birliği')
+  const note = shippingInfluencerNote(await displayNameOf(admin, collab.brand_id))
   if (row) return { needed: true, address: pickAddress(row), suggested: false, canEdit, lockedForBrand: false, shippedAt, note, saveForReuse: !!row.save_for_reuse }
   // Öneri: influencer'ın "sonraki iş birliklerim için kaydet" dediği en son adres (14.8-S11; kaydetmeden markaya görünmez).
   const { data: last } = await admin

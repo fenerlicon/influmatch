@@ -1,3 +1,4 @@
+import { DELETE_ACCOUNT_NOTICE } from '../constants/accountDeletion';
 import React, { useState, useCallback, useEffect } from 'react';
 import { Alert, Linking, Share, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -5,7 +6,7 @@ import Constants from 'expo-constants';
 import {
     UserRound, AtSign, KeyRound, BellRing, Link2, LifeBuoy, Mail, FileText, LogOut, Eye, EyeOff, ExternalLink, CalendarClock, Download, Trash2, Phone, MapPin,
 } from 'lucide-react-native';
-import { MARKETING_SMS_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizePhone } from '../constants/phone';
+import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizeOptionalPhone } from '../constants/phone';
 import { supabase } from '../lib/supabase';
 import { apiRequest } from '../lib/api';
 import { signOutAndClearPush } from '../utils/notifications';
@@ -125,7 +126,7 @@ function DeleteAccountSheet({ visible, onClose, onDeleted }) {
 
     return (
         <Sheet visible={visible} onClose={close} title="Hesabı sil" scroll>
-            <Text variant="small" tone="fg2">Hesabın ve tüm verilerin kalıcı olarak silinir. Devam etmek için şifreni gir.</Text>
+            <Text variant="small" tone="fg2">{DELETE_ACCOUNT_NOTICE}</Text>
             {preview?.openDisputes > 0 ? (
                 <Notice tone="danger" text={`${preview.openDisputes} açık anlaşmazlığın var. Hesabını silersen bu bildirimleri platform üzerinden takip edemezsin.`} />
             ) : null}
@@ -176,29 +177,28 @@ function AvailabilitySheet({ visible, onClose, initial, onSaved }) {
     );
 }
 
-// Telefon (2026-11-24): zorunlu numara ve isteğe bağlı pazarlama izni; yalnızca Influmatch ekibi görür (web lib/user-contact.ts).
+// Telefon: isteğe bağlı (avukat T3.a); boş kayıt numarayı siler. Yalnızca Influmatch ekibi görür (web lib/user-contact.ts).
 function PhoneSheet({ visible, onClose, initial, onSaved }) {
     const [phone, setPhone] = useState(formatPhone(initial?.phone));
-    const [marketingSms, setMarketingSms] = useState(!!initial?.marketingSms);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState(null);
 
     const save = async () => {
         setError(null);
-        const checked = normalizePhone(phone);
+        const checked = normalizeOptionalPhone(phone);
         if (checked.error) return setError(checked.error);
         setSaving(true);
-        const result = await apiRequest('contact', { method: 'POST', body: { phone: checked.phone, marketingSms } });
+        const result = await apiRequest('contact', { method: 'POST', body: { phone: checked.phone ?? '' } });
         setSaving(false);
         if (!result?.success) return setError(result?.error || 'Kaydedilemedi.');
-        onSaved({ phone: result.phone, marketingSms });
+        onSaved({ phone: result.phone ?? null, marketingSms: !!initial?.marketingSms });
         onClose();
     };
 
     return (
         <Sheet visible={visible} onClose={onClose} title="Telefon numarası" scroll>
             <TextField
-                label="Telefon numarası"
+                label={PHONE_FIELD_LABEL}
                 hint={PHONE_PURPOSE_NOTE}
                 error={error || undefined}
                 placeholder="0532 123 45 67"
@@ -208,9 +208,6 @@ function PhoneSheet({ visible, onClose, initial, onSaved }) {
                 onChangeText={setPhone}
                 maxLength={20}
             />
-            <Checkbox checked={marketingSms} onChange={setMarketingSms}>
-                <Text variant="small" tone="fg2" style={{ lineHeight: 20 }}>{MARKETING_SMS_LABEL}</Text>
-            </Checkbox>
             <Button title="Kaydet" onPress={save} loading={saving} block />
         </Sheet>
     );

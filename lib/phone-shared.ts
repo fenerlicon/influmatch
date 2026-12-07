@@ -5,11 +5,16 @@
 export const PHONE_REQUIRED_ERROR = 'Telefon numaranı gir.'
 export const PHONE_INVALID_ERROR = 'Geçerli bir telefon numarası gir (ör. 0532 123 45 67).'
 
-/** Acil durumda ulaşmak için; yalnızca platform görür (kayıt formundaki açıklama). */
+/** Alan altı notu (avukat T3.a, 2026-12-07). Telefon isteğe bağlı; pazarlama izni ayrı kanal kutularıyla (sonra) alınır. */
 export const PHONE_PURPOSE_NOTE =
-  'Acil durumda (ör. iş birliğinde yazarak ulaşılamadığında) sana ulaşabilmemiz için. Numaranı yalnızca Influmatch ekibi görür; diğer kullanıcılar göremez.'
+  'Numaranızı, uygulama içinden size ulaşamadığımız ve gecikmeden iletişim kurmamız gereken hesap veya iş birliği işlemlerinde kullanırız. Diğer üyeler numaranızı görmez; görevli yönetici erişimi kaydedilir ve altyapı sağlayıcılarımız numarayı hizmetin sunulması için işler (Aydınlatma Metni).'
+export const PHONE_FIELD_LABEL = 'Telefon numarası (isteğe bağlı)'
 
-export const MARKETING_SMS_LABEL = 'Kampanya ve duyurular için SMS / arama ile ulaşılmasına izin veriyorum (isteğe bağlı).'
+/** Boş giriş: numara yok (isteğe bağlı alan). Doluysa normalizePhone kuralları geçerli. */
+export function normalizeOptionalPhone(raw: unknown): { phone: string | null } | { error: string } {
+  if (typeof raw !== 'string' || !raw.trim()) return { phone: null }
+  return normalizePhone(raw)
+}
 
 export function normalizePhone(raw: unknown): { phone: string } | { error: string } {
   const input = typeof raw === 'string' ? raw.trim() : ''

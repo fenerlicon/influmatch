@@ -7,6 +7,7 @@ import { Building2, UserRound, Video, type LucideIcon } from 'lucide-react'
 import AuthShell from '@/components/auth/AuthShell'
 import PasswordInput from '@/components/auth/PasswordInput'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
+import { PrivacyNotice, TermsCheckbox } from '@/components/legal/SignupLegal'
 import { GOOGLE_AUTH_ENABLED } from '@/lib/oauth-signup-shared'
 import { Button, Field, Input, Notice } from '@/components/ui'
 import { cn } from '@/utils/cn'
@@ -112,6 +113,7 @@ function SignupPageContent() {
         {/* Google ile kayıt yalnızca influencer / UGC için (markalar kurumsal e-postayla kaydolur). Onay ve davet kodu onboarding'de. */}
         {GOOGLE_AUTH_ENABLED && kind !== 'brand' && (
           <div className="grid gap-3">
+            <PrivacyNotice google />
             <GoogleSignInButton
               label="Google ile kaydol"
               intent={{ creatorType: kind, inviteCode: /^[A-Z0-9]{6,12}$/.test(inviteCode) ? inviteCode : undefined }}
@@ -159,20 +161,9 @@ function SignupPageContent() {
           )}
         </Field>
 
-        <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-muted">
-          <input type="checkbox" checked={isAgreed} onChange={(e) => setIsAgreed(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-gold" required />
-          <span>
-            <Link href="/legal?tab=terms" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-[3px]">
-              Kullanım Koşulları
-            </Link>{' '}
-            ve{' '}
-            <Link href="/legal?tab=privacy" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-[3px]">
-              Gizlilik Politikası
-            </Link>
-            &apos;nı okudum ve kabul ediyorum.
-          </span>
-        </label>
+        <TermsCheckbox checked={isAgreed} onChange={setIsAgreed} required />
 
+        {(!GOOGLE_AUTH_ENABLED || kind === 'brand') && <PrivacyNotice />}
         {errorMessage && <Notice tone="danger">{errorMessage}</Notice>}
         <Button type="submit" variant="primary" block className="h-[42px]" loading={isSubmitting} disabled={!isFormValid}>
           Hesap oluştur

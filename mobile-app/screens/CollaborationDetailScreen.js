@@ -15,6 +15,7 @@ import { COMMITMENT_SHORT, lateCountText } from '../constants/trust';
 import {
     AGREEMENT_LIMITS,
     AGREEMENT_SUMMARY_NOTE,
+    agreementConfirmText,
     DELIVERABLE_KINDS,
     DELIVERABLE_KIND_LABELS,
     DELIVERABLE_STATUS,
@@ -430,6 +431,7 @@ export default function CollaborationDetailScreen({ navigation, route }) {
                         </View>
                         <Text variant="caption" tone="fg3">{AGREEMENT_SUMMARY_NOTE}</Text>
                         {ws.trust?.enabled ? <Text variant="caption" tone="fg2">{COMMITMENT_SHORT}</Text> : null}
+                        {perms.canConfirmAgreement ? <Text variant="caption" tone="fg2">{agreementConfirmText(nameOf(collab?.other))}</Text> : null}
                         {(perms.canConfirmAgreement && !isPrimary('confirm_agreement')) || perms.canEditAgreement ? (
                             <View className="flex-row" style={{ gap: 8 }}>
                                 {perms.canConfirmAgreement && !isPrimary('confirm_agreement') ? (

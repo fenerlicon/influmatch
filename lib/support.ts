@@ -9,7 +9,7 @@ export const SUPPORT_SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildi
 /** KVKK başvurusu (14.8-S12): başvuru tarihi kaydedilir, yanıt süresi (due_at = +30 gün) veritabanı tetikleyicisiyle yazılır. */
 export const KVKK_SUBJECT = 'KVKK Başvurusu'
 export const KVKK_SUBJECT_HINT =
-  'Kişisel verilerine ilişkin başvurular için (bilgi alma, düzeltme, silme, itiraz vb.). Başvuru tarihi kaydedilir; yanıt bu talep üzerinden verilir.'
+  'Talebinizi en kısa sürede ve en geç 30 gün içinde yanıtlarız. Başvurunun hesabın sahibi veya yetkili kişi tarafından yapıldığını doğrulamak için gerektiğinde talebinizle sınırlı ek doğrulama isteriz; bu alana parola veya kimlik belgesi yüklemeyin.'
 export const SUPPORT_PRIORITIES = ['Düşük', 'Orta', 'Acil'] as const
 
 export interface CreateSupportTicketPayload {

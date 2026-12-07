@@ -1,5 +1,6 @@
 'use client'
 
+import { START_CONVERSATION_NOTE } from '@/lib/collaboration-workspace-shared'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
@@ -40,6 +41,7 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
   }
 
   return (
+    <div className="grid gap-1.5">
     <div className="flex flex-wrap gap-1.5">
       <Button variant="ghost" size={size} disabled={isPending} onClick={() => setConfirmReject(true)}>
         Reddet
@@ -50,6 +52,8 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
       <Button variant="primary" size={size} loading={isPending} onClick={() => handleAction('accepted')}>
         Görüşmeyi başlat
       </Button>
+    </div>
+      <p className="text-[11.5px] text-ink-faint">{START_CONVERSATION_NOTE}</p>
       <ConfirmDialog
         open={confirmReject}
         onClose={() => setConfirmReject(false)}

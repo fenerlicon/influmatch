@@ -1,4 +1,5 @@
-// Telefon numarası (2026-11-24, kullanıcı kararı): influencer, UGC ve marka için zorunlu; acil durumda yalnızca platform ulaşır.
+// Telefon numarası (2026-11-24 kararı; 2026-12-07 avukat T3.a ile İSTEĞE BAĞLI): acil durumda yalnızca platform ulaşır.
+// Panel kapısı kaldırıldı (needsPhone her zaman false); boş kayıt numarayı siler.
 // Tablo `user_contacts` istemcilere tamamen kapalı (RLS + REVOKE); okuma / yazma burada service role ile.
 //   - Kullanıcı kendi numarasını onboarding'de, panel kapısında (/onboarding/phone) ya da Ayarlar'da girer / değiştirir.
 //   - Admin kullanıcı ayrıntısında "Telefonu göster" ile görür; her görüntüleme privacy_audit_log'a yazılır (contact_view).
@@ -13,7 +14,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { recordConsent, isMissingTableError, type ConsentSource } from '@/lib/consent'
 import { logPrivacyAccess } from '@/lib/privacy-audit'
-import { normalizePhone } from '@/lib/phone-shared'
+import { normalizeOptionalPhone } from '@/lib/phone-shared'
 
 export interface OwnContact {
   phone: string
@@ -33,10 +34,13 @@ export async function getOwnContact(userId: string, admin: SupabaseClient | null
   return { phone: data.phone as string, marketingSms: !!data.marketing_sms, verified: !!data.phone_verified_at }
 }
 
-/** Panel kapısı: rolü influencer / marka olup numarası olmayan kullanıcı. Okuma hatasında kapı uygulanmaz. */
-export async function needsPhone(userId: string, role: string | null | undefined, admin?: SupabaseClient | null): Promise<boolean> {
-  if (role !== 'influencer' && role !== 'brand') return false
-  return (await getOwnContact(userId, admin ?? createSupabaseAdminClient())) === null
+/**
+ * Panel kapısı. Avukat T3.a (2026-12-07): telefon varsayılan olarak isteğe bağlı; belirli bir işlem için zorunluluğu
+ * belgelenirse yalnızca o işlemde istenir. Bu yüzden kapı kapalı (imza eski çağrılar için korunuyor).
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function needsPhone(_userId: string, _role: string | null | undefined, _admin?: SupabaseClient | null): Promise<boolean> {
+  return false
 }
 
 /**
@@ -47,11 +51,20 @@ export async function saveOwnContact(
   userId: string,
   input: { phone: unknown; marketingSms?: unknown },
   source: ConsentSource,
-): Promise<{ success: true; phone: string } | { success: false; error: string }> {
-  const checked = normalizePhone(input.phone)
+): Promise<{ success: true; phone: string | null } | { success: false; error: string }> {
+  const checked = normalizeOptionalPhone(input.phone)
   if ('error' in checked) return { success: false, error: checked.error }
   const admin = createSupabaseAdminClient()
   if (!admin) return { success: false, error: 'Sistem yapılandırma hatası.' }
+  if (checked.phone === null) {
+    // Numara isteğe bağlı: boş kayıt mevcut numarayı siler.
+    const { error } = await admin.from('user_contacts').delete().eq('user_id', userId)
+    if (error && !isMissingTableError(error)) {
+      console.error('[user-contact] silinemedi:', error.message)
+      return { success: false, error: 'Telefon numarası silinemedi. Lütfen tekrar deneyin.' }
+    }
+    return { success: true, phone: null }
+  }
 
   const previous = await getOwnContact(userId, admin)
   const now = new Date().toISOString()

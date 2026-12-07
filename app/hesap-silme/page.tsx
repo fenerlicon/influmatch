@@ -3,6 +3,7 @@ import Link from 'next/link'
 import LandingHeader from '@/components/landing/LandingHeader'
 import { Card, CardBody, Eyebrow } from '@/components/ui'
 import DeletionRequestForm from './DeletionRequestForm'
+import { DELETION_INFO_URL, PUBLIC_DELETION_LINK_TEXT, PUBLIC_DELETION_NOTICE } from '@/lib/account-deletion-notes'
 
 export const metadata: Metadata = {
   title: 'Hesap silme talebi · Influmatch',
@@ -24,8 +25,11 @@ export default function AccountDeletionRequestPage() {
             Ayarlar → Hesabı sil; mobil uygulamada Ayarlar → Hesabı sil.
           </p>
           <p>
-            Giriş yapamıyorsan hesabındaki e-posta adresini yaz. Talebini doğrulamak için o adrese yazacağız; doğrulamadan sonra hesabın ve
-            verilerin silinir.
+            {PUBLIC_DELETION_NOTICE}{' '}
+            <Link href={DELETION_INFO_URL} className="text-gold underline-offset-4 hover:underline">
+              {PUBLIC_DELETION_LINK_TEXT}
+            </Link>
+            ’ne bakın.
           </p>
         </div>
         <Card>

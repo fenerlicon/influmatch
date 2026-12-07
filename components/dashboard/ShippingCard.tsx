@@ -11,6 +11,8 @@ import { Button, Card, CardBody, CardHeader, Field, Input, Notice, Textarea } fr
 import { markShippedAction, saveShippingAction } from '@/app/dashboard/collaborations/[id]/actions'
 import {
   SHIPPING_ALT_ADDRESS_HINT,
+  SHIPPING_RECIPIENT_NOTICE_LABEL,
+  SHIPPING_RECIPIENT_NOTICE_URL,
   SHIPPING_BRAND_CLOSED_NOTE,
   SHIPPING_BRAND_LOCKED_NOTE,
   SHIPPING_LIMITS,
@@ -109,7 +111,12 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
             }}
           >
             {shipping.suggested && <p className="text-xs text-ink-faint">Önceki iş birliğindeki adresin dolduruldu; kontrol edip kaydet.</p>}
-            <p className="text-xs text-ink-faint">{SHIPPING_ALT_ADDRESS_HINT}</p>
+            <p className="text-xs text-ink-faint">
+              {SHIPPING_ALT_ADDRESS_HINT}{' '}
+              <a href={SHIPPING_RECIPIENT_NOTICE_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-[3px]">
+                {SHIPPING_RECIPIENT_NOTICE_LABEL}
+              </a>
+            </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Alıcı adı soyadı">
                 {(p) => <Input {...p} required maxLength={SHIPPING_LIMITS.recipientMax} autoComplete="name" value={form.recipient_name} onChange={set('recipient_name')} />}

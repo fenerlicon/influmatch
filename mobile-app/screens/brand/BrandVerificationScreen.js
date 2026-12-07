@@ -1,3 +1,4 @@
+import { TAX_UPLOAD_MASK_HINT, TAX_UPLOAD_NOTE } from '../../constants/taxUploadNotes';
 import React, { useState, useCallback } from 'react';
 import { View, Alert, ActivityIndicator, Linking } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
@@ -311,9 +312,8 @@ export default function BrandVerificationScreen({ navigation }) {
                                 <View className="flex-1"><Button title="Fotoğraf" icon={ImageIcon} variant="secondary" disabled={!identityComplete || !!busy} onPress={pickPhoto} block /></View>
                             </View>
                         )}
-                        <Text variant="caption" tone="fg3">
-                            Belgeniz yapay zekâ servislerine gönderilmez; kendi uygulamamızda kontrol edilir. Barındırma sağlayıcımızın (Supabase) gizli depolama alanında saklanır, yalnızca siz ve Influmatch ekibi görebilir; dosya karardan 30 gün sonra silinir, doğrulama sonucu kalır.
-                        </Text>
+                        <Text variant="caption" tone="fg3">{TAX_UPLOAD_NOTE}</Text>
+                        <Text variant="caption" tone="fg3">{TAX_UPLOAD_MASK_HINT}</Text>
                     </>
                 ) : null}
 

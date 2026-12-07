@@ -13,7 +13,7 @@ import { isAllowedAvatarUrl } from '@/lib/avatar-url'
 import { validateInstagram, validateTikTok, validateYouTube, validateWebsite } from '@/utils/socialLinkValidation'
 import { validateUsername } from '@/utils/usernameValidation'
 import { completeOAuthSignup, needsSignupConsent } from '@/lib/oauth-signup'
-import { normalizePhone } from '@/lib/phone-shared'
+import { normalizeOptionalPhone } from '@/lib/phone-shared'
 import { saveOwnContact } from '@/lib/user-contact'
 
 export interface OnboardingPayload {
@@ -35,7 +35,6 @@ export interface OnboardingPayload {
   signupSource?: 'web' | 'mobile'
   /** Zorunlu telefon (2026-11-24; yalnızca platform görür, lib/user-contact.ts) ve isteğe bağlı pazarlama izni. */
   phone?: string | null
-  marketingSms?: boolean
   socialLinks: {
     instagram?: string | null
     tiktok?: string | null
@@ -137,8 +136,8 @@ export async function saveOnboarding(
     return fail('Geçersiz profil fotoğrafı adresi. Lütfen fotoğrafı yeniden yükleyin.')
   }
 
-  // Telefon zorunlu (acil durumda yalnızca platform ulaşır). Profil kaydından önce doğrulanır, sonra yazılır (FK).
-  const phoneCheck = normalizePhone(payload.phone)
+  // Telefon isteğe bağlı (avukat T3.a); girildiyse profil kaydından önce doğrulanır, sonra yazılır (FK).
+  const phoneCheck = normalizeOptionalPhone(payload.phone)
   if ('error' in phoneCheck) return fail(phoneCheck.error)
 
   const social = normalizeSocialLinks(role, payload.socialLinks ?? {})
@@ -217,8 +216,10 @@ export async function saveOnboarding(
     }
   }
 
-  const savedPhone = await saveOwnContact(user.id, { phone: phoneCheck.phone, marketingSms: payload.marketingSms === true }, payload.signupSource ?? 'web')
-  if (!savedPhone.success) return fail(savedPhone.error)
+  if (phoneCheck.phone) {
+    const savedPhone = await saveOwnContact(user.id, { phone: phoneCheck.phone }, payload.signupSource ?? 'web')
+    if (!savedPhone.success) return fail(savedPhone.error)
+  }
 
   if (completeSignup && consentAdmin) {
     await completeOAuthSignup(consentAdmin, user.id, { inviteCode: payload.inviteCode ?? null, source: payload.signupSource ?? 'web' })

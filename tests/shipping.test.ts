@@ -87,7 +87,6 @@ describe('barter adresi görünürlüğü (sunucu)', () => {
     const v = await shippingViewFor(collab('in_progress'), INFLUENCER, CONFIRMED, fakeAdmin({ ...ADDRESS, shipped_at: null }))
     expect(v?.address).toEqual(ADDRESS)
     expect(v?.note).toContain('"Marka A"')
-    expect(v?.note).toContain('"Yaz"')
   })
 })
 

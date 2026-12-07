@@ -294,3 +294,10 @@ Avukata gidecek 4 mesaj ve teslim edilecek belge listesi: `docs/AVUKAT_PAKETI.md
 | Mağaza: girişsiz hesap silme | `/hesap-silme` (14.8-S14) |
 | "18 yaşını doldurdum" ifadesi | Onay metni buna göre (14.8-S6) |
 | Kalanlar (sahip + avukat) | Yurt dışı aktarım sözleşmesi + bildirim (acil), KDV dahil gösterim, cayma, marka taahhüdü, sözleşme maddeleri, 5651, saklama takvimi, VERBİS (14.8-N12) |
+
+### 7.2 Avukatın 3. tur cevabı (2026-12-07) — yerleştirilenler ve açıklar
+Metinler aynen yerleştirildi (SYSTEM_MAP 14.9): Aydınlatma Metni, Kullanıcı Sözleşmesi, İş Birliği ve Takas Koşulları (`app/legal/texts/`), kayıt / yaş / telefon /
+adres / vergi / KVKK / hesap silme / iş birliği ekran metinleri. İşletmeci kimliği açık repoda değil, Vercel ortam değişkeninde.
+Açık (özet): yurt dışı aktarım standart sözleşmeleri + 5 iş günü bildirim ve imzaya kadar akış durdurma kararı (14.9-N1, acil); BTK yer sağlayıcı ve ETBİS kaydı
+(14.9-N3); VERBİS muafiyet belgesi (14.9-N4); lisans belgesi kapısı, anlaşma özeti yeni alanları, 5651 trafik günlüğü, kaldırma kayıt formu (14.9-N5…N9);
+hesap silmede kısıtlı saklama (14.9-N10, T4 ile); avukattan yazılamayan bölümler (14.9-N12).

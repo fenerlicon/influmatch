@@ -14,7 +14,7 @@ const optStr = (value: unknown): string | null => (typeof value === 'string' && 
  * Gövde: { role, fullName, username, city, bio, category, avatarUrl, creatorType,
  *          socialLinks: { instagram, tiktok, youtube, website },
  *          marka için: corporateEmail, taxId, taxOffice, taxOfficeCity,
- *          phone (zorunlu), marketingSms?,
+ *          phone? (isteğe bağlı),
  *          Google ile gelen yeni hesapta: legalConsent: true, inviteCode? }  (GET → { needsConsent })
  * Rol mevcut kullanıcı kaydından alınır; gövdedeki rol yalnızca kayıt yoksa kullanılır.
  */
@@ -46,7 +46,6 @@ export async function POST(request: Request) {
       taxOfficeCity: optStr(body.taxOfficeCity),
       legalConsent: body.legalConsent === true,
       phone: optStr(body.phone),
-      marketingSms: body.marketingSms === true,
       inviteCode: optStr(body.inviteCode),
       signupSource: 'mobile',
       socialLinks: {

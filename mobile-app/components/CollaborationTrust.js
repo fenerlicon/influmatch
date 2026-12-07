@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import { apiRequest } from '../lib/api';
 import {
     DISPUTE_NOTE_MAX,
+    DISPUTE_REPORT_NOTE,
     DISPUTE_PROOF_BUCKET,
     DISPUTE_PROOF_MAX_BYTES,
     DISPUTE_STATUS_TONES,
@@ -225,6 +226,7 @@ export default function CollaborationTrust({ collaborationId, trust, deliverable
                         {sheet.kind === 'nondelivery' ? (
                             <Notice tone="info" text="Influencer'a bildirilir; 7 gün içinde kanıt ya da yanıt vermezse hesabı incelemeye alınır, kararı destek ekibi verir." />
                         ) : null}
+                        <Text variant="caption" tone="fg3">{DISPUTE_REPORT_NOTE}</Text>
                         <TextField
                             label={sheet.kind === 'respond' ? 'Açıklama (dosya yoksa en az 10 karakter)' : 'Not (isteğe bağlı)'}
                             value={sheet.note}
