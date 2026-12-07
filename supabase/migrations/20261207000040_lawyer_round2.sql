@@ -57,6 +57,6 @@ begin
   end if;
   return new;
 end $$;
-drop trigger if exists support_ticket_set_due_at on public.support_tickets;
-create trigger support_ticket_set_due_at before insert on public.support_tickets
+create or replace trigger support_ticket_set_due_at before insert on public.support_tickets
   for each row execute function public.support_ticket_set_due_at();
+revoke execute on function public.support_ticket_set_due_at() from anon, authenticated, public;

@@ -13,6 +13,9 @@
   2. tur (aynı gün, sahip kararları): telefon zorunlu kalır, **SMS doğrulaması yapılacaklarda** (14.8-N9); kayıtlı adres tek tıkla paylaşılır + Ayarlar'dan silinir (14.8-S7);
   vergi levhası süresiz, marka kendi belgesini açabilir (14.8-S5); **18 yaş kapısı** web + mobil (14.8-S6); okundu ayarı eklenmedi. Hata: yönetici telefon görüntüleme
   günlüğü kısıt yüzünden yazılmıyordu, düzeltildi (14.8-S4). Avukata 4 mesaj: `docs/AVUKAT_PAKETI.md`.
+  3. tur (avukatın 2. yanıtı + sahip seçimleri): teklif "Görüşmeyi başlat" / "Görüşülüyor", onaylı anlaşma sürümü indirilir, e-posta paylaşımı kalktı (14.8-S8);
+  lisans alanları (S9); vergi levhası dosyası 30 gün sonra silinir (S10); adres "kaydet" kutusu + 30 gün (S11); KVKK başvuru türü (S12); silmeden önce kayıt indirme (S13);
+  girişsiz `/hesap-silme` (S14). Şema `20261207000040` canlıda. Kalan avukat/sahip işleri 14.8-N12.
 
 - **Eksik profilin otomatik reddi (2026-11-29, `claude/auto-reject-incomplete`):** 14 gün içinde fotoğraf / logo + sosyal medya eklemeyen
   bekleyen hesaplar saatlik görevde neden + itiraz hakkıyla reddedilir (SYSTEM_MAP 1.8-N1). Telefon numarası erişimi aynı gün denetlendi:

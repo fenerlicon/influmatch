@@ -1,5 +1,5 @@
-import React, { useState, useCallback } from 'react';
-import { Alert, Linking, Share } from 'react-native';
+import React, { useState, useCallback, useEffect } from 'react';
+import { Alert, Linking, Share, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import Constants from 'expo-constants';
 import {
@@ -13,7 +13,7 @@ import SupportTicketForm from '../components/SupportTicketForm';
 import { AVAILABILITY_NOTE_MAX, availabilityText } from '../constants/availability';
 import { BRAND_PORTFOLIO_SETTING_HELP, BRAND_PORTFOLIO_SETTING_LABEL } from '../constants/portfolio';
 import {
-    Screen, StackHeader, Text, Button, ListGroup, ListRow, IconBox, ToggleRow, Sheet, TextField, IconButton, DateField, Checkbox, colors, ICON_STROKE,
+    Screen, StackHeader, Text, Button, ListGroup, ListRow, IconBox, ToggleRow, Sheet, TextField, IconButton, DateField, Checkbox, Notice, colors, ICON_STROKE,
 } from '../components/ui';
 
 // Ayarlar (design/mobile/ortak.html). E-posta tercihleri web ile aynı alan (users.email_notifications,
@@ -91,6 +91,18 @@ function DeleteAccountSheet({ visible, onClose, onDeleted }) {
 
     const close = () => { setPassword(''); setShow(false); onClose(); };
 
+    // Silmeden önce iş birliği kayıtları ve açık anlaşmazlıklar (14.8-S13; web ile aynı uç).
+    const [preview, setPreview] = useState(null);
+    useEffect(() => {
+        if (!visible || preview) return;
+        apiRequest('account/deletion-preview').then((r) => setPreview(r && !r.error ? r : { collaborations: [], openDisputes: 0 }));
+    }, [visible, preview]);
+    const openRecord = async (id) => {
+        const result = await apiRequest(`collaborations/${id}/record`, { method: 'POST' });
+        if (result.error || !result.url) return Alert.alert('Açılamadı', result.error || 'Lütfen tekrar dene.');
+        Linking.openURL(result.url);
+    };
+
     const remove = () => {
         if (!password) return Alert.alert('Şifre gerekli', 'Hesabını silmek için şifreni gir.');
         Alert.alert('Hesabı sil', 'Hesabın ve verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.', [
@@ -114,6 +126,17 @@ function DeleteAccountSheet({ visible, onClose, onDeleted }) {
     return (
         <Sheet visible={visible} onClose={close} title="Hesabı sil" scroll>
             <Text variant="small" tone="fg2">Hesabın ve tüm verilerin kalıcı olarak silinir. Devam etmek için şifreni gir.</Text>
+            {preview?.openDisputes > 0 ? (
+                <Notice tone="danger" text={`${preview.openDisputes} açık anlaşmazlığın var. Hesabını silersen bu bildirimleri platform üzerinden takip edemezsin.`} />
+            ) : null}
+            {preview?.collaborations?.length ? (
+                <View style={{ gap: 6 }}>
+                    <Text variant="small" tone="fg2">Silmeden önce iş birliği kayıtlarını indirebilirsin:</Text>
+                    {preview.collaborations.map((c) => (
+                        <Button key={c.id} title={`${c.title} · Kaydı indir`} variant="ghost" size="sm" onPress={() => openRecord(c.id)} />
+                    ))}
+                </View>
+            ) : null}
             <TextField label="Şifre" value={password} onChangeText={setPassword} secureTextEntry={!show} autoCapitalize="none" right={eye} />
             <Button title="Hesabımı sil" icon={Trash2} variant="danger" onPress={remove} loading={deleting} block />
         </Sheet>

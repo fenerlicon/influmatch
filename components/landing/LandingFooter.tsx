@@ -20,6 +20,7 @@ export default function LandingFooter() {
           <Link href="/legal?tab=privacy" className="hover:text-ink">Gizlilik</Link>
           <CookiePreferencesButton className="text-left hover:text-ink" />
           <Link href="/feedback" className="hover:text-ink">Geri bildirim</Link>
+          <Link href="/hesap-silme" className="hover:text-ink">Hesap silme</Link>
         </nav>
       </div>
     </footer>
