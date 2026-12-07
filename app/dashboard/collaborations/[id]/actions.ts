@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { parseWorkspaceInput, runWorkspaceAction } from '@/lib/collaboration-workspace'
 import { refreshDeliverableMetricsAs } from '@/lib/post-metrics'
 import { createDeliverableUploadAs, deliverableFileUrlAs } from '@/lib/deliverable-files'
-import { saveShippingAs } from '@/lib/collaboration-shipping'
+import { markShippedAs, saveShippingAs } from '@/lib/collaboration-shipping'
 
 // Takip alanı işlemleri. Yetki kontrolü ortak kodda: kullanıcı kaydın tarafı değilse veya işlem rolüne/duruma uymuyorsa reddedilir.
 export async function workspaceAction(
@@ -74,6 +74,18 @@ export async function saveShippingAction(collaborationId: string, input: Record<
   } = await supabase.auth.getUser()
   if (!user) return { error: 'Oturumunuz bulunamadı.' }
   const result = await saveShippingAs(user.id, String(collaborationId), input)
+  if (result.success) revalidatePath(`/dashboard/collaborations/${collaborationId}`)
+  return result
+}
+
+// Marka ürünü gönderdi (2026-12-07): adres markaya kapanır.
+export async function markShippedAction(collaborationId: string) {
+  const supabase = createSupabaseServerClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Oturumunuz bulunamadı.' }
+  const result = await markShippedAs(user.id, String(collaborationId))
   if (result.success) revalidatePath(`/dashboard/collaborations/${collaborationId}`)
   return result
 }

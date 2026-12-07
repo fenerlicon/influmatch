@@ -41,13 +41,14 @@ Elektronik İletiler Hakkında Yönetmelik (İYS); 5651 sayılı Kanun (yer sağ
 | Ödeme dekontu / teslim kanıtı (banka adı, tutar, hesap sahibi gibi bilgiler içerebilir) | Storage `payment-proofs/{uid}/{anlaşmazlık}/` (gizli) | Anlaşmazlığın iki tarafı ve admin, 10 dk imzalı bağlantı; her açılış günlükte. Hesap silmede silinir |
 | Influcash (2026-11-23, SYSTEM_MAP 16): puan hareketleri (neden, referans, admin notu), bakiye, harcamalar, alınan kodlar | `influcash_ledger`, `influcash_balances`, `influcash_redemptions`, `task_rewards` (kaynak influcash) | Kullanıcı kendi hareket / bakiyesini; admin. "Verilerimi indir"e henüz eklenmedi (16.2-N3) |
 | Telefon numarası (2026-11-24; zorunlu, acil durumda platformun ulaşması için) ve pazarlama (SMS / arama) izni | `user_contacts` (istemcilere tamamen kapalı), izin geçmişi `consent_records` `marketing_sms` | Kullanıcı kendisi (sunucu üzerinden); admin "Telefonu göster" ile, her görüntüleme `privacy_audit_log` `contact_view`. Diğer kullanıcılar göremez. "Verilerimi indir"de var, hesap silmede silinir. Hiçbir dış servise gitmez |
-| Barter teslimat adresi (2026-11-24): alıcı adı, telefon, açık adres, ilçe, il, posta kodu, not | `collaboration_shipping` (istemcilere kapalı) | Influencer kendisi; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra; admin. "Verilerimi indir"de var, hesap / iş birliği silinince silinir. Aydınlatma metnine eklenmeli (avukat) |
+| Barter teslimat adresi (2026-11-24): alıcı adı, telefon, açık adres, ilçe, il, posta kodu, not | `collaboration_shipping` (istemcilere kapalı) | Influencer kendisi; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra, iş birliği aktifken ve ürünü "gönderildi" işaretleyene kadar (2026-12-07); admin arayüzünde gösterilmiyor. "Verilerimi indir"de var, hesap / iş birliği silinince silinir. Aydınlatma metnine eklenmeli (avukat) |
 | Sohbet görselleri ve teslimat dosyaları (R2, 2026-11-24) | Cloudflare R2 (gizli kova; `chat/`, `deliverables/`) | Yalnızca taraflar, kısa ömürlü imzalı bağlantı; hesap silmede silinir. Cloudflare işleyen; aktarım dayanağı avukata (bölüm 5 madde 4) |
 | İş birliği kaydı dışa aktarımı (anlaşma, teslimatlar, ödeme işaretleri, odadaki iki tarafın mesajları) | Kalıcı dosya yok; istekte üretilir | Yalnızca taraflar + admin; indirme günlükte. Karşı tarafın mesajlarını da içerir (yasal süreç amacı, avukata sorulacak) |
 | Tarayıcıda | Supabase oturum çerezleri (`sb-*`), `im_cookie_consent` (12 ay), şifre sıfırlama çerezleri (`im_pw_reset_req` 1 saat, `im_pw_recovery` 15 dk), OAuth durum çerezi (kapalı özellik); localStorage: onboarding taslağı, çerez tercihi eşitleme işareti | Kullanıcının tarayıcısı |
 | IP adresi | Uygulama **kendi tablosunda IP tutmuyor**. Supabase Auth denetim kayıtları ve Vercel istek kayıtları IP içerir (servis sağlayıcı tarafı). | Servis sağlayıcı panelleri |
 
-Gereksiz veri toplanmıyor: doğum tarihi, telefon, adres, IBAN / banka bilgisi, kimlik kartı **alınmıyor** (aydınlatma metni bunları sayıyor, bkz. bölüm 3).
+Gereksiz veri toplanmıyor: doğum tarihi, IBAN / banka bilgisi, kimlik kartı **alınmıyor**. 2026-11-24'ten beri **telefon** (zorunlu, acil durum iletişimi) ve
+**barter teslimat adresi** (yalnızca barter iş birliğinde, o iş birliği için) alınıyor; yukarıdaki satırlara bakın. Vergi levhası görselinde şahıs şirketinde TCKN yer alabilir.
 
 ### 1.2 Veri işleyenler ve yurt dışı aktarım
 
@@ -247,3 +248,33 @@ Metinler **değiştirilmedi**; aşağıdaki liste avukata verilecek. Kaynak: `ap
       bir talep sayfası gerekip gerekmediğine karar ver.
 - [ ] Canlı veritabanı: `claude/kvkk` birleşmeden önce ya da hemen sonra SQL'i çalıştır (14.7-S1).
 - [ ] Ödeme (2026-11-23): iyzico ve mağaza DPA / sözleşmeleri; avukat metinleri gelmeden `/admin/billing` "Web satışı" açılmaz (`docs/PAYMENTS.md` bölüm 6).
+
+---
+
+## 7. Hukuk görüşü (2026-12-07) — teknik karşılığı
+
+> Sahip, platformu bir hukuk yapay zekâsına anlattı (6 Kasım brifingi + telefon / adres bilgisi). Aşağıda her bulgunun **sistemdeki gerçek durumu**
+> ve yapılanlar. Hukuki görüş değildir; yasal metinler yine avukattan (CLAUDE.md). Görüşteki bazı varsayımlar eskiydi: düzeltmeler "Gerçek durum" sütununda.
+
+| Bulgu | Gerçek durum (2026-12-07) | Yapılan / kime |
+|---|---|---|
+| Takas adresi: kayıtta değil, gönderim adımında alınmalı | Zaten öyle: adres yalnızca barter iş birliğinin sayfasında, o iş birliği için istenir; kayıtta / profilde adres yok | — |
+| Adres girilmeden önce hangi marka, hangi iş birliği için göreceği söylenmeli | Not genel bir cümleydi | ✅ Not marka adı + iş birliği başlığıyla, ne zaman açılıp kapandığını anlatıyor; "ev adresi olmak zorunda değil" ipucu (web + mobil) — 14.8-S2 |
+| Marka erişimi iptalde / gönderim ihtiyacı bitince kapanmalı | Marka onaydan sonra adresi süresiz görüyordu (tamamlanan / iptal edilen iş birliğinde de) | ✅ Marka adresi yalnızca iş birliği aktifken (anlaşıldı / hazırlanıyor / yayında) ve "Ürünü gönderdim" diyene kadar görür; kapalıyken adres **sunucudan hiç dönmez**. Influencer adresi yeniden kaydederse (yeniden gönderim) açılır. `shipped_at` kolonu canlıda — 14.8-S1 |
+| Adres e-posta / bildirim metnine girmemeli | Girmiyor (bildirimlerde yalnızca "adres eklendi / ürün gönderildi"; `collab_shipping` e-postası kapalı); iş birliği kaydı indirmede adres yok | ✅ Testle sabitlendi — 14.8-S3 |
+| Erişim yalnızca ekranda değil sunucuda; markaya telefon, ilgisiz hesaba adres dönmemeli — test edin | `user_contacts` ve `collaboration_shipping` istemcilere tamamen kapalı (2026-12-07 canlıda yeniden doğrulandı: yetki yok, politika yok, RLS açık); okuma yalnızca iki sunucu dosyasından | ✅ Otomatik testler: markaya onay öncesi / gönderim sonrası / tamamlanan / iptal edilen iş birliğinde adres ve telefon dönmüyor, taraf olmayana hiçbir şey dönmüyor; bu tablolara yeni dosya dokunursa test kırılıyor (`tests/shipping.test.ts`) — 14.8-S3 |
+| Markanın adresi yalnızca gönderim için kullanması, pazarlamada kullanmaması, taşıyıcı dışında paylaşmaması | Sistemde böyle bir koşul metni yok | Avukat: iş birliği / takas koşullarına (14.8-N4). Arayüze kural 7 gereği yazılmadı |
+| Telefon: amaç belirtilmeli; doğrulama için kullanılmıyorsa zorunlu olmamalı | Amaç toplama ekranında yazıyor (acil durum iletişimi, yalnızca Influmatch ekibi görür). SMS doğrulaması yok; numara zorunlu (2026-11-24 kullanıcı kararı) | **Sahibin kararı** (14.8-N1): zorunlu kalsın mı, isteğe bağlı mı olsun |
+| Telefonu tüm yöneticiler değil yetkili rol görmeli; erişim kaydedilmeli | Admin "Telefonu göster" ile görür, her görüntüleme `privacy_audit_log` `contact_view`. Bugün tek admin hesabı var (canlıda 1); markaya / kullanıcılara hiçbir yerde dönmüyor | Ekip büyürse ayrı yetki gerekir (14.8-N2) |
+| `message_logs`'ta sohbetin ikinci kopyası | **Yok**: tablo 2026-10-09'da silindi (`20261009000003`). Admin sohbetleri okuyamıyor; yalnızca şikâyet edilen mesajın kopyası (`message_reports`) ve anlaşmazlıkta iş birliği kaydı indirme (günlüklü) | Avukata bilgi: aydınlatmada "yetkili yönetici şikâyet / anlaşmazlıkta görür" yazılmalı |
+| Aydınlatma metni gerçeğe uymuyor (ödeme / analiz / pazarlama araçları, telefon, adres, TCKN) | Doğru; bölüm 3 ve 5'te liste hazır | Avukat (14.6). Telefon ve adres satırları bölüm 1.1'de |
+| Kurulmamış şirket bugünkü veri sorumlusu gösterilmemeli; şirkete geçiş planı | Metin "Influmatch Teknoloji ve Medya Hizmetleri" diyor (14.6-N5) | Avukat + sahip (14.8-N5) |
+| Yurt dışı aktarım (Supabase, Vercel, Resend, Apify, Expo) | Bölüm 1.2'de sağlayıcı bazında. Telefon ve adres: yalnızca Supabase'te (Singapur) ve onun yedeklerinde; Resend / Expo / Apify'a **gitmiyor** (bildirim metinlerinde yok), Vercel fonksiyonlarından geçer (uygulama kayıtlarına yazılmıyor) | **Şimdi** sahip + avukat: standart sözleşme + 5 iş günü içinde Kurul'a bildirim (14.1-N2) |
+| Saklama: telefon, adres, vergi levhası, sohbet eki, iş birliği kaydı için ayrı süreler | Hiçbirinde otomatik silme yok (14.4-S5) | **Sahibin kararı** (14.8-N3): ör. adres iş birliği kapandıktan X gün sonra silinsin; vergi levhası dosyası onaydan X gün sonra silinsin, yalnızca sonuç kalsın |
+| Silme hakkı süren iş birliğinde de açık kalmalı | Hesap silme her zaman açık; süren iş birliği engellemiyor (14.2-S3) | Karar bekliyor (14.2-S3) |
+| Ziyaretçi kimliği, son görülme, okundu bilgisi için görünürlük ayarı | Profil görüntüleyen **kimliği gösterilmiyor** (yalnızca sayı, Spotlight sahibine); son görülme yalnızca admin panelinde; okundu bilgisi sohbette karşı tarafa görünüyor, kapatma ayarı yok | Okundu bilgisi kapatma ayarı istenirse eklenir (14.8-N6) |
+| Spotlight / otomatik değerlendirmeye itiraz | Ret kararlarına itiraz var (6.10); mavi tik / güven skoru / sıralama için ayrı itiraz yok | Destek formu yeterli mi avukata (14.6-N7) |
+| 18 yaş: yalnızca sözleşme beyanı yetmez, kimlik istemeden ölçülü kontrol | Kayıtta yaş sorulmuyor (14.6-N9) | **Sahibin kararı**: ör. kayıtta doğum yılı + "18 yaşından büyüğüm" kutusu |
+| Teklif kabulünün hukuki etkisi (6563 aracı hizmet sağlayıcı / ETBİS), 5651 yer sağlayıcı | Kabul bir iş birliği kaydı açar ve anlaşma özeti iki tarafça onaylanır; ödeme platformdan geçmez | Avukat, satıştan önce (14.8-N7) |
+| Abonelik satışı: işletme / tüketici ayrımı, cayma, yenileme ve iptal bilgisi | Ödeme akışı kapalı bayrakla hazır; `/legal`'de boş sekmeler (bölüm 5 madde 13) | Avukat, satıştan önce |
+| Takas şablonu (gönderim masrafı, iade, revizyon, reklam açıklaması, içerik kullanım hakkı) şimdi belirlenmeli | Anlaşma özetinde teslimat, kullanım hakkı, revize sayısı alanları var; masraf / iade / teslim edilememe alanı yok | Avukat metni + sahibin onayıyla anlaşma özetine alan eklenebilir (14.8-N8) |

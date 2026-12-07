@@ -1,5 +1,6 @@
 // Barter teslimat adresi (2026-11-24, kullanıcı kararı). Influencer barter iş birliğinde adresini girer; marka adresi yalnızca
-// anlaşma özeti iki tarafça onaylandıktan sonra görür. Tablo `collaboration_shipping` istemcilere kapalı; okuma / yazma burada
+// anlaşma özeti iki tarafça onaylandıktan sonra görür. 2026-12-07 (hukuk görüşü, SYSTEM_MAP 14.8-S1): marka erişimi yalnızca iş birliği
+// aktifken (agreed / in_progress / published) ve marka ürünü "gönderildi" işaretleyene kadar sürer; adres e-posta / bildirim metnine girmez. Tablo `collaboration_shipping` istemcilere kapalı; okuma / yazma burada
 // service role ile, taraf + kural kontrolünden sonra. Web aksiyonu ve mobil uç (/api/mobile/collaborations/[id]/shipping) ortak.
 // Kural 1: adres hiçbir dış servise gönderilmez.
 //
@@ -10,9 +11,10 @@ import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { displayNameOf, notifyUser } from '@/lib/notify'
 import { isMissingTableError } from '@/lib/consent'
 import { normalizePhone } from '@/lib/phone-shared'
-import { SHIPPING_LIMITS, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
+import { SHIPPING_LIMITS, shippingInfluencerNote, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
 
 const COLUMNS = 'recipient_name, phone, address_line, district, city, postal_code, note'
+const COLUMNS_WITH_SHIPPED = `${COLUMNS}, shipped_at`
 const ACTIVE_STATUSES = ['agreed', 'in_progress', 'published']
 
 interface CollabLite {
@@ -51,27 +53,58 @@ export function validateShipping(input: Record<string, unknown> | null | undefin
   }
 }
 
-/** Workspace görünümü (taraf kontrolü çağıranda yapılmış olmalı). */
+type ShippingRow = ShippingAddress & { shipped_at?: string | null }
+
+const pickAddress = (row: ShippingRow): ShippingAddress => ({
+  recipient_name: row.recipient_name,
+  phone: row.phone,
+  address_line: row.address_line,
+  district: row.district,
+  city: row.city,
+  postal_code: row.postal_code,
+  note: row.note,
+})
+
+/** Marka adresi görebilir mi (saf kural; testlerde de kullanılır). */
+export function brandCanSeeAddress(status: string, agreement: AgreementLite | null, shippedAt: string | null | undefined): boolean {
+  if (!agreement || agreement.payment_type !== 'barter') return false
+  if (!agreement.brand_confirmed_at || !agreement.influencer_confirmed_at) return false
+  if (!ACTIVE_STATUSES.includes(status)) return false
+  return !shippedAt
+}
+
+/** Workspace görünümü (taraf kontrolü çağıranda yapılmış olmalı). Taraf olmayan için her zaman null. */
 export async function shippingViewFor(
-  collab: Pick<CollabLite, 'id' | 'brand_id' | 'influencer_id' | 'status'>,
+  collab: Pick<CollabLite, 'id' | 'brand_id' | 'influencer_id' | 'status'> & { title?: string | null },
   viewerId: string,
   agreement: AgreementLite | null,
   admin: SupabaseClient | null = createSupabaseAdminClient(),
 ): Promise<ShippingView | null> {
   if (!admin || !agreement || agreement.payment_type !== 'barter') return null
   const isBrand = collab.brand_id === viewerId
+  if (!isBrand && collab.influencer_id !== viewerId) return null
   const confirmed = !!agreement.brand_confirmed_at && !!agreement.influencer_confirmed_at
   if (isBrand && !confirmed) return { needed: true, address: null, suggested: false, canEdit: false, lockedForBrand: true }
 
-  const { data, error } = await admin.from('collaboration_shipping').select(COLUMNS).eq('collaboration_id', collab.id).maybeSingle()
+  const { data, error } = await admin.from('collaboration_shipping').select(COLUMNS_WITH_SHIPPED).eq('collaboration_id', collab.id).maybeSingle()
   if (error) {
     if (!isMissingTableError(error)) console.error('[shipping] okunamadı:', error.message)
     return null
   }
-  if (isBrand) return { needed: true, address: (data as ShippingAddress | null) ?? null, suggested: false, canEdit: false, lockedForBrand: false }
+  const row = (data as ShippingRow | null) ?? null
+  const shippedAt = row?.shipped_at ?? null
+
+  if (isBrand) {
+    // Erişim kapalıysa adres sunucudan hiç dönmez (yalnızca ekranda gizlemek yetmez).
+    if (!brandCanSeeAddress(collab.status, agreement, shippedAt)) {
+      return { needed: true, address: null, suggested: false, canEdit: false, lockedForBrand: false, closedForBrand: true, shippedAt }
+    }
+    return { needed: true, address: row ? pickAddress(row) : null, suggested: false, canEdit: false, lockedForBrand: false, shippedAt: null, canMarkShipped: !!row }
+  }
 
   const canEdit = ACTIVE_STATUSES.includes(collab.status)
-  if (data) return { needed: true, address: data as ShippingAddress, suggested: false, canEdit, lockedForBrand: false }
+  const note = shippingInfluencerNote(await displayNameOf(admin, collab.brand_id), collab.title || 'İş birliği')
+  if (row) return { needed: true, address: pickAddress(row), suggested: false, canEdit, lockedForBrand: false, shippedAt, note }
   // Öneri: influencer'ın en son girdiği adres (yeniden yazmasın diye; kaydetmeden markaya görünmez).
   const { data: last } = await admin
     .from('collaboration_shipping')
@@ -80,7 +113,46 @@ export async function shippingViewFor(
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  return { needed: true, address: (last as ShippingAddress | null) ?? null, suggested: !!last, canEdit, lockedForBrand: false }
+  return { needed: true, address: last ? pickAddress(last as ShippingRow) : null, suggested: !!last, canEdit, lockedForBrand: false, shippedAt: null, note }
+}
+
+/** Marka ürünü gönderdi olarak işaretler; adres markaya kapanır, influencer'a bildirim (adres içermez). */
+export async function markShippedAs(userId: string, collaborationId: string): Promise<{ success: true; message: string } | { success?: undefined; error: string }> {
+  const admin = createSupabaseAdminClient()
+  if (!admin) return { error: 'Sistem yapılandırma hatası.' }
+  if (!/^[0-9a-f-]{36}$/i.test(collaborationId)) return { error: 'İş birliği bulunamadı.' }
+  const { data: collab } = await admin.from('collaborations').select('id, brand_id, influencer_id, title, status').eq('id', collaborationId).maybeSingle()
+  const c = collab as CollabLite | null
+  if (!c || (c.brand_id !== userId && c.influencer_id !== userId)) return { error: 'İş birliği bulunamadı.' }
+  if (c.brand_id !== userId) return { error: 'Gönderimi yalnızca marka işaretler.' }
+  const { data: agreement } = await admin
+    .from('collaboration_agreements')
+    .select('payment_type, brand_confirmed_at, influencer_confirmed_at')
+    .eq('collaboration_id', c.id)
+    .maybeSingle()
+  const { data: row } = await admin.from('collaboration_shipping').select('shipped_at').eq('collaboration_id', c.id).maybeSingle()
+  if (!row) return { error: 'Influencer henüz teslimat adresini eklemedi.' }
+  if (!brandCanSeeAddress(c.status, agreement as AgreementLite | null, (row as { shipped_at: string | null }).shipped_at)) {
+    return { error: 'Bu iş birliğinde gönderim zaten kapalı.' }
+  }
+  const now = new Date().toISOString()
+  const { error } = await admin.from('collaboration_shipping').update({ shipped_at: now }).eq('collaboration_id', c.id).is('shipped_at', null)
+  if (error) {
+    console.error('[shipping] gönderim işaretlenemedi:', error.message)
+    return { error: 'Kaydedilemedi. Lütfen tekrar deneyin.' }
+  }
+  const name = await displayNameOf(admin, userId)
+  await notifyUser(
+    {
+      userId: c.influencer_id,
+      event: 'collab_shipping',
+      title: 'Ürün gönderildi',
+      message: `${name}, "${c.title}" iş birliğindeki ürünü gönderdi olarak işaretledi. Teslimat adresin artık markaya görünmüyor.`,
+      link: `/dashboard/collaborations/${c.id}`,
+    },
+    admin,
+  )
+  return { success: true, message: 'Gönderildi olarak işaretlendi; adres artık size görünmüyor.' }
 }
 
 /** Influencer adresini kaydeder / günceller. Anlaşma onaylıysa markaya bildirim gider. */
@@ -106,7 +178,8 @@ export async function saveShippingAs(userId: string, collaborationId: string, in
   const now = new Date().toISOString()
   const { error } = await admin
     .from('collaboration_shipping')
-    .upsert({ collaboration_id: c.id, influencer_id: userId, ...checked.value, updated_at: now }, { onConflict: 'collaboration_id' })
+    // Yeniden kaydetmek yeni bir gönderim demektir: "gönderildi" işareti sıfırlanır, adres markaya yeniden açılır.
+    .upsert({ collaboration_id: c.id, influencer_id: userId, ...checked.value, shipped_at: null, updated_at: now }, { onConflict: 'collaboration_id' })
   if (error) {
     console.error('[shipping] kaydedilemedi:', error.message)
     return { error: 'Adres kaydedilemedi. Lütfen tekrar deneyin.' }
