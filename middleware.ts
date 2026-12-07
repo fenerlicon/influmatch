@@ -1,7 +1,8 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+import type { NextFetchEvent, NextRequest } from 'next/server'
 import { migrateLegacySessionCookies, supabaseStorageKey } from '@/lib/supabase/legacy-session-cookie'
+import { bearerSubject, clientIp, shouldLogTraffic, writeTrafficLog } from '@/lib/traffic-log'
 
 const PROTECTED_ROUTES = ['/dashboard', '/admin', '/onboarding', '/profile', '/toplanti']
 const AUTH_ROUTES = ['/login', '/signup', '/signup-role']
@@ -11,7 +12,7 @@ const SESSION_COOKIE_OPTIONS: CookieOptions = { path: '/', sameSite: 'lax', http
 
 type PendingCookie = { name: string; value: string; options: CookieOptions }
 
-export async function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
   const pendingCookies: PendingCookie[] = []
@@ -61,6 +62,20 @@ export async function middleware(req: NextRequest) {
   const {
     data: { session },
   } = await supabase.auth.getSession()
+
+  // 5651 trafik günlüğü (lib/traffic-log.ts): yanıtı bekletmeden yazılır.
+  if (shouldLogTraffic(req.method, pathname)) {
+    const bearer = session ? null : bearerSubject(req.headers.get('authorization'))
+    event.waitUntil(
+      writeTrafficLog({
+        ip: clientIp(req.headers, (req as NextRequest & { ip?: string }).ip ?? null),
+        method: req.method,
+        path: pathname,
+        userId: session?.user?.id ?? bearer,
+        userSource: session ? 'session' : bearer ? 'bearer' : null,
+      }),
+    )
+  }
 
   // Yönlendirmelerde de yenilenen/dönüştürülen çerezler kaybolmasın.
   const redirectTo = (url: URL) => {

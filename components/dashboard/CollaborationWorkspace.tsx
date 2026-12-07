@@ -1,5 +1,6 @@
 'use client'
 
+import LicenseDocumentCard from '@/components/dashboard/LicenseDocumentCard'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useTransition } from 'react'
@@ -597,6 +598,7 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
                       <span className="whitespace-pre-line">{agreement.usage_rights || '—'}</span>
                     </Fact>
                   </dl>
+                  {agreement.license_terms && <LicenseDocumentCard collaborationId={collab.id} agreementVersion={agreement.version} />}
                   {deliverables.length > 0 && (
                     <ul className="grid gap-1 text-[13.5px] text-ink">
                       {deliverables.map((d) => (

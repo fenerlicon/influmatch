@@ -6,7 +6,7 @@ import { createSupportTicket } from '@/app/dashboard/influencer/settings/support
 import { Upload, X } from 'lucide-react'
 import { Button, Card, CardBody, CardHeader, Field, Notice, Select, Textarea } from '@/components/ui'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import { KVKK_SUBJECT_HINT, type SUPPORT_SUBJECTS } from '@/lib/support'
+import { INFRINGEMENT_SUBJECT_HINT, KVKK_SUBJECT_HINT, type SUPPORT_SUBJECTS } from '@/lib/support'
 
 interface SupportTicket {
   id: string
@@ -199,10 +199,12 @@ export default function SupportTicketForm({ onTicketCreated }: SupportTicketForm
                   <option value="Şikayet/Bildirim">Şikayet / bildirim</option>
                   <option value="Öneri">Öneri</option>
                   <option value="KVKK Başvurusu">KVKK başvurusu (kişisel verilerim)</option>
+                  <option value="Hak İhlali Bildirimi">Hak ihlali / içerik şikâyeti</option>
                 </Select>
               )}
             </Field>
             {subject === 'KVKK Başvurusu' && <p className="text-xs text-ink-faint sm:col-span-2">{KVKK_SUBJECT_HINT}</p>}
+            {subject === 'Hak İhlali Bildirimi' && <p className="text-xs text-ink-faint sm:col-span-2">{INFRINGEMENT_SUBJECT_HINT}</p>}
             <Field label="Öncelik">
               {(props) => (
                 <Select {...props} value={priority} onChange={(e) => setPriority(e.target.value as typeof priority)} disabled={busy} required>

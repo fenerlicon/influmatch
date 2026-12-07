@@ -5,11 +5,15 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { ticketCode } from '@/lib/support-ticket'
 import { isAllowedAttachmentUrl } from '@/lib/attachment-url'
 
-export const SUPPORT_SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri', 'KVKK Başvurusu'] as const
+export const SUPPORT_SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri', 'KVKK Başvurusu', 'Hak İhlali Bildirimi'] as const
 /** KVKK başvurusu (14.8-S12): başvuru tarihi kaydedilir, yanıt süresi (due_at = +30 gün) veritabanı tetikleyicisiyle yazılır. */
 export const KVKK_SUBJECT = 'KVKK Başvurusu'
 export const KVKK_SUBJECT_HINT =
   'Talebinizi en kısa sürede ve en geç 30 gün içinde yanıtlarız. Başvurunun hesabın sahibi veya yetkili kişi tarafından yapıldığını doğrulamak için gerektiğinde talebinizle sınırlı ek doğrulama isteriz; bu alana parola veya kimlik belgesi yüklemeyin.'
+/** Kayıt numaralı hak ihlali / içerik şikâyeti kanalı (avukat S5, S1 md. 5.1). */
+export const INFRINGEMENT_SUBJECT = 'Hak İhlali Bildirimi'
+export const INFRINGEMENT_SUBJECT_HINT =
+  'Hukuka veya sözleşmeye aykırı içerik ya da fikrî hak ihlali için. Bildirimde içerik bağlantısı veya kayıt kimliği, ihlal nedeni ve varsa destekleyici bilgi yer almalıdır. Kayıt numarası verilir.'
 export const SUPPORT_PRIORITIES = ['Düşük', 'Orta', 'Acil'] as const
 
 export interface CreateSupportTicketPayload {

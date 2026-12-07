@@ -6,6 +6,8 @@ import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import SupportTicketsPanel from '@/components/admin/SupportTicketsPanel'
 import DeletionRequestsPanel from '@/components/admin/DeletionRequestsPanel'
 import { listDeletionRequests } from '@/lib/public-deletion-request'
+import TakedownRegisterPanel from '@/components/admin/TakedownRegisterPanel'
+import { listTakedowns } from '@/lib/takedown'
 
 
 export default async function AdminSupportPage() {
@@ -67,12 +69,13 @@ export default async function AdminSupportPage() {
     console.error('[AdminSupportPage] error:', error)
   }
 
-  const deletionRequests = await listDeletionRequests()
+  const [deletionRequests, takedowns] = await Promise.all([listDeletionRequests(), listTakedowns()])
 
   return (
     <>
       <SupportTicketsPanel initialTickets={(tickets ?? []) as any} />
       <DeletionRequestsPanel requests={deletionRequests} />
+      <TakedownRegisterPanel records={takedowns} />
     </>
   )
 }
