@@ -9,6 +9,10 @@ import { validateTaxNumber } from '@/lib/tax-id'
 import { MAX_SUBMISSIONS_PER_DAY, processTaxCertificate, TAX_DOCUMENTS_BUCKET } from '@/lib/tax-verification'
 import { logPrivacyAccess } from '@/lib/privacy-audit'
 
+/** Onaylanan / reddedilen vergi levhası dosyası bu kadar gün sonra silinir; doğrulama sonucu saklanır (14.8-S10). */
+export const TAX_FILE_RETENTION_DAYS = 30
+export const TAX_FILE_PURGED_MESSAGE = `Vergi levhası dosyası, karardan ${TAX_FILE_RETENTION_DAYS} gün sonra silindi; doğrulama sonucu saklanıyor.`
+
 export interface BrandIdentityInput {
   companyLegalName?: string | null
   taxId?: string | null
@@ -225,12 +229,13 @@ export async function loadBrandVerificationState(admin: SupabaseClient, userId: 
 export async function ownTaxDocumentUrlAs(admin: SupabaseClient, userId: string): Promise<{ success: true; url: string } | { success: false; error: string }> {
   const { data } = await admin
     .from('tax_verifications')
-    .select('id, file_path')
+    .select('id, file_path, file_purged_at')
     .eq('user_id', userId)
     .not('file_path', 'is', null)
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle()
+  if (data?.file_purged_at) return { success: false, error: TAX_FILE_PURGED_MESSAGE }
   const path = data?.file_path as string | undefined
   // Yol her zaman kullanıcının kendi klasöründe olmalı (savunma amaçlı ikinci kontrol).
   if (!path || !path.startsWith(`${userId}/`)) return { success: false, error: 'Yüklenmiş bir vergi levhası bulunamadı.' }
@@ -239,3 +244,60 @@ export async function ownTaxDocumentUrlAs(admin: SupabaseClient, userId: string)
   await logPrivacyAccess(admin, { actorId: userId, action: 'own_tax_document_view', subjectUserId: userId, resourceId: String(data?.id ?? '') })
   return { success: true, url: signed.signedUrl }
 }
+
+/**
+ * Saklama süresi (14.8-S10, sahip kararı 2026-12-07): onaylanan vergi levhası dosyası onaydan TAX_FILE_RETENTION_DAYS gün sonra,
+ * reddedilen dosya ret (ya da itiraz kararı) üzerinden aynı süre geçince ve açık itiraz yoksa depodan silinir.
+ * Satır (durum, unvan, vergi no, inceleme notu) kalır; file_purged_at işaretlenir. Saatlik görev çağırır.
+ */
+export async function purgeTaxDocuments(admin: SupabaseClient, opts: { limit?: number } = {}): Promise<{ purged: number }> {
+  const cutoff = new Date(Date.now() - TAX_FILE_RETENTION_DAYS * 86_400_000).toISOString()
+  const { data, error } = await admin
+    .from('tax_verifications')
+    .select('id, file_path, status, reviewed_at, updated_at')
+    .is('file_purged_at', null)
+    .in('status', ['approved', 'auto_approved', 'rejected'])
+    .lt('updated_at', cutoff)
+    .order('updated_at')
+    .limit(opts.limit ?? 50)
+  if (error) {
+    if (!/file_purged_at/.test(error.message)) console.error('[tax] saklama taraması:', error.message)
+    return { purged: 0 }
+  }
+  const rows = (data ?? []) as Array<{ id: string; file_path: string | null; status: string; reviewed_at: string | null; updated_at: string }>
+  if (!rows.length) return { purged: 0 }
+
+  // Reddedilenler: açık itiraz varsa ya da itiraz kararı süreden yeniyse beklenir.
+  const rejectedIds = rows.filter((r) => r.status === 'rejected').map((r) => r.id)
+  const waiting = new Set<string>()
+  if (rejectedIds.length) {
+    const { data: decisions } = await admin
+      .from('moderation_decisions')
+      .select('id, subject_id, moderation_appeals(status, resolved_at)')
+      .eq('subject_type', 'tax_document')
+      .in('subject_id', rejectedIds)
+    for (const d of (decisions ?? []) as unknown as Array<{ subject_id: string; moderation_appeals: AppealLite | AppealLite[] | null }>) {
+      const appeals = Array.isArray(d.moderation_appeals) ? d.moderation_appeals : d.moderation_appeals ? [d.moderation_appeals] : []
+      if (appeals.some((a) => a.status === 'open' || (a.resolved_at && a.resolved_at > cutoff))) waiting.add(d.subject_id)
+    }
+  }
+
+  let purged = 0
+  for (const r of rows) {
+    if (waiting.has(r.id)) continue
+    if (r.status !== 'rejected' && r.reviewed_at && r.reviewed_at > cutoff) continue
+    if (r.file_path) {
+      const { error: removeError } = await admin.storage.from(TAX_DOCUMENTS_BUCKET).remove([r.file_path])
+      if (removeError) {
+        console.error('[tax] dosya silinemedi:', removeError.message)
+        continue
+      }
+    }
+    const { error: updateError } = await admin.from('tax_verifications').update({ file_purged_at: new Date().toISOString() }).eq('id', r.id)
+    if (updateError) console.error('[tax] silme işareti:', updateError.message)
+    else purged++
+  }
+  return { purged }
+}
+
+type AppealLite = { status: string; resolved_at: string | null }

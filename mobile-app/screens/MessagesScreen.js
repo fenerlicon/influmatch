@@ -58,7 +58,7 @@ const partnerName = (partner, fallback) => partner?.full_name || (partner?.usern
 
 // İş birliği durumu → sohbet etiketinde ve sohbet üstündeki iş kartında görünen metin
 const COLLAB_CONTEXT = {
-    agreed: { tag: 'Aktif iş', detail: 'Anlaşıldı' },
+    agreed: { tag: 'Aktif iş', detail: 'Görüşülüyor' },
     in_progress: { tag: 'Aktif iş', detail: 'İçerik aşaması' },
     published: { tag: 'Aktif iş', detail: 'Yayında' },
     completed: { tag: 'Tamamlandı', detail: 'Tamamlandı' },

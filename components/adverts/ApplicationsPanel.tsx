@@ -217,7 +217,7 @@ export default function ApplicationsPanel({ advertTitle, applications, currentUs
         title={confirm?.status === 'accepted' ? 'Başvuru kabul edilsin mi?' : 'Başvuru reddedilsin mi?'}
         description={
           confirm?.status === 'accepted'
-            ? 'Sohbet açılır, iş İşler sayfasında "Anlaşıldı" aşamasıyla başlar ve influencer\'a bildirim gider.'
+            ? 'Sohbet açılır, iş İşler sayfasında "Görüşülüyor" aşamasıyla başlar ve influencer\'a bildirim gider.'
             : 'Influencer\'a başvurusunun olumsuz sonuçlandığı bildirilir. Gerekirse sonra geri alabilirsin.'
         }
         confirmLabel={confirm?.status === 'accepted' ? 'Kabul et' : 'Reddet'}

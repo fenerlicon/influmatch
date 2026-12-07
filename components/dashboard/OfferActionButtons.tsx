@@ -31,7 +31,7 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
         return
       }
       onStatusChange?.(offerId, status, { roomId: result.roomId, senderUserId: result.senderUserId })
-      if (status === 'accepted') toast.success('Teklif kabul edildi. İş, İşler sayfasında.')
+      if (status === 'accepted') toast.success('Görüşme başladı. İş, İşler sayfasında; anlaşma özetini birlikte onaylayınca kesinleşir.')
       if (status === 'rejected') toast.success('Teklif reddedildi.')
       if ((status === 'accepted' || status === 'hold') && result.roomId) {
         router.push(`/dashboard/messages?roomId=${result.roomId}`)
@@ -48,7 +48,7 @@ export default function OfferActionButtons({ offerId, editedAt = null, onStatusC
         Markayla görüş
       </Button>
       <Button variant="primary" size={size} loading={isPending} onClick={() => handleAction('accepted')}>
-        Kabul et
+        Görüşmeyi başlat
       </Button>
       <ConfirmDialog
         open={confirmReject}

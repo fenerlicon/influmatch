@@ -3,7 +3,7 @@
 import { supabase } from '../lib/supabase';
 
 export const COLLAB_STAGE_SHORT = {
-    agreed: { label: 'Anlaşıldı', tone: 'gold' },
+    agreed: { label: 'Görüşülüyor', tone: 'gold' },
     in_progress: { label: 'Devam ediyor', tone: 'info' },
     published: { label: 'Yayında', tone: 'warning' },
     completed: { label: 'Tamamlandı', tone: 'success' },

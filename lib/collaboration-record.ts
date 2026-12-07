@@ -18,7 +18,9 @@ import {
   DELIVERABLE_STATUS_LABELS,
   PAYMENT_TYPE_LABELS,
   formatTry,
+  licenseSummaryRows,
   type AgreementPaymentType,
+  type LicenseTerms,
   type DeliverableKind,
   type DeliverableStatus,
 } from '@/lib/collaboration-workspace-shared'
@@ -57,6 +59,7 @@ export interface CollaborationRecord {
     paymentType: string
     paymentDueDate: string | null
     usageRights: string | null
+    license: LicenseTerms | null
     revisionLimit: number
     version: number
     brandConfirmedAt: string | null
@@ -112,7 +115,7 @@ export async function buildCollaborationRecord(collaborationId: string, viewerId
   if (!isAdmin && collab.brand_id !== viewerId && collab.influencer_id !== viewerId) return null
 
   const ready = await trustReady(admin)
-  const agreementColumns = `fee_amount, payment_type, usage_rights, revision_limit, version, brand_confirmed_at, influencer_confirmed_at${ready ? ', payment_due_date' : ''}`
+  const agreementColumns = `fee_amount, payment_type, usage_rights, license_terms, revision_limit, version, brand_confirmed_at, influencer_confirmed_at${ready ? ', payment_due_date' : ''}`
   const [{ data: users }, { data: agreement }, { data: deliverables }, { data: submissions }, { data: payment }] = await Promise.all([
     admin.from('users').select('id, full_name, username, role').in('id', [collab.brand_id, collab.influencer_id]),
     admin.from('collaboration_agreements').select(agreementColumns).eq('collaboration_id', collab.id).maybeSingle(),
@@ -196,6 +199,7 @@ export async function buildCollaborationRecord(collaborationId: string, viewerId
     fee_amount: number | null
     payment_type: AgreementPaymentType
     usage_rights: string | null
+    license_terms: LicenseTerms | null
     revision_limit: number
     version: number
     brand_confirmed_at: string | null
@@ -229,6 +233,7 @@ export async function buildCollaborationRecord(collaborationId: string, viewerId
           paymentType: PAYMENT_TYPE_LABELS[a.payment_type] ?? a.payment_type,
           paymentDueDate: a.payment_due_date ?? null,
           usageRights: a.usage_rights,
+          license: a.license_terms ?? null,
           revisionLimit: a.revision_limit,
           version: a.version,
           brandConfirmedAt: a.brand_confirmed_at,
@@ -403,7 +408,8 @@ export function renderCollaborationRecordHtml(r: CollaborationRecord): string {
       ? `<table>
     ${row('Ücret', `${escapeHtml(r.agreement.fee)} · ${escapeHtml(r.agreement.paymentType)}`)}
     ${row('Ödeme vadesi', escapeHtml(fmt(r.agreement.paymentDueDate)))}
-    ${row('Kullanım hakkı', escapeHtml(r.agreement.usageRights ?? '—'))}
+    ${licenseSummaryRows(r.agreement.license).map((l) => row(l.label, escapeHtml(l.value))).join('')}
+    ${row(r.agreement.license ? 'Kullanım hakkı notu' : 'Kullanım hakkı', escapeHtml(r.agreement.usageRights ?? '—'))}
     ${row('Revize sayısı', String(r.agreement.revisionLimit))}
     ${row('Sürüm', String(r.agreement.version))}
     ${row('Marka onayı', escapeHtml(fmt(r.agreement.brandConfirmedAt)))}
@@ -449,6 +455,108 @@ export function renderCollaborationRecordHtml(r: CollaborationRecord): string {
       : '<p class="muted">Bu iş birliğine bağlı sohbet mesajı yok.</p>'
   }
   ${r.messagesTruncated ? `<p class="muted">Yalnızca ilk ${MESSAGE_LIMIT} mesaj gösterildi.</p>` : ''}
+</main>
+</body>
+</html>`
+}
+
+// --- Onaylanan anlaşma özeti (14.8-S8) -------------------------------------------------------------
+
+/** İki taraf onayladığı anda saklanan değişmez kopya (collaboration_agreement_versions.snapshot). */
+export interface ConfirmedAgreementSnapshot {
+  collaborationId: string
+  title: string
+  brand: { name: string; username: string | null }
+  influencer: { name: string; username: string | null }
+  fee: string
+  paymentType: string
+  paymentDueDate: string | null
+  usageRights: string | null
+  license: LicenseTerms | null
+  revisionLimit: number
+  version: number
+  brandConfirmedAt: string | null
+  influencerConfirmedAt: string | null
+  deliverables: Array<{ label: string; note: string | null; dueDate: string | null }>
+}
+
+/** Son onaylanan sürüm; taraf ya da admin değilse ya da onaylı sürüm yoksa null. */
+export async function loadConfirmedAgreement(collaborationId: string, viewerId: string): Promise<{ snapshot: ConfirmedAgreementSnapshot; confirmedAt: string } | null> {
+  const admin = createSupabaseAdminClient()
+  if (!admin || !UUID_RE.test(collaborationId) || !UUID_RE.test(viewerId)) return null
+  const [{ data: collab }, { data: viewer }] = await Promise.all([
+    admin.from('collaborations').select('brand_id, influencer_id').eq('id', collaborationId).maybeSingle(),
+    admin.from('users').select('role').eq('id', viewerId).maybeSingle(),
+  ])
+  if (!collab) return null
+  if (viewer?.role !== 'admin' && collab.brand_id !== viewerId && collab.influencer_id !== viewerId) return null
+  const { data } = await admin
+    .from('collaboration_agreement_versions')
+    .select('snapshot, confirmed_at')
+    .eq('collaboration_id', collaborationId)
+    .order('version', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  if (!data) return null
+  await logPrivacyAccess(admin, { actorId: viewerId, action: 'collab_record_export', subjectUserId: null, resourceId: collaborationId })
+  return { snapshot: data.snapshot as ConfirmedAgreementSnapshot, confirmedAt: data.confirmed_at as string }
+}
+
+export function renderConfirmedAgreementHtml(a: ConfirmedAgreementSnapshot, confirmedAt: string): string {
+  const party = (p: { name: string; username: string | null }) => `${escapeHtml(p.name)}${p.username ? ` (@${escapeHtml(p.username)})` : ''}`
+  const deliverables = a.deliverables.length
+    ? `<ol class="list">${a.deliverables
+        .map((d) => `<li>${escapeHtml(d.label)} · teslim ${escapeHtml(fmt(d.dueDate))}${d.note ? ` · ${escapeHtml(d.note)}` : ''}</li>`)
+        .join('')}</ol>`
+    : '<p class="muted">Teslimat yok.</p>'
+  return `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Onaylanan anlaşma özeti · ${escapeHtml(a.title)}</title>
+<style>
+  body { font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #111; background: #fff; margin: 0; padding: 24px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 24px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 3px 8px 3px 0; }
+  th { width: 240px; color: #555; font-weight: 500; }
+  .muted { color: #666; }
+  .note { border: 1px solid #ccc; padding: 8px 10px; border-radius: 6px; background: #fafafa; margin: 12px 0; }
+  .list { margin: 6px 0 0 18px; padding: 0; }
+  .actions button { font: inherit; padding: 6px 12px; border: 1px solid #999; border-radius: 6px; background: #f3f3f3; cursor: pointer; }
+  @media print { body { padding: 0; } .actions { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Onaylanan anlaşma özeti</h1>
+  <p class="muted">${escapeHtml(a.title)} · Kayıt no ${escapeHtml(a.collaborationId)} · Sürüm ${a.version}<br>İki tarafın onayı tamamlandı: ${escapeHtml(fmt(confirmedAt))}</p>
+  <div class="actions"><button type="button" onclick="window.print()">Yazdır / PDF olarak kaydet</button></div>
+  <p class="note">Bu belge, iki tarafın Influmatch üzerinde onayladığı anlaşma özetinin onay anındaki kopyasıdır. Ödeme taraflar arasında yapılır; platform üzerinden ödeme alınmaz.</p>
+  <h2>Taraflar</h2>
+  <table>
+    ${row('Marka', party(a.brand))}
+    ${row('Influencer', party(a.influencer))}
+    ${row('Marka onayı', escapeHtml(fmt(a.brandConfirmedAt)))}
+    ${row('Influencer onayı', escapeHtml(fmt(a.influencerConfirmedAt)))}
+  </table>
+  <h2>Ücret ve revize</h2>
+  <table>
+    ${row('Ücret', `${escapeHtml(a.fee)} · ${escapeHtml(a.paymentType)}`)}
+    ${row('Ödeme vadesi', escapeHtml(fmt(a.paymentDueDate)))}
+    ${row('Revize sayısı', String(a.revisionLimit))}
+  </table>
+  <h2>Kullanım hakkı</h2>
+  <table>
+    ${licenseSummaryRows(a.license).map((l) => row(l.label, escapeHtml(l.value))).join('')}
+    ${row(a.license ? 'Ek not' : 'Kullanım hakkı', escapeHtml(a.usageRights ?? '—'))}
+  </table>
+  <h2>Teslimatlar</h2>
+  ${deliverables}
 </main>
 </body>
 </html>`

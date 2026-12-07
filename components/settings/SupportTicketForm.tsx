@@ -6,6 +6,7 @@ import { createSupportTicket } from '@/app/dashboard/influencer/settings/support
 import { Upload, X } from 'lucide-react'
 import { Button, Card, CardBody, CardHeader, Field, Notice, Select, Textarea } from '@/components/ui'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
+import { KVKK_SUBJECT_HINT, type SUPPORT_SUBJECTS } from '@/lib/support'
 
 interface SupportTicket {
   id: string
@@ -24,7 +25,7 @@ interface SupportTicketFormProps {
 
 export default function SupportTicketForm({ onTicketCreated }: SupportTicketFormProps) {
   const supabase = useSupabaseClient()
-  const [subject, setSubject] = useState<'Ödeme Sorunu' | 'Teknik Hata' | 'Şikayet/Bildirim' | 'Öneri' | ''>('')
+  const [subject, setSubject] = useState<(typeof SUPPORT_SUBJECTS)[number] | ''>('')
   const [priority, setPriority] = useState<'Düşük' | 'Orta' | 'Acil'>('Orta')
   const [message, setMessage] = useState('')
   const [file, setFile] = useState<File | null>(null)
@@ -139,7 +140,7 @@ export default function SupportTicketForm({ onTicketCreated }: SupportTicketForm
       }
 
       const result = await createSupportTicket({
-        subject: subject as 'Ödeme Sorunu' | 'Teknik Hata' | 'Şikayet/Bildirim' | 'Öneri',
+        subject: subject as (typeof SUPPORT_SUBJECTS)[number],
         priority,
         message: message.trim(),
         fileUrl,
@@ -197,9 +198,11 @@ export default function SupportTicketForm({ onTicketCreated }: SupportTicketForm
                   <option value="Teknik Hata">Teknik hata</option>
                   <option value="Şikayet/Bildirim">Şikayet / bildirim</option>
                   <option value="Öneri">Öneri</option>
+                  <option value="KVKK Başvurusu">KVKK başvurusu (kişisel verilerim)</option>
                 </Select>
               )}
             </Field>
+            {subject === 'KVKK Başvurusu' && <p className="text-xs text-ink-faint sm:col-span-2">{KVKK_SUBJECT_HINT}</p>}
             <Field label="Öncelik">
               {(props) => (
                 <Select {...props} value={priority} onChange={(e) => setPriority(e.target.value as typeof priority)} disabled={busy} required>

@@ -282,10 +282,10 @@ export async function respondToOfferAs(
       : {
           userId: offer.sender_user_id,
           event: 'offer_response',
-          title: response === 'accepted' ? 'Teklifiniz kabul edildi' : 'Teklifiniz reddedildi',
+          title: response === 'accepted' ? 'Teklifiniz için görüşme başladı' : 'Teklifiniz reddedildi',
           message:
             response === 'accepted'
-              ? `${influencerName}, ${campaign} teklifini kabul etti. Sohbetten ve İşler sayfasından devam edebilirsiniz.`
+              ? `${influencerName}, ${campaign} teklifi için görüşmeyi başlattı. Anlaşma özetini iki taraf onaylayınca iş kesinleşir; sohbetten ve İşler sayfasından devam edebilirsiniz.`
               : `${influencerName}, ${campaign} teklifini reddetti.`,
           link: response === 'accepted' && roomId ? `/dashboard/messages?roomId=${roomId}` : '/dashboard/works?stage=offers',
           type: response === 'accepted' ? 'success' : 'info',

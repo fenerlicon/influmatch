@@ -55,7 +55,7 @@ interface OffersManagerProps {
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'Cevap bekleniyor',
-  accepted: 'Kabul edildi',
+  accepted: 'Görüşme başladı',
   rejected: 'Reddedildi',
   expired: 'Süresi doldu',
   withdrawn: 'Marka geri çekti',
@@ -116,7 +116,6 @@ export default function OffersManager({
   const [unreadCounts, setUnreadCounts] = useState<Map<string, number>>(new Map())
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(dismissedOfferIds)
   // Marka e-postası sadece kabul edilmiş tekliflerde, DB fonksiyonu üzerinden alınır.
-  const [contactEmails, setContactEmails] = useState<Record<string, string | null>>({})
   const [isPending, startTransition] = useTransition()
   const [dismissTarget, setDismissTarget] = useState<string | null>(null)
   const detailRef = useRef<HTMLDivElement>(null)
@@ -314,17 +313,6 @@ export default function OffersManager({
     () => offers.find((offer) => offer.id === selectedOfferId) ?? null,
     [offers, selectedOfferId],
   )
-
-  useEffect(() => {
-    if (!selectedOffer || selectedOffer.status !== 'accepted' || selectedOffer.id in contactEmails) return
-    const offerId = selectedOffer.id
-    supabase
-      .rpc('get_offer_contact_email', { p_offer_id: offerId })
-      .then(({ data, error }) => {
-        if (error) console.error('[OffersManager] contact load error', error.message)
-        setContactEmails((prev) => ({ ...prev, [offerId]: (data as string | null) ?? null }))
-      })
-  }, [selectedOffer, contactEmails, supabase])
 
   const handleStatusChange = useCallback(
     (offerId: string, nextStatus: 'accepted' | 'rejected' | 'hold', meta?: { roomId?: string | null }) => {
@@ -551,8 +539,6 @@ export default function OffersManager({
     const sender = selectedOffer.sender
     const socialLinks = (sender?.social_links as Record<string, string> | null) ?? null
     const website = socialLinks?.website ?? socialLinks?.site ?? null
-    const showContact = selectedOffer.status === 'accepted'
-    const contactEmail = contactEmails[selectedOffer.id] ?? null
     const status = effectiveOfferStatus(selectedOffer)
     const unread = selectedOffer.room_id ? unreadCounts.get(selectedOffer.room_id) ?? 0 : 0
     const canChat = selectedOffer.status === 'accepted' || (status === 'pending' && !!selectedOffer.room_id)
@@ -620,26 +606,17 @@ export default function OffersManager({
 
         <div className="border-t border-line p-5">
           <Eyebrow>İletişim</Eyebrow>
-          {showContact ? (
-            <div className="mt-2 grid gap-1 text-[13.5px]">
-              {contactEmail ? (
-                <a href={`mailto:${contactEmail}`} className="text-gold underline-offset-4 hover:underline">
-                  {contactEmail}
-                </a>
-              ) : (
-                <p className="text-ink-faint">E-posta belirtilmemiş.</p>
-              )}
-              {website ? (
-                <a href={website} target="_blank" rel="noreferrer" className="text-gold underline-offset-4 hover:underline">
-                  Web sitesi
-                </a>
-              ) : (
-                <p className="text-ink-faint">Web sitesi paylaşılmadı.</p>
-              )}
-            </div>
-          ) : (
-            <p className="mt-2 text-[13px] text-ink-faint">Markanın iletişim bilgileri teklifi kabul ettiğinde açılır.</p>
-          )}
+          {/* Hesap e-postası teklif kabulünde otomatik açılmaz (KVKK, 14.8-S8); taraflar iletişimi sohbetten yürütür. */}
+          <div className="mt-2 grid gap-1 text-[13.5px]">
+            {website ? (
+              <a href={website} target="_blank" rel="noreferrer" className="text-gold underline-offset-4 hover:underline">
+                Web sitesi
+              </a>
+            ) : (
+              <p className="text-ink-faint">Web sitesi paylaşılmadı.</p>
+            )}
+            <p className="text-[13px] text-ink-faint">İletişim teklif sohbetinden yürür; e-posta adresleri otomatik paylaşılmaz.</p>
+          </div>
         </div>
 
         {(status === 'pending' || isClosedOffer(status) || canChat) && (

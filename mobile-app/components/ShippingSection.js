@@ -6,8 +6,10 @@ import { View, Alert } from 'react-native';
 import { MapPin, Truck } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { formatPhone } from '../constants/phone';
-import { SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS } from '../constants/shipping';
-import { Section, Card, Text, Button, TextField, Notice, Sheet } from './ui';
+import {
+    SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS, SHIPPING_SAVE_HINT, SHIPPING_SAVE_LABEL,
+} from '../constants/shipping';
+import { Section, Card, Text, Button, TextField, Notice, Sheet, FilterChip } from './ui';
 
 function AddressText({ a }) {
     return (
@@ -32,6 +34,8 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
         setSheet({
             recipient_name: a.recipient_name || '', phone: a.phone ? formatPhone(a.phone) : '', address_line: a.address_line || '',
             district: a.district || '', city: a.city || '', postal_code: a.postal_code || '', note: a.note || '',
+            // Açık seçim, varsayılan boş (14.8-S11); kayıtlı adresi düzenlerken mevcut seçim gelir.
+            save_for_reuse: !!saved && !!shipping.saveForReuse,
         });
     };
 
@@ -47,7 +51,7 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
     // Kayıtlı adresi tek dokunuşla bu iş birliği için paylaş (2026-12-07).
     const shareSuggested = async () => {
         setBusy(true);
-        const result = await apiRequest(`collaborations/${collaborationId}/shipping`, { method: 'POST', body: shipping.address });
+        const result = await apiRequest(`collaborations/${collaborationId}/shipping`, { method: 'POST', body: { ...shipping.address, save_for_reuse: true } });
         setBusy(false);
         if (!result?.success) return Alert.alert('Kaydedilemedi', result?.error || 'Tekrar dene.');
         onSaved?.();
@@ -120,6 +124,12 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
                         {field('city', 'İl', { maxLength: SHIPPING_LIMITS.cityMax })}
                         {field('postal_code', 'Posta kodu (isteğe bağlı)', { keyboardType: 'number-pad', maxLength: 5 })}
                         {field('note', 'Not (isteğe bağlı)', { maxLength: SHIPPING_LIMITS.noteMax })}
+                        <FilterChip
+                            label={SHIPPING_SAVE_LABEL}
+                            selected={!!sheet.save_for_reuse}
+                            onPress={() => setSheet((s) => ({ ...s, save_for_reuse: !s.save_for_reuse }))}
+                        />
+                        <Text variant="caption" tone="fg3">{SHIPPING_SAVE_HINT}</Text>
                         <Button title="Adresi kaydet" onPress={save} loading={busy} block />
                     </>
                 ) : null}

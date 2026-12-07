@@ -21,7 +21,17 @@ import {
   DELIVERABLE_KINDS,
   DELIVERABLE_STATUS_LABELS,
   PAYMENT_TYPE_LABELS,
+  DEFAULT_LICENSE_TERMS,
+  LICENSE_CHANNELS,
+  LICENSE_CHANNEL_LABELS,
+  LICENSE_DURATIONS,
+  LICENSE_DURATION_LABELS,
+  LICENSE_REGIONS,
+  LICENSE_REGION_LABELS,
   formatTry,
+  licenseNeedsDuration,
+  licenseSummaryRows,
+  type LicenseTerms,
   reliabilityText,
   revisionUsageText,
   type AgreementPaymentType,
@@ -75,9 +85,71 @@ interface AgreementDraft {
   fee_amount: string
   revision_limit: string
   usage_rights: string
+  license_terms: LicenseTerms
   deliverables: DraftRow[]
   /** Ödeme vadesi (2026-11-23; güvenli iş birliği açıkken). */
   payment_due_date: string
+}
+
+/** Yapılandırılmış lisans koşulları (14.8-S9). */
+function LicenseEditor({ value, onChange }: { value: LicenseTerms; onChange: (next: LicenseTerms) => void }) {
+  const toggleChannel = (c: LicenseTerms['channels'][number]) => {
+    const has = value.channels.includes(c)
+    const channels = has ? value.channels.filter((x) => x !== c) : [...value.channels, c]
+    onChange({ ...value, channels })
+  }
+  const flag = (key: 'paid_ads' | 'editing' | 'third_party', label: string) => (
+    <label className="flex items-start gap-2 text-[13px] text-ink">
+      <input type="checkbox" className="mt-0.5 accent-[var(--gold,#d4a94a)]" checked={value[key]} onChange={(e) => onChange({ ...value, [key]: e.target.checked })} />
+      <span>{label}</span>
+    </label>
+  )
+  const needsDuration = licenseNeedsDuration(value)
+  return (
+    <div className="grid gap-3 rounded-xl border border-line bg-surface-2 p-3">
+      <p className="text-[13px] text-ink-muted">Kullanım hakkı</p>
+      <fieldset className="grid gap-1.5">
+        <legend className="mb-1 text-xs text-ink-faint">İçerik nerede kullanılabilir?</legend>
+        {LICENSE_CHANNELS.map((c) => (
+          <label key={c} className="flex items-start gap-2 text-[13px] text-ink">
+            <input type="checkbox" className="mt-0.5 accent-[var(--gold,#d4a94a)]" checked={value.channels.includes(c)} onChange={() => toggleChannel(c)} />
+            <span>{LICENSE_CHANNEL_LABELS[c]}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Markanın kullanım süresi">
+          {(props) => (
+            <Select
+              {...props}
+              disabled={!needsDuration}
+              value={needsDuration ? value.duration ?? '' : ''}
+              onChange={(e) => onChange({ ...value, duration: (e.target.value || null) as LicenseTerms['duration'] })}
+            >
+              <option value="">{needsDuration ? 'Seçin' : 'Yalnızca üreticinin paylaşımı'}</option>
+              {LICENSE_DURATIONS.map((d) => (
+                <option key={d} value={d}>{LICENSE_DURATION_LABELS[d]}</option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Field label="Ülke">
+          {(props) => (
+            <Select {...props} value={value.region} onChange={(e) => onChange({ ...value, region: e.target.value as LicenseTerms['region'] })}>
+              {LICENSE_REGIONS.map((r) => (
+                <option key={r} value={r}>{LICENSE_REGION_LABELS[r]}</option>
+              ))}
+            </Select>
+          )}
+        </Field>
+      </div>
+      <div className="grid gap-1.5">
+        {flag('paid_ads', 'Ücretli reklamda kullanılabilir')}
+        {flag('editing', 'Marka içeriği düzenleyebilir (kırpma, altyazı vb.)')}
+        {flag('third_party', 'Üçüncü kişilere kullandırılabilir (ajans, bayi vb.)')}
+      </div>
+    </div>
+  )
 }
 
 /** Etiket + değer satırı (anlaşma ve ödeme özetleri). */
@@ -166,6 +238,7 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
       fee_amount: agreement?.fee_amount != null ? String(agreement.fee_amount) : '',
       revision_limit: String(agreement?.revision_limit ?? 2),
       usage_rights: agreement?.usage_rights ?? '',
+      license_terms: agreement?.license_terms ?? { ...DEFAULT_LICENSE_TERMS },
       payment_due_date: agreement?.payment_due_date ?? '',
       // Teslimat yoksa kampanyanın varsayılan teslimatlarıyla (3.19) ya da tek Reels satırıyla başlar.
       deliverables: deliverables.length
@@ -189,6 +262,7 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
           fee_amount: draft.fee_amount.trim() === '' ? null : Number(draft.fee_amount),
           revision_limit: Number(draft.revision_limit),
           usage_rights: draft.usage_rights,
+          license_terms: draft.license_terms,
           ...(trust.enabled ? { payment_due_date: draft.payment_due_date || null } : {}),
           deliverables: draft.deliverables.map((d) => ({
             id: d.id,
@@ -431,13 +505,14 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
                       )}
                     </Field>
                   )}
-                  <Field label="Kullanım hakkı (kısa)">
+                  <LicenseEditor value={draft.license_terms} onChange={(license_terms) => setDraft({ ...draft, license_terms })} />
+                  <Field label="Kullanım hakkı ek notu (isteğe bağlı)">
                     {(props) => (
                       <Textarea
                         {...props}
                         rows={2}
                         maxLength={AGREEMENT_LIMITS.usageRightsMax}
-                        placeholder="Ör. içerik markanın hesabında 3 ay kullanılabilir"
+                        placeholder="Ör. ürün etiketi görünmeli"
                         value={draft.usage_rights}
                         onChange={(e) => setDraft({ ...draft, usage_rights: e.target.value })}
                       />
@@ -514,7 +589,10 @@ export default function CollaborationWorkspaceView({ workspace, currentUserId }:
                     </Fact>
                     <Fact label="Revize sayısı">{agreement.revision_limit}</Fact>
                     {trust.enabled && <Fact label="Ödeme vadesi">{formatDate(agreement.payment_due_date) ?? '—'}</Fact>}
-                    <Fact label="Kullanım hakkı" className="sm:col-span-2">
+                    {licenseSummaryRows(agreement.license_terms).map((row) => (
+                      <Fact key={row.label} label={row.label}>{row.value}</Fact>
+                    ))}
+                    <Fact label={agreement.license_terms ? 'Kullanım hakkı notu' : 'Kullanım hakkı'} className="sm:col-span-2">
                       <span className="whitespace-pre-line">{agreement.usage_rights || '—'}</span>
                     </Fact>
                   </dl>

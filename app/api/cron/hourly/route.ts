@@ -20,6 +20,8 @@ import { escalateOverdueDisputes } from '@/lib/collaboration-disputes'
 import { sweepTrustBadges } from '@/lib/trust-badges'
 import { sweepInflucashCollaborations } from '@/lib/influcash'
 import { rejectExpiredIncompleteProfiles } from '@/lib/incomplete-profiles'
+import { purgeTaxDocuments } from '@/lib/brand-verification'
+import { purgeExpiredShipping } from '@/lib/collaboration-shipping'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -188,6 +190,15 @@ export async function GET(req: Request) {
   } catch (error) {
     console.error('[cron/hourly] Eksik profil taraması başarısız:', error)
     result.incompleteProfilesError = error instanceof Error ? error.message : String(error)
+  }
+
+  // Saklama süreleri (14.8-S10/S11): kararından 30 gün geçen vergi levhası dosyası ve kaydedilmeyen teslimat adresleri silinir.
+  try {
+    result.taxDocumentPurge = await purgeTaxDocuments(admin, { limit: 20 })
+    result.shippingPurge = await purgeExpiredShipping(admin, { limit: 100 })
+  } catch (error) {
+    console.error('[cron/hourly] Saklama süresi temizliği başarısız:', error)
+    result.retentionError = error instanceof Error ? error.message : String(error)
   }
 
   // Bayat istatistikleri ve zamanı gelen gönderi ölçümlerini kalan zamanda küçük parçalar halinde al. Bir Apify koşusu 45 saniyeye

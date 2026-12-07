@@ -26,7 +26,7 @@ interface BrandOffersListProps {
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'Yanıt bekleniyor',
-  accepted: 'Kabul edildi',
+  accepted: 'Görüşme başladı',
   rejected: 'Reddedildi',
   expired: 'Süresi doldu',
   withdrawn: 'Geri çekildi',

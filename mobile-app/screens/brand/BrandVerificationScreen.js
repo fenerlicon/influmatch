@@ -312,7 +312,7 @@ export default function BrandVerificationScreen({ navigation }) {
                             </View>
                         )}
                         <Text variant="caption" tone="fg3">
-                            Belgeniz sadece Influmatch sunucularında kontrol edilir; yapay zeka servislerine veya üçüncü taraflara gönderilmez. İnceleme için güvenli bir alanda saklanır.
+                            Belgeniz yapay zekâ servislerine gönderilmez; kendi uygulamamızda kontrol edilir. Barındırma sağlayıcımızın (Supabase) gizli depolama alanında saklanır, yalnızca siz ve Influmatch ekibi görebilir; dosya karardan 30 gün sonra silinir, doğrulama sonucu kalır.
                         </Text>
                     </>
                 ) : null}

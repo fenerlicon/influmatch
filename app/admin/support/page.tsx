@@ -49,6 +49,7 @@ export default async function AdminSupportPage() {
       admin_response,
       created_at,
       updated_at,
+      due_at,
       users:user_id (
         id,
         full_name,

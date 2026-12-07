@@ -13,7 +13,9 @@ import { cn } from '@/utils/cn'
 interface SupportTicket {
   id: string
   user_id: string
-  subject: 'Ödeme Sorunu' | 'Teknik Hata' | 'Şikayet/Bildirim' | 'Öneri'
+  subject: 'Ödeme Sorunu' | 'Teknik Hata' | 'Şikayet/Bildirim' | 'Öneri' | 'KVKK Başvurusu'
+  /** KVKK başvurusunda yanıt için son gün (başvuru + 30 gün). */
+  due_at?: string | null
   priority: 'Düşük' | 'Orta' | 'Acil'
   message: string
   file_url: string | null
@@ -43,6 +45,16 @@ const tabs = [
 ] as const
 
 type TabKey = (typeof tabs)[number]['key']
+
+/** KVKK başvurusu yanıt süresi (14.8-S12): kalan gün; geçtiyse kırmızı. */
+function KvkkDue({ dueAt }: { dueAt: string }) {
+  const days = Math.ceil((new Date(dueAt).getTime() - Date.now()) / 86_400_000)
+  return (
+    <p className={cn('mt-0.5 text-xs font-medium', days < 0 ? 'text-danger' : days <= 7 ? 'text-warning' : 'text-ink-muted')}>
+      KVKK · {days < 0 ? `süre ${-days} gün geçti` : `yanıt için ${days} gün`}
+    </p>
+  )
+}
 
 const PRIORITY_TONES: Record<SupportTicket['priority'], ChipTone> = {
   Düşük: 'neutral',
@@ -110,6 +122,7 @@ export default function SupportTicketsPanel({ initialTickets }: SupportTicketsPa
                 admin_response,
                 created_at,
                 updated_at,
+                due_at,
                 users:user_id (
                   id,
                   full_name,
@@ -238,6 +251,7 @@ export default function SupportTicketsPanel({ initialTickets }: SupportTicketsPa
                       <Chip tone={STATUS[ticket.status].tone} dot>{STATUS[ticket.status].label}</Chip>
                     </div>
                     <p className="mt-1.5 line-clamp-1 text-[13.5px] font-medium text-ink">{ticket.subject}</p>
+                    {ticket.due_at && ticket.status !== 'closed' && <KvkkDue dueAt={ticket.due_at} />}
                     <p className="mt-0.5 line-clamp-1 text-xs text-ink-muted">{ticket.message}</p>
                     <p className="mt-1 truncate text-xs text-ink-faint">
                       {ticket.users?.full_name ?? ticket.users?.email ?? 'Kullanıcı'} · {formatDate(ticket.created_at)}
@@ -254,7 +268,7 @@ export default function SupportTicketsPanel({ initialTickets }: SupportTicketsPa
           <Card>
             <CardHeader
               title={t.subject}
-              description={`#${ticketCode(t.id)} · Oluşturulma ${formatDate(t.created_at)}${t.updated_at !== t.created_at ? ` · Güncelleme ${formatDate(t.updated_at)}` : ''}`}
+              description={`#${ticketCode(t.id)} · Oluşturulma ${formatDate(t.created_at)}${t.updated_at !== t.created_at ? ` · Güncelleme ${formatDate(t.updated_at)}` : ''}${t.due_at ? ` · KVKK yanıt son günü ${formatDate(t.due_at)}` : ''}`}
               action={
                 <Button size="sm" variant="ghost" iconOnly aria-label="Kapat" onClick={() => setSelectedTicket(null)}>
                   <X />

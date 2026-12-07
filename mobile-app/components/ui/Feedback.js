@@ -59,7 +59,7 @@ export function StepBar({ total, done = 0, current }) {
 }
 
 // İş birliği aşamaları (web ile aynı akış)
-export const COLLAB_STAGES = ['Teklif', 'Anlaşıldı', 'İçerik', 'Yayın', 'Bitti'];
+export const COLLAB_STAGES = ['Teklif', 'Görüşülüyor', 'İçerik', 'Yayın', 'Bitti'];
 
 // stage: içinde bulunulan aşamanın sırası (0–4). Önceki aşamalar tamamlanmış sayılır.
 export function Timeline({ stage = 0, stages = COLLAB_STAGES }) {

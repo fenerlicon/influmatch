@@ -39,7 +39,7 @@ export default function WorksView(props: Props) {
 
   const pipeline: Array<{ stage: WorkStage; label: string; count: number; hint: string }> = [
     { stage: 'offers', label: 'Teklif', count: counts.offers, hint: role === 'influencer' ? 'Yanıtını bekliyor' : 'Yanıt bekleniyor' },
-    { stage: 'agreed', label: 'Anlaşıldı', count: counts.agreed, hint: 'Özet ve başlangıç' },
+    { stage: 'agreed', label: 'Görüşülüyor', count: counts.agreed, hint: 'Özet ve başlangıç' },
     { stage: 'in_progress', label: 'İçerik', count: counts.in_progress, hint: 'Hazırlanıyor' },
     { stage: 'published', label: 'Yayında', count: counts.published, hint: role === 'brand' ? 'Onayın bekleniyor' : 'Marka onayı bekleniyor' },
     { stage: 'done', label: 'Tamamlandı', count: counts.completed, hint: 'Geçmiş işler' },

@@ -18,7 +18,7 @@ import {
 
 const OFFER_STATUS = {
     pending: { label: 'Beklemede', tone: 'warning' },
-    accepted: { label: 'Kabul edildi', tone: 'success' },
+    accepted: { label: 'Görüşme başladı', tone: 'success' },
     rejected: { label: 'Reddedildi', tone: 'danger' },
     // 7 gün yanıtlanmayan teklif (sunucu 'expired' döner; kabul edilemez).
     expired: { label: 'Süresi doldu', tone: 'neutral' },
@@ -29,7 +29,7 @@ const OFFER_STATUS = {
 const CLOSED_OFFER = ['expired', 'withdrawn'];
 
 const COLLAB_STATUS = {
-    agreed: { label: 'Anlaşıldı', tone: 'info', stage: 1 },
+    agreed: { label: 'Görüşülüyor', tone: 'info', stage: 1 },
     in_progress: { label: 'İçerik hazırlanıyor', tone: 'warning', stage: 2 },
     published: { label: 'Yayında, onay bekliyor', tone: 'gold', stage: 3 },
     completed: { label: 'Tamamlandı', tone: 'success', stage: 5 },
@@ -255,7 +255,7 @@ export default function JobsScreen({ navigation, route }) {
                     <Text variant="small" tone="fg2">{offer.payment_type === 'barter' ? 'Barter (ürün değeri)' : 'Bütçe'}</Text>
                     <Text weight="semibold" style={{ fontSize: 18 }}>{offer.budget == null ? 'Belirtilmedi' : formatTRY(offer.budget)}</Text>
                 </View>
-                <Button title="Kabul et" onPress={() => respond(offer, 'accepted')} loading={busy === `${offer.id}:accepted`} disabled={!!busy} block />
+                <Button title="Görüşmeyi başlat" onPress={() => respond(offer, 'accepted')} loading={busy === `${offer.id}:accepted`} disabled={!!busy} block />
                 <View className="flex-row" style={{ gap: 8 }}>
                     <View className="flex-1"><Button title="Markayla görüş" variant="secondary" size="md" onPress={() => respond(offer, 'hold')} loading={busy === `${offer.id}:hold`} disabled={!!busy} block /></View>
                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(offer)} loading={busy === `${offer.id}:rejected`} disabled={!!busy} block /></View>
@@ -452,7 +452,7 @@ export default function JobsScreen({ navigation, route }) {
                         ) : null}
                         {!isBrand && sel.status === 'pending' ? (
                             <>
-                                <Button title="Kabul et" onPress={() => respond(sel, 'accepted')} loading={busy === `${sel.id}:accepted`} disabled={!!busy} block />
+                                <Button title="Görüşmeyi başlat" onPress={() => respond(sel, 'accepted')} loading={busy === `${sel.id}:accepted`} disabled={!!busy} block />
                                 <View className="flex-row" style={{ gap: 8 }}>
                                     <View className="flex-1"><Button title="Markayla görüş" variant="secondary" size="md" onPress={() => respond(sel, 'hold')} loading={busy === `${sel.id}:hold`} disabled={!!busy} block /></View>
                                     <View className="flex-1"><Button title="Reddet" variant="danger" size="md" onPress={() => confirmReject(sel)} disabled={!!busy} block /></View>

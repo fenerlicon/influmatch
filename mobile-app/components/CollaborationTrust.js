@@ -133,10 +133,11 @@ export default function CollaborationTrust({ collaborationId, trust, deliverable
         Linking.openURL(result.url);
     };
 
-    const openRecord = async () => {
+    // agreementOnly: iki tarafın onayladığı son anlaşma özeti sürümü (14.8-S8).
+    const openRecord = async (agreementOnly = false) => {
         const result = await apiRequest(`collaborations/${collaborationId}/record`, { method: 'POST' });
         if (result.error || !result.url) return Alert.alert('Açılamadı', result.error || 'Lütfen tekrar dene.');
-        Linking.openURL(result.url);
+        Linking.openURL(agreementOnly ? `${result.url}&belge=anlasma` : result.url);
     };
 
     const now = Date.now();
@@ -205,7 +206,10 @@ export default function CollaborationTrust({ collaborationId, trust, deliverable
                 <Button title="Ödemeyi yaptım ama onaylanmadı" variant="secondary" size="sm" disabled={busy} onPress={() => setSheet({ kind: 'claim', note: '', file: null })} />
             ) : null}
 
-            <Button title="İş birliği kaydını indir" icon={FileDown} variant="ghost" size="sm" onPress={openRecord} />
+            <Button title="İş birliği kaydını indir" icon={FileDown} variant="ghost" size="sm" onPress={() => openRecord(false)} />
+            {trust.confirmedAgreementUrl ? (
+                <Button title="Onaylanan anlaşma özetini indir" icon={FileDown} variant="ghost" size="sm" onPress={() => openRecord(true)} />
+            ) : null}
             <Text variant="caption" tone="fg3">Anlaşma, teslimatlar, ödeme işaretleri, olaylar ve sohbet; yazdırılabilir sayfa (bağlantı 10 dakika geçerli).</Text>
 
             <Sheet
