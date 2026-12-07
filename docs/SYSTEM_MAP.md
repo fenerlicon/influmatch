@@ -1674,6 +1674,8 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   `DELETE /api/account/shipping-addresses`, mobil `DELETE /api/mobile/account/shipping-addresses`) Kayıtlı adres her iş birliğinde formdan yeniden kaydediliyordu; adresi hesabı
   silmeden silme yolu yoktu.
 - **14.8-N10** Avukat paketi `docs/AVUKAT_PAKETI.md` (4 mesaj + teslim edilecek belge listesi). Gelen metinler `app/legal/page.tsx`'e, sürüm `lib/consent-shared.ts`'e.
+- **14.8-N11 [SATIŞ ÖNCESİ]** Fiyatlar KDV hariç (sahip kararı 2026-12-07). Bugün `SPOTLIGHT_PLAN_AMOUNTS` gösterilen tutarı aynen tahsil ediyor ve arayüzde
+  KDV notu yok. Satış açılmadan önce: tahsilata KDV eklenmesi (oran muhasebeciyle), fiyat yanında "+ KDV", iyzico planlarının yeniden üretilmesi, mağaza fiyatları.
 
 ---
 

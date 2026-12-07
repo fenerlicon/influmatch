@@ -72,7 +72,7 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
      değişiklik yok). Çalışmayan influencer "uyum skoru" / "profil koçu" paketlerden çıktı; arayüzde kaynaksız sayısal/karşılaştırmalı iddia yok.
      "Kampanya sihirbazı ve toplu davet" satış başlayınca (bayrak açıldığı anda) Marka Pro listesine eklenir; kampanya silme yok, yalnızca arşiv.
    - **2026-10-15:** Spotlight fiyatları (aylık / yıllık): Influencer Basic 149 / 1.490 ₺, Pro 299 / 2.990 ₺; Marka Basic 990 / 9.900 ₺,
-     Pro 2.490 / 24.900 ₺ (satıştan önce son kez gözden geçirilir). Marka Basic sınırı günde 10 / ayda 60 teklif, 3 aktif ilan (bayrak açılınca).
+     Pro 2.490 / 24.900 ₺ (satıştan önce son kez gözden geçirilir). **Fiyatlar KDV hariç** (2026-12-07 kararı; SYSTEM_MAP 14.8-N11). Marka Basic sınırı günde 10 / ayda 60 teklif, 3 aktif ilan (bayrak açılınca).
      Kampanya ROI analizi Marka Pro listesinde.
    - **2026-10-15 (platformun rolü):** platform işbirliklerinden komisyon almaz; ödemeler taraflar arasında, platform üzerinden
      yapılmaz. Platform yalnızca bir araya getirir: işbirliği süreçlerinin yürütülmesinden ve güvenliğinden, paylaşılan içeriklerden

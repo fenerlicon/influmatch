@@ -289,7 +289,7 @@ Mevcut metinler `app/legal/page.tsx`'ten (2026-12-07 hâli) aynen alındı.
 Son mesaj. Ocak ortası-sonunda ücretli paketler satılacak ve mobil uygulama mağazaya çıkacak.
 
 SATIŞ
-- Ürün: Spotlight aboneliği (aylık / yıllık, otomatik yenilenir). Fiyatlar (KDV dahil mi netleştirilecek): Influencer Basic 149 / 1.490 TL,
+- Ürün: Spotlight aboneliği (aylık / yıllık, otomatik yenilenir). Fiyatlar KDV HARİÇ (sahip kararı 2026-12-07; KDV ödeme sırasında eklenir): Influencer Basic 149 / 1.490 TL,
   Pro 299 / 2.990 TL; Marka Basic 990 / 9.900 TL, Pro 2.490 / 24.900 TL.
 - Ödeme: web'de iyzico (kart yalnızca iyzico'nun formunda), mobilde App Store / Google Play uygulama içi satın alma.
 - İptal: dönem sonunda biter, kalan süre kullanılır. Ödeme alınamazsa 3 gün ek süre. Yıllıkta yenilemeden 7 gün önce hatırlatma.

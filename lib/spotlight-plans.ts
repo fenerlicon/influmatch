@@ -15,7 +15,8 @@ export const SPOTLIGHT_PLAN_PRICES: Record<SpotlightPlanCode, Record<BillingInte
 }
 
 /**
- * Tahsil edilen tutarlar (TRY; gösterim metniyle aynı değer, KDV durumu muhasebeciyle netleşecek). Gösterim metniyle birlikte değişir;
+ * Tahsil edilen tutarlar (TRY; gösterim metniyle aynı değer). 2026-12-07 sahip kararı: fiyatlar KDV HARİÇ; satıştan önce tahsilata KDV
+ * eklenmeli ve fiyat yanında "+ KDV" gösterilmeli (SYSTEM_MAP 14.8-N11). Gösterim metniyle birlikte değişir;
  * iyzico fiyatlandırma planları bu değerlerden oluşturulur (scripts/iyzico-sync-plans.mjs bu nesneyi dosyadan okur).
  */
 export const SPOTLIGHT_PLAN_AMOUNTS: Record<SpotlightPlanCode, Record<BillingInterval, number>> = {
