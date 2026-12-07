@@ -29,6 +29,12 @@ export function agreementConfirmText(counterparty) {
 /** Avukat S3.b: "Görüşmeyi başlat" açıklaması. */
 export const START_CONVERSATION_NOTE = 'Bu işlem yalnızca uygulama içi görüşmeyi açar; bir iş birliği veya ödeme yükümlülüğü doğurmaz.';
 
+/** Avukat S2 / S2 md. 4.2 (ekran özeti; tam metin İş Birliği ve Takas Koşulları). */
+export const LICENSE_DOC_MISSING =
+    'Marka, gerekli lisans belgesi tamamlanmadan içeriği yeniden yayımlayamaz veya reklamda kullanamaz. Hakları tek tek gösteren imzalı lisans belgesini (PDF) buraya yükleyin.';
+export const LICENSE_DOC_OUTDATED = 'Anlaşma özeti değişti; yeni sürüm için imzalı lisans belgesini yeniden yükleyin.';
+export const LICENSE_DOC_OK = 'İmzalı lisans belgesi yüklendi. Kullanım, belgedeki ve özetteki kapsamla sınırlıdır.';
+
 export const AGREEMENT_SUMMARY_NOTE =
     'Bu özet iki tarafın uygulamada onayladığı bilgileri gösterir. İki taraf onaylayınca kesinleşir; onaylanan sürümü indirebilirsiniz.';
 

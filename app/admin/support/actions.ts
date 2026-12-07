@@ -135,3 +135,14 @@ export async function resolveDeletionRequest(requestId: string, status: 'done' |
   revalidatePath('/admin/support')
   return { success: true }
 }
+
+/** Bildirim-kaldırma kayıt defteri (avukat S4.2). */
+export async function saveTakedownRecord(input: import('@/lib/takedown-shared').TakedownInput, id?: string | null) {
+  const access = await checkAdminAccess()
+  if (!access.isAdmin || !access.userId) return { success: false as const, error: access.error ?? 'Yetkiniz yok.' }
+  if (id && !/^[0-9a-f-]{36}$/i.test(id)) return { success: false as const, error: 'Geçersiz kayıt.' }
+  const { saveTakedownAs } = await import('@/lib/takedown')
+  const result = await saveTakedownAs(access.userId, input, id)
+  if (result.success) revalidatePath('/admin/support')
+  return result
+}

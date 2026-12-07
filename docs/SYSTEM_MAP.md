@@ -1719,17 +1719,19 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.9-N2 [SAHİP]** Vercel'e `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` ve `NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS` girilip yeniden yayın.
 - **14.9-N3 [SAHİP]** BTK yer sağlayıcı bildirimi (S4) ve ETBİS kaydı (S5) şimdi, gerçek kişi adına; şirkette yeniden.
 - **14.9-N4 [SAHİP]** VERBİS: muafiyet mali ölçütü gerçek kişi / şirket için ayrı belgelenir; envanter ve saklama-imha politikası yine tutulur (T7 a–b).
-- **14.9-N5 [KOD]** Lisans belgesi kapısı (S2 "DEĞİŞTİRİN"): marka kullanımı seçildiyse imzalı lisans belgesi yüklenmeden "Marka içeriği kullanabilir" açılmaz.
+- ✅ ~~**14.9-N5 [KOD]**~~ (2026-12-07: `collaboration_license_documents` + özel kova `license-documents` (`20261207000060`, canlıda), `lib/collaboration-license-doc.ts`, web `LicenseDocumentCard`, mobil `LicenseDocument`, uç `/api/(mobile/)collaborations/[id]/license-document`. Markaya kullanım izni seçildiyse belge yüklenene / anlaşma sürümü için yenilenene kadar "marka kullanamaz" uyarısı) Lisans belgesi kapısı (S2 "DEĞİŞTİRİN").
 - **14.9-N6 [KOD]** Anlaşma özetine S2 tablosundaki alanlar (taraf kimliği ve temsil, kabul ölçütü, marka yanıt süresi, vergi / belge sorumlusu, vade başlangıcı,
   ürün lojistiği ve kalıcı / ödünç, lisans başlangıcı, iptal ve teslim sorunu, reklam açıklaması) + sözleşme öncesi ekranda "hizmeti sunan / alan taraf" (S5).
-- **14.9-N7 [KOD]** 5651 trafik günlüğü (S4.1): IP, UTC zaman, işlem; en az 1 yıl, ekle-yalnız, bütünlük değeri + zaman damgası, otomatik imha.
-- **14.9-N8 [KOD]** Bildirim-kaldırma kayıt formu (S4.2) ve kayıt numaralı hak ihlali / şikâyet kanalı (S5).
+- ✅ ~~**14.9-N7 [KOD]**~~ (2026-12-07: `traffic_log` (`20261207000050`, canlıda): middleware yazma isteklerini (GET dışı) + `/auth/callback`'i yanıtı bekletmeden yazar (`lib/traffic-log.ts`): IP, sunucu UTC zamanı, yöntem + yol, oturum kullanıcısı. Gövde / çerez / belirteç yazılmaz. Ekle-yalnız (tetikleyici), satırlar SHA-256 zincirli, `verify_traffic_log()`, koruma `hold_traffic_log()`, 13 ay sonra pg_cron ile silinir. Mobilin doğrudan Supabase'e yazdıkları kapsanmaz; port yok) 5651 trafik günlüğü (S4.1).
+- ✅ ~~**14.9-N8 [KOD]**~~ (2026-12-07: `takedown_records` + `/admin/support` "Bildirim ve kaldırma kayıtları" (avukat form alanları); destekte "Hak İhlali Bildirimi" konusu (web + mobil), talep numarası gösterilir) Bildirim-kaldırma kayıt formu (S4.2) ve kayıt numaralı ihlal kanalı (S5).
 - **14.9-N9 [KOD]** Başka alıcının adresi girildiğinde alıcıya aydınlatmanın ulaştığını gösterebilen süreç (T3.b uygulama kararı).
 - **14.9-N10 [AVUKAT T4, YÜKSEK]** Hesap silmede onaylı anlaşma ve uyuşmazlık kanıtının ayrı saklanması, karşı tarafa indirme fırsatı (T7 d). Kısıtlı saklama modeli T4 ile gelecek.
 - **14.9-N11 [SONRA, sahip kararı]** Pazarlama izinleri: e-posta / SMS / arama için üç ayrı, işaretsiz kutu (T3.f); gönderici belli olunca (şirket / haftalık e-postalar).
   Ayarlardaki "Pazarlama iletileri" e-posta tercihi de o zaman bu metne bağlanır.
 - **14.9-N12 [AVUKAT]** Yazılamayanlar ("devam" ile istenecek): T4 saklama tablosu, T5 başvuru usulü, T6 ihlal planı, S6 reklam / görevler, S7 fikrî mülkiyet,
   M1–M4 satış / abonelik, M5 İYS, M6 çerez politikası, M7 mağaza beyanları, M8 şirkete geçiş, M9 ek riskler, M10 takvim.
+- **14.9-N14 [AVUKAT]** Aydınlatma 2.10 "uygulama veri tabanında genel amaçlı IP/trafik günlüğü tutulmaz" diyor; 5651 günlüğü (14.9-N7) kurulunca bu cümle
+  ve saklama tablosu güncellenmeli ("devam" mesajında sor).
 - **14.9-N13 [ŞİRKET]** Şirkete geçişte sözleşme devri için ayrı onay ekranı (T7 e, TBK 205).
 
 ---

@@ -84,6 +84,9 @@ describe('web ↔ mobil sabitleri', () => {
     expect(mobileWorkspace.PAYMENT_TYPE_LABELS).toEqual(webWorkspace.PAYMENT_TYPE_LABELS)
     expect(mobileWorkspace.AGREEMENT_SUMMARY_NOTE).toBe(webWorkspace.AGREEMENT_SUMMARY_NOTE)
     expect(mobileWorkspace.START_CONVERSATION_NOTE).toBe(webWorkspace.START_CONVERSATION_NOTE)
+    for (const key of ['LICENSE_DOC_MISSING', 'LICENSE_DOC_OUTDATED', 'LICENSE_DOC_OK'] as const) {
+      expect((mobileWorkspace as Record<string, unknown>)[key], key).toBe(webWorkspace[key])
+    }
     expect(mobileWorkspace.agreementConfirmText('X')).toBe(webWorkspace.agreementConfirmText('X'))
     const statusLabels = Object.fromEntries(Object.entries(mobileWorkspace.DELIVERABLE_STATUS).map(([k, v]) => [k, (v as { label: string }).label]))
     expect(statusLabels).toEqual(webWorkspace.DELIVERABLE_STATUS_LABELS)

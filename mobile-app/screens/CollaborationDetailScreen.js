@@ -9,6 +9,7 @@ import CampaignBrief from '../components/CampaignBrief';
 import DeliverableMetrics from '../components/DeliverableMetrics';
 import { DeliverableFileView, pickAndUploadDeliverable } from '../components/DeliverableFile';
 import ShippingSection from '../components/ShippingSection';
+import LicenseDocument from '../components/LicenseDocument';
 import { DELIVERABLE_LOCK_NOTE, isDeliverableFileRef } from '../constants/deliverableFiles';
 import CollaborationTrust, { PaymentProgress } from '../components/CollaborationTrust';
 import { COMMITMENT_SHORT, lateCountText } from '../constants/trust';
@@ -429,6 +430,7 @@ export default function CollaborationDetailScreen({ navigation, route }) {
                             <KeyValue label="Marka onayı" value={agreement.brand_confirmed_at ? formatDateTime(agreement.brand_confirmed_at) : 'Bekleniyor'} valueTone={agreement.brand_confirmed_at ? undefined : 'fg3'} />
                             <KeyValue label="Influencer onayı" value={agreement.influencer_confirmed_at ? formatDateTime(agreement.influencer_confirmed_at) : 'Bekleniyor'} valueTone={agreement.influencer_confirmed_at ? undefined : 'fg3'} last />
                         </View>
+                        {agreement.license_terms ? <LicenseDocument collaborationId={id} agreementVersion={agreement.version} /> : null}
                         <Text variant="caption" tone="fg3">{AGREEMENT_SUMMARY_NOTE}</Text>
                         {ws.trust?.enabled ? <Text variant="caption" tone="fg2">{COMMITMENT_SHORT}</Text> : null}
                         {perms.canConfirmAgreement ? <Text variant="caption" tone="fg2">{agreementConfirmText(nameOf(collab?.other))}</Text> : null}
