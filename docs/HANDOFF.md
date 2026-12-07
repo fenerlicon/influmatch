@@ -6,6 +6,11 @@
 
 ## 1. Şu anki durum (kısa)
 
+- **Hukuk görüşü (2026-12-07, `claude/influmatch-kvkk-compliance-3qgdtr`):** sahibin hukuk yapay zekâsıyla görüşmesinin teknik karşılığı `docs/KVKK.md` bölüm 7,
+  SYSTEM_MAP 14.8. Yapılan: barter adresi markaya yalnızca iş birliği aktifken ve "Ürünü gönderdim"e kadar açık (sunucuda), adres girilmeden önce marka + iş birliği
+  adıyla açıklama, adres / telefonun markaya ve ilgisiz hesaba dönmediğini sınayan testler. `shipped_at` canlıda. Karar bekleyen: telefon zorunlu mu (14.8-N1),
+  saklama süreleri (14.8-N3), okundu bilgisi ayarı (14.8-N6), yaş (14.6-N9). Yurt dışı aktarım dayanağı sahibin + avukatın acil işi.
+
 - **Eksik profilin otomatik reddi (2026-11-29, `claude/auto-reject-incomplete`):** 14 gün içinde fotoğraf / logo + sosyal medya eklemeyen
   bekleyen hesaplar saatlik görevde neden + itiraz hakkıyla reddedilir (SYSTEM_MAP 1.8-N1). Telefon numarası erişimi aynı gün denetlendi:
   `user_contacts` ve `collaboration_shipping` anonim erişime kapalı (canlıda denendi, 42501), `users.phone` canlıda yok.

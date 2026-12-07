@@ -1,11 +1,12 @@
 // Barter teslimat adresi (2026-11-24; web components/dashboard/ShippingCard.tsx ile aynı kurallar).
-// Influencer girer; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra görür (sunucu: lib/collaboration-shipping.ts).
+// Influencer girer; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra, iş birliği aktifken ve ürünü "gönderildi"
+// işaretleyene kadar görür (2026-12-07; sunucu: lib/collaboration-shipping.ts).
 import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
-import { MapPin } from 'lucide-react-native';
+import { MapPin, Truck } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { formatPhone } from '../constants/phone';
-import { SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_INFLUENCER_NOTE, SHIPPING_LIMITS } from '../constants/shipping';
+import { SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS } from '../constants/shipping';
 import { Section, Card, Text, Button, TextField, Notice, Sheet } from './ui';
 
 function AddressText({ a }) {
@@ -43,6 +44,24 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
         onSaved?.();
     };
 
+    const markShipped = () => {
+        Alert.alert('Ürünü gönderdim', 'İşaretleyince teslimat adresi size artık görünmez.', [
+            { text: 'Vazgeç', style: 'cancel' },
+            {
+                text: 'İşaretle',
+                onPress: async () => {
+                    setBusy(true);
+                    const result = await apiRequest(`collaborations/${collaborationId}/shipping`, { method: 'POST', body: { action: 'mark_shipped' } });
+                    setBusy(false);
+                    if (!result?.success) return Alert.alert('Kaydedilemedi', result?.error || 'Tekrar dene.');
+                    onSaved?.();
+                },
+            },
+        ]);
+    };
+
+    const shippedLabel = shipping.shippedAt ? new Date(shipping.shippedAt).toLocaleDateString('tr-TR') : null;
+
     const field = (key, label, props = {}) => (
         <TextField label={label} value={sheet[key]} onChangeText={(v) => setSheet((s) => ({ ...s, [key]: v }))} {...props} />
     );
@@ -50,14 +69,22 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
     return (
         <Section title="Teslimat adresi">
             <Card style={{ gap: 10 }}>
-                <Text variant="small" tone="fg3">{isBrand ? 'Barter iş birliği: ürünün gönderileceği adres.' : SHIPPING_INFLUENCER_NOTE}</Text>
+                <Text variant="small" tone="fg3">{isBrand ? 'Barter iş birliği: ürünün gönderileceği adres.' : shipping.note}</Text>
                 {isBrand ? (
                     shipping.lockedForBrand ? <Notice tone="info" text={SHIPPING_BRAND_LOCKED_NOTE} />
-                        : shipping.address ? <AddressText a={shipping.address} />
+                        : shipping.closedForBrand ? (
+                            <Notice tone="info" text={`${shippedLabel ? `Ürün ${shippedLabel} tarihinde gönderildi olarak işaretlendi. ` : ''}${SHIPPING_BRAND_CLOSED_NOTE}`} />
+                        ) : shipping.address ? (
+                            <>
+                                <AddressText a={shipping.address} />
+                                {shipping.canMarkShipped ? <Button title="Ürünü gönderdim" icon={Truck} variant="secondary" size="sm" loading={busy} onPress={markShipped} /> : null}
+                            </>
+                        )
                             : <Text variant="small" tone="fg2">Influencer henüz teslimat adresini eklemedi.</Text>
                 ) : saved ? (
                     <>
                         <AddressText a={saved} />
+                        {shippedLabel ? <Text variant="caption" tone="fg3">Marka ürünü {shippedLabel} tarihinde gönderdi; adres markaya artık görünmüyor. Yeniden gönderim gerekirse adresi düzenleyip kaydet.</Text> : null}
                         {shipping.canEdit ? <Button title="Düzenle" variant="secondary" size="sm" onPress={open} /> : null}
                     </>
                 ) : shipping.canEdit ? (
@@ -69,6 +96,7 @@ export default function ShippingSection({ collaborationId, shipping, isBrand, on
             <Sheet visible={!!sheet} onClose={() => (busy ? null : setSheet(null))} title="Teslimat adresi" scroll>
                 {sheet ? (
                     <>
+                        <Text variant="caption" tone="fg3">{SHIPPING_ALT_ADDRESS_HINT}</Text>
                         {field('recipient_name', 'Alıcı adı soyadı', { maxLength: SHIPPING_LIMITS.recipientMax, autoComplete: 'name' })}
                         {field('phone', 'Telefon', { keyboardType: 'phone-pad', placeholder: '0532 123 45 67', maxLength: 20 })}
                         {field('address_line', 'Açık adres', { multiline: true, height: 80, maxLength: SHIPPING_LIMITS.addressMax, placeholder: 'Mahalle, cadde / sokak, no, daire' })}

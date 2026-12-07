@@ -44,7 +44,9 @@ describe('web ↔ mobil sabitleri', () => {
   it('barter teslimat adresi', () => {
     expect(mobileShipping.SHIPPING_LIMITS).toEqual(webShipping.SHIPPING_LIMITS)
     expect(mobileShipping.SHIPPING_BRAND_LOCKED_NOTE).toBe(webShipping.SHIPPING_BRAND_LOCKED_NOTE)
-    expect(mobileShipping.SHIPPING_INFLUENCER_NOTE).toBe(webShipping.SHIPPING_INFLUENCER_NOTE)
+    expect(mobileShipping.SHIPPING_BRAND_CLOSED_NOTE).toBe(webShipping.SHIPPING_BRAND_CLOSED_NOTE)
+    expect(mobileShipping.SHIPPING_ALT_ADDRESS_HINT).toBe(webShipping.SHIPPING_ALT_ADDRESS_HINT)
+    expect(mobileShipping.shippingInfluencerNote('Marka', 'İş')).toBe(webShipping.shippingInfluencerNote('Marka', 'İş'))
   })
 
   it('telefon numarası', () => {

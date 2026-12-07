@@ -1638,6 +1638,24 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - ✅ ~~**14.7-S1 [ORTA]**~~ (2026-11-24: sahip SQL Editor'de `BEKLEYEN_HEPSI_2026-11-24.sql` çalıştırdı; canlıda doğrulandı) `20261026000050_kvkk_consent_audit.sql` (iki tablo, istemcilere kapalı + kayıt tetikleyicisi) canlıya uygulanmadı (Supabase bağlantısı yetkisiz).
   Sahip `supabase/manual/2026-10-26_kvkk.sql`'i SQL Editor'de çalıştırır. Çalıştırılana kadar kod çalışır; rıza ve erişim kaydı tutulmaz, indirme sınırı bellekte.
 
+### 14.8 Hukuk görüşü (2026-12-07; ayrıntı `docs/KVKK.md` bölüm 7)
+- ✅ ~~**14.8-S1 [YÜKSEK]**~~ (2026-12-07: marka adresi yalnızca iş birliği aktifken ve "Ürünü gönderdim" işaretlenene kadar görür; kapalıyken adres sunucudan dönmez;
+  influencer yeniden kaydederse açılır. `collaboration_shipping.shipped_at` (`20261207000010`, canlıda), `markShippedAs`, web `ShippingCard`, mobil `ShippingSection` +
+  `POST …/shipping {action:'mark_shipped'}`) Marka barter adresini onaydan sonra süresiz (tamamlanan / iptal edilen iş birliğinde de) görüyordu.
+- ✅ ~~**14.8-S2 [ORTA]**~~ (2026-12-07: `shippingInfluencerNote(marka, başlık)` web + mobil, parite testi; "ev adresi olmak zorunda değil" ipucu) Adres girilmeden önce
+  hangi markanın, hangi iş birliği için, ne zamana kadar göreceği söylenmiyordu.
+- ✅ ~~**14.8-S3 [ORTA]**~~ (2026-12-07: `tests/shipping.test.ts`: markaya onay öncesi / gönderim sonrası / kapanmış iş birliğinde adres ve telefon dönmüyor, taraf olmayana
+  hiçbir şey dönmüyor; `user_contacts` / `collaboration_shipping`'e yalnızca izinli dosyalar dokunuyor. Canlıda iki tablo yetkisiz + politikasız + RLS açık doğrulandı)
+  Sunucu tarafı erişim kısıtının otomatik testi yoktu.
+- **14.8-N1 [KARAR]** Telefon zorunlu mu kalsın? SMS doğrulaması yok; amaç acil durum iletişimi. Hukuk görüşü: doğrulama / fiili arama yoksa zorunlu olmamalı.
+- **14.8-N2** Telefonu gösterme yetkisi bütün admin rolünde (bugün tek admin). Ekip büyürse ayrı yetki (ör. yalnızca belirli hesaplar) eklenmeli.
+- **14.8-N3 [KARAR]** Saklama süreleri: barter adresi (iş birliği kapandıktan sonra), vergi levhası dosyası (onaydan sonra; yalnızca sonuç kalsın), telefon (hesap silinene kadar). 14.4-S5'in parçası.
+- **14.8-N4 [AVUKAT]** Markanın adresi yalnızca gönderim için kullanacağı, pazarlamada kullanamayacağı, taşıyıcı dışında paylaşamayacağı koşulu (iş birliği / takas koşulları).
+- **14.8-N5 [AVUKAT]** Şirket kurulana kadar veri sorumlusu gerçek kişi; şirkete geçişte kayıt devri, sağlayıcı hesapları, sözleşme tarafı değişikliği, yeni aydınlatma (yeniden açık rıza kutusu değil).
+- **14.8-N6 [KARAR]** Okundu bilgisini kapatma ayarı yok (profil görüntüleyen kimliği zaten gösterilmiyor, son görülme yalnızca admin'de).
+- **14.8-N7 [AVUKAT]** Teklif kabulünün hukuki etkisi (6563 aracı hizmet sağlayıcı / ETBİS), 5651 yer sağlayıcı; satıştan ve mağaza yayınından önce.
+- **14.8-N8 [AVUKAT]** Takas şablonu: gönderim masrafı, teslim edilememe / iade, reklam açıklaması; anlaşma özetine alan eklenmesi avukat metni + sahip onayıyla.
+
 ---
 
 ## 15. Güvenli iş birliği (2026-11-23; `claude/trust-influcash`)

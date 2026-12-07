@@ -14,8 +14,21 @@ export interface ShippingAddress {
 export const SHIPPING_LIMITS = { recipientMax: 120, addressMax: 300, districtMax: 80, cityMax: 80, noteMax: 300 } as const
 
 export const SHIPPING_BRAND_LOCKED_NOTE = 'Teslimat adresi, anlaşma özeti iki tarafça onaylandıktan sonra görünür.'
-export const SHIPPING_INFLUENCER_NOTE =
-  'Barter iş birliğinde ürünün gönderileceği adres. Marka adresi yalnızca anlaşma özeti iki tarafça onaylandıktan sonra görür; başka kimse göremez.'
+export const SHIPPING_BRAND_CLOSED_NOTE =
+  'Teslimat adresi artık görünmüyor: ürün gönderildi olarak işaretlendi ya da iş birliği kapandı. Yeniden gönderim gerekirse influencer adresi yeniden paylaşabilir.'
+export const SHIPPING_ALT_ADDRESS_HINT = 'Ev adresin olmak zorunda değil: iş yeri ya da ürünü teslim alabileceğin başka bir adres de girebilirsin.'
+
+/**
+ * Adres girilmeden önce influencer'a gösterilen not (2026-12-07, hukuk görüşü): hangi marka, hangi iş birliği için, ne zamana kadar.
+ * Yalnızca sistemin fiili davranışını anlatır (kural 7: politika / hukuki iddia yok).
+ */
+export function shippingInfluencerNote(brandName: string, collabTitle: string): string {
+  return (
+    `Barter iş birliğinde ürünün gönderileceği adres. Bu adresi yalnızca "${brandName}" markası, "${collabTitle}" iş birliği için görür: ` +
+    'anlaşma özeti iki tarafça onaylandıktan sonra açılır; marka ürünü gönderildi olarak işaretleyince ya da iş birliği tamamlanınca / iptal edilince kapanır. ' +
+    'Diğer kullanıcılar göremez; adres e-posta ve bildirimlerde yer almaz.'
+  )
+}
 
 /** Görünüm: workspace içinde. */
 export interface ShippingView {
@@ -28,4 +41,12 @@ export interface ShippingView {
   canEdit: boolean
   /** Marka için: iki onay yoksa kilitli. */
   lockedForBrand: boolean
+  /** Marka için: ürün gönderildi ya da iş birliği kapandı, adres artık gösterilmez. */
+  closedForBrand?: boolean
+  /** Marka "gönderildi" işaretlediyse zamanı. */
+  shippedAt?: string | null
+  /** Marka: adres görünür ve henüz gönderildi işaretlenmedi. */
+  canMarkShipped?: boolean
+  /** Influencer'a gösterilen açıklama (marka adı + iş birliği başlığıyla). */
+  note?: string
 }

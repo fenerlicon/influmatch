@@ -1,15 +1,15 @@
 'use client'
 
 // Barter teslimat adresi (2026-11-24). Influencer girer / günceller; marka yalnızca anlaşma özeti iki tarafça onaylandıktan
-// sonra görür (sunucu kuralı: lib/collaboration-shipping.ts).
+// sonra, iş birliği aktifken ve ürünü "gönderildi" işaretleyene kadar görür (2026-12-07; sunucu kuralı: lib/collaboration-shipping.ts).
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { MapPin, Pencil } from 'lucide-react'
+import { MapPin, Pencil, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button, Card, CardBody, CardHeader, Field, Input, Notice, Textarea } from '@/components/ui'
-import { saveShippingAction } from '@/app/dashboard/collaborations/[id]/actions'
-import { SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_INFLUENCER_NOTE, SHIPPING_LIMITS, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
+import { markShippedAction, saveShippingAction } from '@/app/dashboard/collaborations/[id]/actions'
+import { SHIPPING_ALT_ADDRESS_HINT, SHIPPING_BRAND_CLOSED_NOTE, SHIPPING_BRAND_LOCKED_NOTE, SHIPPING_LIMITS, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
 import { formatPhone } from '@/lib/phone-shared'
 
 const EMPTY: ShippingAddress = { recipient_name: '', phone: '', address_line: '', district: '', city: '', postal_code: null, note: null }
@@ -50,15 +50,43 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
     router.refresh()
   }
 
+  const markShipped = async () => {
+    setError(null)
+    setBusy(true)
+    const result = await markShippedAction(collaborationId).catch(() => ({ error: 'Bağlantı hatası.' }))
+    setBusy(false)
+    if (!('success' in result) || !result.success) return setError(('error' in result && result.error) || 'Kaydedilemedi.')
+    toast.success(result.message)
+    router.refresh()
+  }
+
+  const shippedLabel = shipping.shippedAt ? new Date(shipping.shippedAt).toLocaleDateString('tr-TR') : null
+
   return (
     <Card>
-      <CardHeader title="Teslimat adresi" description={isBrand ? 'Barter iş birliği: ürünün gönderileceği adres.' : SHIPPING_INFLUENCER_NOTE} />
+      <CardHeader title="Teslimat adresi" description={isBrand ? 'Barter iş birliği: ürünün gönderileceği adres.' : shipping.note} />
       <CardBody className="grid gap-3">
         {isBrand ? (
           shipping.lockedForBrand ? (
             <Notice tone="info">{SHIPPING_BRAND_LOCKED_NOTE}</Notice>
+          ) : shipping.closedForBrand ? (
+            <Notice tone="info">
+              {shippedLabel ? `Ürün ${shippedLabel} tarihinde gönderildi olarak işaretlendi. ` : ''}
+              {SHIPPING_BRAND_CLOSED_NOTE}
+            </Notice>
           ) : shipping.address ? (
-            <AddressText a={shipping.address} />
+            <div className="grid gap-3">
+              <AddressText a={shipping.address} />
+              {shipping.canMarkShipped && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button size="sm" variant="secondary" loading={busy} leftIcon={<Truck />} onClick={() => void markShipped()}>
+                    Ürünü gönderdim
+                  </Button>
+                  <span className="text-xs text-ink-faint">İşaretleyince adres size görünmez.</span>
+                </div>
+              )}
+              {error && <Notice tone="danger">{error}</Notice>}
+            </div>
           ) : (
             <p className="text-[13px] text-ink-muted">Influencer henüz teslimat adresini eklemedi.</p>
           )
@@ -71,6 +99,7 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
             }}
           >
             {shipping.suggested && <p className="text-xs text-ink-faint">Önceki iş birliğindeki adresin dolduruldu; kontrol edip kaydet.</p>}
+            <p className="text-xs text-ink-faint">{SHIPPING_ALT_ADDRESS_HINT}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Alıcı adı soyadı">
                 {(p) => <Input {...p} required maxLength={SHIPPING_LIMITS.recipientMax} autoComplete="name" value={form.recipient_name} onChange={set('recipient_name')} />}
@@ -108,7 +137,12 @@ export default function ShippingCard({ collaborationId, shipping, isBrand }: { c
           </form>
         ) : saved ? (
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <AddressText a={saved} />
+            <div className="grid gap-1">
+              <AddressText a={saved} />
+              {shippedLabel && (
+                <p className="text-xs text-ink-faint">Marka ürünü {shippedLabel} tarihinde gönderdi; adres markaya artık görünmüyor. Yeniden gönderim gerekirse adresi düzenleyip kaydet.</p>
+              )}
+            </div>
             {shipping.canEdit && (
               <Button size="sm" variant="ghost" leftIcon={<Pencil />} onClick={() => setEditing(true)}>
                 Düzenle
