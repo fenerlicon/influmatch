@@ -19,8 +19,8 @@
 | Ekim sonu | Açık liste biter; çok hesaplı toplu test | Çok hesaplı manuel toplu test (`docs/TOPLU_TEST.md`) |
 | Kasım | **Supabase Frankfurt taşıması** (2026-10-26 kararı, plan `docs/REGION_MOVE.md`; ardından Vercel `fra1`), **R2 "Drive"** (görseller, UGC portföy videoları, teslim kilidi), toplu test düzeltmeleri, mağaza hazırlığı. Akademi POS sonrasına ertelendi | Video çekimi/kurgu; **5 Kasım:** Cloudflare hesabı, **bireysel** Apple/Google geliştirici hesapları, `eas init` + FCM; Frankfurt taşıması için yeni Supabase projesi + plan/maliyet kontrolü, bakım penceresi |
 | Aralık 1–2. hafta | Mağazaya gönderim, kampanya altyapısı, üyelik bitiş hatırlatmaları | Kampanya ayrıntıları, POS sağlayıcı seçimi ve evrak hazırlığı, **5 Aralık: Resend ücretli plan** (ücretsiz plan günde 100 e-posta; kampanya bunu aşar) |
-| Aralık son hafta | 0₺ kampanyası yayında | İlk program sponsorluğu (ajans üzerinden), vaka olarak belgelenir |
-| 1 Ocak | | Şirket kuruluşu, POS başvurusu, D-U-N-S başvurusu; Influmatch Sponsorluk ücret modeli ve ajans sınırı kararı |
+| Aralık son hafta | 0₺ kampanyası yayında | İlk program sponsorluğu (ajans vesilesiyle), deneyim olarak belgelenir |
+| 1 Ocak | | Şirket kuruluşu, POS başvurusu, D-U-N-S başvurusu; muhasebeciye Influmatch Sponsorluk fatura akışı (alış + satış) |
 | Ocak ortası–sonu | POS entegrasyonu canlı (test ortamında önceden hazırlanır), satış başlar. **2026-11-23: iyzico abonelik + mağaza içi satın alma kodu hazır (sandbox, bayrak kapalı), `docs/PAYMENTS.md`** | Avukattan yasal metinler (mesafeli satış, ön bilgilendirme, iptal/iade, KVKK) şirket bilgisiyle; iyzico üye işyeri başvurusu, canlı anahtarlar, e-Arşiv sağlayıcısı; **Influmatch Sponsorluk elle satışı başlar** |
 | Şubat–Mart | Influmatch Sponsorluk talep formu + admin talep listesi (süreç netleşince) | Avukata yönetilen hizmet sözleşmesi |
 | Şirket + D-U-N-S sonrası | Uygulamalar bireysel hesaptan şirket hesabına taşınır (Apple ve Google destekliyor, kullanıcı/yorum korunur) | Şirket geliştirici hesapları |
@@ -125,15 +125,19 @@ ile yapmaya açık. Platformun ilk amacı değişmiyor: alt ve orta-alt segmentt
 - InfluAct ile ilişki: InfluAct "parayı verin, sürecinizi biz yönetelim" fikriydi; Influmatch Sponsorluk onun erken ve elle yürüyen
   hali olarak başlar. İleride birleşip birleşmeyeceği sahip kararı.
 
-**Karar bekleyenler (sahip):**
-- Ücret modeli. Öneri: ücret **marka tarafından** alınır (içerik üreticiden alınmaz), başarıya bağlı oran + asgari ücret. Oranı
-  sahip belirler (sektör aralığı kendi çevresinde doğrulanır). Arayüze yazılmaz (kural 7).
-- Ajans sınırı. Öneri: 1 Ocak'a kadar bu anlaşma ajans üzerinden (fatura ajanstan); sonrasında Influmatch kanalıyla gelen yeni
-  işler Influmatch şirketine, ajansın mevcut müşterileri ajansta; karşılıklı yönlendirmede yazılı yönlendirme ücreti.
-  Kural: **markayı kim getirdiyse iş onundur.**
+**Kararlar (2026-12-14, sahip):**
+- **Ajans sınırı:** programlara sponsor bulmak **Influmatch'in işi**. İlk anlaşma ajans vesilesiyle oldu ve deneyim olarak kaldı;
+  ajansta bu tür talepler sürekli olmayacak. Bundan sonra, ajans müşterisinin talebi değilse, program sponsorlukları
+  **doğrudan Influmatch** üzerinden yürür.
+- **Ücret:** program sponsorluğunda Influmatch anlaşma başına **sahibin belirlediği sabit kâr payını** koyar (tutar herkese açık repoya yazılmaz) (markaya verilen fiyat = programın bedeli +
+  Influmatch payı). İçerik üreticiden ücret alınmaz. Arayüze yazılmaz (kural 7).
+- Not: bu modelde para şirketten geçer (markaya fatura, programdan alış faturası); platformdaki "ödeme taraflar arasında" ilkesi
+  kendi kendine eşleştirme için geçerli kalır. Faturalama şirketle (1 Ocak) başlar; vergi / fatura akışı muhasebeciye, hizmet
+  sözleşmesi avukata sorulur.
+- Yönetilen UGC / influencer kampanyası (basamak 3) ücret modeli henüz belirlenmedi.
 
 **Sıra:**
-1. **Aralık:** 0₺ kampanyası ve tabanı büyütme aynen sürer. İlk program sponsorluğu ajans üzerinden kapanır, vaka olarak belgelenir.
+1. **Aralık:** 0₺ kampanyası ve tabanı büyütme aynen sürer. İlk program sponsorluğu ajans üzerinden kapandı; deneyim olarak belgelenir.
 2. **Ocak (şirket + satış):** Influmatch Sponsorluk **elle** satılır (form yok, sahip görüşür); birkaç anlaşmayla fiyat ve süreç oturur.
    Sponsor arayan program listesi tutulmaya başlanır.
 3. **Şubat–Mart (kod):** süreç netleşince: sitede "Kampanyamı yönetin / Sponsor arıyorum" talep formu + admin talep listesi;
