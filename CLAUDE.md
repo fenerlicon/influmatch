@@ -88,7 +88,8 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
      değil, giriş; Supabase sağlayıcısı + `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`). SYSTEM_MAP 14.9-N1/N15/N16.
    - **2026-12-14 (Influmatch Sponsorluk):** platformun üstüne yönetilen kampanya + büyük sponsorluk katmanı, adı **Influmatch Sponsorluk**
      (tek marka, "Premium" değil). Platformun "komisyon almaz" ilkesi kendi kendine eşleştirmede aynen kalır; gelir yalnızca bu yönetilen hizmetten.
-     Ocak'ta elle satılır, kod (talep formu + admin listesi) Şubat–Mart'ta, süreç netleşince. Ücret modeli ve ajans sınırı sahip kararı bekliyor. `docs/ROADMAP.md`.
+     Ocak'ta elle satılır, kod (talep formu + admin listesi) Şubat–Mart'ta, süreç netleşince. Program sponsorluğu bulmak Influmatch'in işi (ajans müşterisinin
+     talebi değilse doğrudan Influmatch); anlaşma başına sabit kâr payı (tutar repoda yok), üreticiden ücret yok; arayüze yazılmaz. `docs/ROADMAP.md`.
    - Kuyruğun en sonu (sonda hatırlat): 5 Yıldız rozeti (puanlama sistemi, yayından sonra); avukattan gelecek yasal metinler.
 7. Arayüze iş/politika iddiası yazma (ör. "iade yapılmaz", fiyat, garanti) — kullanıcıya sor.
 8. Gizli bilgiler: Vercel ortam değişkenlerini **asla** açık metne çevirme/yazdırma. `supabase/cron/hourly_jobs.sql`
