@@ -10,7 +10,7 @@
 - **Şirket 1 Ocak'ta açılır** (şahıs şirketi; vergi dönemi avantajı için daha önce açılmayacak — kesin karar).
   POS başvurusu şirketle birlikte → **satış Ocak ortası–sonu**. Öneri: 0₺ kampanyası POS açılana kadar uzatılır, ücretsiz
   dönem bitişi = satış başlangıcı (bitişten önce "üyeliğin bitiyor" bildirimi + e-postası kurulmalı).
-- Sonra gelir ve büyüme. Süreç ileride **InfluAct**'e varacak (acelesi yok).
+- Sonra gelir ve büyüme. Üst katman: **Influmatch Sponsorluk** (2026-12-14, yönetilen kampanya + büyük sponsorluk, Ocak'ta elle başlar; aşağıda). Süreç ileride **InfluAct**'e varacak (acelesi yok).
 
 ## Takvim
 
@@ -19,9 +19,10 @@
 | Ekim sonu | Açık liste biter; çok hesaplı toplu test | Çok hesaplı manuel toplu test (`docs/TOPLU_TEST.md`) |
 | Kasım | **Supabase Frankfurt taşıması** (2026-10-26 kararı, plan `docs/REGION_MOVE.md`; ardından Vercel `fra1`), **R2 "Drive"** (görseller, UGC portföy videoları, teslim kilidi), toplu test düzeltmeleri, mağaza hazırlığı. Akademi POS sonrasına ertelendi | Video çekimi/kurgu; **5 Kasım:** Cloudflare hesabı, **bireysel** Apple/Google geliştirici hesapları, `eas init` + FCM; Frankfurt taşıması için yeni Supabase projesi + plan/maliyet kontrolü, bakım penceresi |
 | Aralık 1–2. hafta | Mağazaya gönderim, kampanya altyapısı, üyelik bitiş hatırlatmaları | Kampanya ayrıntıları, POS sağlayıcı seçimi ve evrak hazırlığı, **5 Aralık: Resend ücretli plan** (ücretsiz plan günde 100 e-posta; kampanya bunu aşar) |
-| Aralık son hafta | 0₺ kampanyası yayında | |
-| 1 Ocak | | Şirket kuruluşu, POS başvurusu, D-U-N-S başvurusu |
-| Ocak ortası–sonu | POS entegrasyonu canlı (test ortamında önceden hazırlanır), satış başlar. **2026-11-23: iyzico abonelik + mağaza içi satın alma kodu hazır (sandbox, bayrak kapalı), `docs/PAYMENTS.md`** | Avukattan yasal metinler (mesafeli satış, ön bilgilendirme, iptal/iade, KVKK) şirket bilgisiyle; iyzico üye işyeri başvurusu, canlı anahtarlar, e-Arşiv sağlayıcısı |
+| Aralık son hafta | 0₺ kampanyası yayında | İlk program sponsorluğu (ajans üzerinden), vaka olarak belgelenir |
+| 1 Ocak | | Şirket kuruluşu, POS başvurusu, D-U-N-S başvurusu; Influmatch Sponsorluk ücret modeli ve ajans sınırı kararı |
+| Ocak ortası–sonu | POS entegrasyonu canlı (test ortamında önceden hazırlanır), satış başlar. **2026-11-23: iyzico abonelik + mağaza içi satın alma kodu hazır (sandbox, bayrak kapalı), `docs/PAYMENTS.md`** | Avukattan yasal metinler (mesafeli satış, ön bilgilendirme, iptal/iade, KVKK) şirket bilgisiyle; iyzico üye işyeri başvurusu, canlı anahtarlar, e-Arşiv sağlayıcısı; **Influmatch Sponsorluk elle satışı başlar** |
+| Şubat–Mart | Influmatch Sponsorluk talep formu + admin talep listesi (süreç netleşince) | Avukata yönetilen hizmet sözleşmesi |
 | Şirket + D-U-N-S sonrası | Uygulamalar bireysel hesaptan şirket hesabına taşınır (Apple ve Google destekliyor, kullanıcı/yorum korunur) | Şirket geliştirici hesapları |
 
 ## 0₺ kampanyası (2026-10-15, kullanıcı kararı)
@@ -95,6 +96,53 @@
 - Influmatch "buluşturma platformu"; InfluAct "parayı verin, sürecinizi biz yönetelim" yönetilen hizmet (ajanslardan farklı).
 - Elit Influmatch üyeleri alınır, özellikle Akademi mezunları. Seçim verisi: Akademi mezuniyeti/sınav puanı, tamamlanan iş
   birlikleri, (yayından sonra gelecek) 5 Yıldız puanları. Acelesi yok.
+
+## Influmatch Sponsorluk (2026-12-14, kullanıcı kararı)
+
+**Neden:** sahibin ajansının bir müşteri markası, Influmatch çalışması sırasında kurulan bağlantıyla bir YouTube programına sponsor oldu;
+ajans yalnızca aracılıkla gelir elde etti (anlaşma ayrıntıları herkese açık repoya yazılmaz). Program ekibi bu tür iş birliklerini doğrudan Influmatch
+ile yapmaya açık. Platformun ilk amacı değişmiyor: alt ve orta-alt segmentte ücretsiz iş birliği → bilinirlik ve güven. Bu güvenle
+üst katmanda işi **kendimiz yönetip** gelir elde etmek hedefin ikinci yarısı.
+
+**İsim:** Influmatch Sponsorluk (tek marka; "Premium" yok, Spotlight paketleriyle karışmasın; ayrı marka yok).
+
+**Gelir merdiveni:**
+
+| Basamak | Ne | Sıklık | Gelir |
+|---|---|---|---|
+| 1 | Ücretsiz eşleştirme (alt, orta-alt segment) | Sürekli | Yok; bilinirlik ve güven |
+| 2 | Spotlight abonelikleri | Aylık | Küçük, düzenli |
+| 3 | **Yönetilen kampanya** (Influmatch Sponsorluk): markanın UGC / influencer işini baştan sona biz yürütürüz | Ayda birkaç | Orta, tekrarlayan; asıl gelir |
+| 4 | **Büyük sponsorluk** (program / yayın sponsorluğu) | Fırsat çıktıkça | Büyük, düzensiz |
+
+- Büyük sponsorluk "yılda bir" olarak kalmasın: sponsor arayan içerik programları (YouTube programları, podcast'ler, yayıncılar)
+  sistemli toplanır; bir tarafta satılabilecek reklam alanları, öbür tarafta bütçeli markalar. İlk vaka: bu program sponsorluğu
+  (tarafların izniyle belgelenir).
+- Fark: platformdaki güven kayıtları (zamanında teslim / ödeme, rozetler, sonuç raporları) markaya hazır, güvenilir aday listesi
+  çıkarmayı sağlar.
+- Platformun "komisyon almaz, ödeme taraflar arasında" ilkesi (2026-10-15) kendi kendine çalışan eşleştirme için **aynen kalır**.
+  Gelir yalnızca bizim yönettiğimiz Influmatch Sponsorluk hizmetinden gelir; ayrı hizmet sözleşmesiyle, faturayı şirket keser.
+- InfluAct ile ilişki: InfluAct "parayı verin, sürecinizi biz yönetelim" fikriydi; Influmatch Sponsorluk onun erken ve elle yürüyen
+  hali olarak başlar. İleride birleşip birleşmeyeceği sahip kararı.
+
+**Karar bekleyenler (sahip):**
+- Ücret modeli. Öneri: ücret **marka tarafından** alınır (içerik üreticiden alınmaz), başarıya bağlı oran + asgari ücret. Oranı
+  sahip belirler (sektör aralığı kendi çevresinde doğrulanır). Arayüze yazılmaz (kural 7).
+- Ajans sınırı. Öneri: 1 Ocak'a kadar bu anlaşma ajans üzerinden (fatura ajanstan); sonrasında Influmatch kanalıyla gelen yeni
+  işler Influmatch şirketine, ajansın mevcut müşterileri ajansta; karşılıklı yönlendirmede yazılı yönlendirme ücreti.
+  Kural: **markayı kim getirdiyse iş onundur.**
+
+**Sıra:**
+1. **Aralık:** 0₺ kampanyası ve tabanı büyütme aynen sürer. İlk program sponsorluğu ajans üzerinden kapanır, vaka olarak belgelenir.
+2. **Ocak (şirket + satış):** Influmatch Sponsorluk **elle** satılır (form yok, sahip görüşür); birkaç anlaşmayla fiyat ve süreç oturur.
+   Sponsor arayan program listesi tutulmaya başlanır.
+3. **Şubat–Mart (kod):** süreç netleşince: sitede "Kampanyamı yönetin / Sponsor arıyorum" talep formu + admin talep listesi;
+   sonra güven kayıtlarından aday listesi; sonra yazışma ve anlaşma takibi.
+4. **Avukata (Ocak–Şubat):** yönetilen hizmet / aracılık sözleşmesi, influencer reklamında açıklama kuralları, platform
+   sözleşmesiyle (aracı olmayan platform) ayrımın metinlerde nasıl yazılacağı.
+
+**Riskler:** odak (yönetilen iş zaman alır; ücretsiz taban, üst katmanın beslendiği yer, durmamalı); itibar (yönetilen bir işin kötü
+gitmesi platform güvenini etkiler; ilk anlaşmalar özenle seçilir).
 
 ## Buluşturmayı kolaylaştıran özellikler (2026-10-10, kullanıcı hepsini seçti)
 
