@@ -2,7 +2,10 @@
 
 Bu dosya Claude Code tarafından her oturumda otomatik okunur. Proje sahibinin verdiği kararlar ve
 çalışma kuralları burada; güncel durum, geçmiş ve açık işler `docs/HANDOFF.md`'de; numaralı sorun
-listesinin tamamı `docs/SYSTEM_MAP.md`'de. **İşe başlamadan önce üçünü de oku.** Aynı soruları
+listesinin tamamı `docs/SYSTEM_MAP.md`'de. **İşe başlamadan önce üçünü de oku.**
+
+**Devam notu (2026-12-17, kullanıcı isteği):** her oturum — yerel, bulut, hangi hesap olursa — işe `docs/DEVAM_NOTU.md`'yi okuyarak
+başlar ve bitirirken günceller (son durum, sıradakiler, günlük satırı). Notu değiştiren oturum küçük bir PR ile main'e birleştirir. Aynı soruları
 kullanıcıya tekrar sorma; karar burada yazıyorsa ona uy.
 
 **Paralel oturumlar (2026-10-14):** kullanıcı web paneli, admin, tanıtım sayfaları ve mobili aynı anda farklı Claude
