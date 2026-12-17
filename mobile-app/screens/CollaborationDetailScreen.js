@@ -41,7 +41,7 @@ import {
 
 // İş birliği takip alanı: anlaşma özeti, teslimatlar (taslak / revize / yayın) ve ödeme teyidi (design/mobile/ortak.html).
 // Web'deki /dashboard/collaborations/[id] ile aynı akış; bütün işlemler /api/mobile/collaborations/[id] üzerinden
-// web'in sunucu kodundan geçer (lib/collaboration-workspace.ts). Taslak link ya da R2'ye yüklenen dosya (2026-11-24, teslim kilidi:
+// web'in sunucu kodundan geçer (lib/collaborations/collaboration-workspace.ts). Taslak link ya da R2'ye yüklenen dosya (2026-11-24, teslim kilidi:
 // marka önizler, indirme influencer "Ödeme alındı" işaretleyince açılır; components/DeliverableFile.js).
 
 // Yapılandırılmış lisans koşulları (14.8-S9); web components/dashboard/CollaborationWorkspace.tsx LicenseEditor ile aynı alanlar.
@@ -175,7 +175,7 @@ export default function CollaborationDetailScreen({ navigation, route }) {
         await load();
     };
 
-    // İş birliği düzeyindeki işlemler (lib/collaborations.ts): approve | start | publish | cancel | open_room
+    // İş birliği düzeyindeki işlemler (lib/collaborations/collaborations.ts): approve | start | publish | cancel | open_room
     const runCollab = async (action, extra = {}) => {
         setBusy(true);
         const result = await apiRequest('collaborations', { method: 'POST', body: { id, action, ...extra } });

@@ -6,9 +6,9 @@ import {
   parseDiscoverFilters,
   sortDiscoverProfiles,
   type FilterableProfile,
-} from '@/lib/discover-filters'
-import { advertBudgetTop, advertMatchesAlert, normalizeText, type AlertableAdvert } from '@/lib/advert-alerts-shared'
-import { busyLast, effectiveAvailability, istanbulToday } from '@/lib/availability-shared'
+} from '@/lib/discovery/discover-filters'
+import { advertBudgetTop, advertMatchesAlert, normalizeText, type AlertableAdvert } from '@/lib/adverts/advert-alerts-shared'
+import { busyLast, effectiveAvailability, istanbulToday } from '@/lib/profile/availability-shared'
 
 const p = (over: Partial<FilterableProfile> = {}): FilterableProfile => ({
   city: 'İstanbul',

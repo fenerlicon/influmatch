@@ -7,10 +7,10 @@ import type { DiscoverInfluencer } from '@/types/influencer'
 import BrandLockScreen from '@/components/dashboard/BrandLockScreen'
 import DiscoverGrid from '@/components/discover/DiscoverGrid'
 import { ButtonLink, PageHeader } from '@/components/ui'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { areFavoritesLocked } from '@/lib/favorites'
-import { visibleMinPrices } from '@/lib/rate-card'
-import { completedCollaborationCounts } from '@/lib/collaborations'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { areFavoritesLocked } from '@/lib/discovery/favorites'
+import { visibleMinPrices } from '@/lib/profile/rate-card'
+import { completedCollaborationCounts } from '@/lib/collaborations/collaborations'
 
 export const revalidate = 0
 

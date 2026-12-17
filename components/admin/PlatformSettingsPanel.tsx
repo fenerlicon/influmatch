@@ -4,7 +4,7 @@ import { useState, useTransition, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { Save } from 'lucide-react'
 import { updatePlatformSettings } from '@/app/admin/limits/actions'
-import type { PlatformSettings } from '@/lib/platform-settings-shared'
+import type { PlatformSettings } from '@/lib/platform/platform-settings-shared'
 import { Button, Card, CardBody, CardHeader, Chip, ConfirmDialog, Field, Input, PageHeader, Switch } from '@/components/ui'
 
 type LimitKey =

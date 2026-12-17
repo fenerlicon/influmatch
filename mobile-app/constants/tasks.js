@@ -1,4 +1,4 @@
-// Görevler sabitleri; web lib/tasks-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler). Kurallar sunucuda.
+// Görevler sabitleri; web lib/tasks/tasks-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler). Kurallar sunucuda.
 
 export const TASK_PROOF_BUCKET = 'task-proofs';
 export const TASK_PROOF_MAX_BYTES = 5 * 1024 * 1024;

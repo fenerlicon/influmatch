@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { Chip, Eyebrow } from '@/components/ui'
-import { briefHasContent, deliverablesText, type CampaignBrief } from '@/lib/campaigns-shared'
+import { briefHasContent, deliverablesText, type CampaignBrief } from '@/lib/campaigns/campaigns-shared'
 
 const formatDate = (value: string | null) =>
   value ? new Date(`${value}T12:00:00Z`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : null

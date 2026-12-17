@@ -1,4 +1,4 @@
-import { getBearerUser, mobileJson } from '@/lib/mobile-auth'
+import { getBearerUser, mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { getBillingOverview } from '@/lib/payments/subscriptions'
 import { STORE_PRODUCT_IDS, plansForRole } from '@/lib/payments/billing-shared'

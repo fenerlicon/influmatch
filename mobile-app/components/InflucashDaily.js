@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiRequest } from '../lib/api';
 
 const KEY = 'im_influcash_daily';
-// Türkiye takvim günü (UTC+3; web lib/influcash-shared.ts istanbulDay ile aynı).
+// Türkiye takvim günü (UTC+3; web lib/influcash/influcash-shared.ts istanbulDay ile aynı).
 const istanbulDay = () => new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 /**

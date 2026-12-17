@@ -1,6 +1,6 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { getBearerUser } from '@/lib/mobile-auth'
-import { isUsernameTaken } from '@/lib/profile-reads'
+import { getBearerUser } from '@/lib/account/mobile-auth'
+import { isUsernameTaken } from '@/lib/profile/profile-reads'
 import { NextRequest, NextResponse } from 'next/server'
 import { validateUsername } from '@/utils/usernameValidation'
 
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   const normalizedUsername = validation.normalized || username.trim().toLowerCase()
 
   // Hariç tutulacak kullanıcı istemciden alınmaz, oturumdan okunur (web çerezi ya da mobil Bearer token). Sorgu
-  // service role ile yapılır (lib/profile-reads.ts): başka hesapların satırları istemci oturumuyla okunamaz.
+  // service role ile yapılır (lib/profile/profile-reads.ts): başka hesapların satırları istemci oturumuyla okunamaz.
   // Yanıtta yalnızca müsaitlik bilgisi döner.
   const user = request.headers.get('authorization')
     ? await getBearerUser(request)

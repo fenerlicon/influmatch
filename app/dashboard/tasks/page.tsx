@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { PageHeader } from '@/components/ui'
-import { getViewer } from '@/lib/viewer-role'
-import { getTasksOverviewAs } from '@/lib/tasks'
+import { getViewer } from '@/lib/account/viewer-role'
+import { getTasksOverviewAs } from '@/lib/tasks/tasks'
 import TasksBoard from '@/components/tasks/TasksBoard'
 
 export const revalidate = 0

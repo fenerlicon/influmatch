@@ -1,4 +1,4 @@
-import type { AdminTaxVerification } from '@/lib/tax-verification'
+import type { AdminTaxVerification } from '@/lib/verification/tax-verification'
 
 /** Admin kullanıcı kartı (lib/user-columns ADMIN_USER_SELECT + vergi levhası doğrulaması). */
 export interface AdminUser {

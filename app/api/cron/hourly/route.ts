@@ -1,28 +1,28 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { runApiKeyHealthCheck } from '@/lib/api-key-health'
-import { expireSpotlights } from '@/lib/spotlight-expiry'
-import { sweepBlueTicks } from '@/lib/blue-tick'
-import { sweepMillionClub } from '@/lib/million-club'
-import { sweepActivityBadges } from '@/lib/activity-badges'
-import { sweepOfficialBusiness } from '@/lib/official-business'
-import { refreshStaleAccounts } from '@/lib/social-stats'
-import { autoCompleteCollaborations } from '@/lib/collaborations'
-import { expireStaleOffers } from '@/lib/offers'
-import { resetExpiredAvailability } from '@/lib/availability'
-import { processAdvertAlerts } from '@/lib/advert-alerts'
-import { processDueMetrics } from '@/lib/post-metrics'
-import { processDueTaskMeasurements } from '@/lib/tasks'
-import { sweepFounderBadges } from '@/lib/founder-badge'
+import { runApiKeyHealthCheck } from '@/lib/platform/api-key-health'
+import { expireSpotlights } from '@/lib/spotlight/spotlight-expiry'
+import { sweepBlueTicks } from '@/lib/badges/blue-tick'
+import { sweepMillionClub } from '@/lib/badges/million-club'
+import { sweepActivityBadges } from '@/lib/badges/activity-badges'
+import { sweepOfficialBusiness } from '@/lib/badges/official-business'
+import { refreshStaleAccounts } from '@/lib/profile/social-stats'
+import { autoCompleteCollaborations } from '@/lib/collaborations/collaborations'
+import { expireStaleOffers } from '@/lib/offers/offers'
+import { resetExpiredAvailability } from '@/lib/profile/availability'
+import { processAdvertAlerts } from '@/lib/adverts/advert-alerts'
+import { processDueMetrics } from '@/lib/collaborations/post-metrics'
+import { processDueTaskMeasurements } from '@/lib/tasks/tasks'
+import { sweepFounderBadges } from '@/lib/badges/founder-badge'
 import { runBillingJobs } from '@/lib/payments/billing-jobs'
-import { processPaymentReminders } from '@/lib/collaboration-trust'
-import { escalateOverdueDisputes } from '@/lib/collaboration-disputes'
-import { sweepTrustBadges } from '@/lib/trust-badges'
-import { sweepInflucashCollaborations } from '@/lib/influcash'
-import { rejectExpiredIncompleteProfiles } from '@/lib/incomplete-profiles'
-import { purgeTaxDocuments } from '@/lib/brand-verification'
-import { purgeExpiredShipping } from '@/lib/collaboration-shipping'
-import { purgeOrphanAvatars, shrinkLargeAvatars } from '@/lib/storage-maintenance'
+import { processPaymentReminders } from '@/lib/collaborations/collaboration-trust'
+import { escalateOverdueDisputes } from '@/lib/collaborations/collaboration-disputes'
+import { sweepTrustBadges } from '@/lib/badges/trust-badges'
+import { sweepInflucashCollaborations } from '@/lib/influcash/influcash'
+import { rejectExpiredIncompleteProfiles } from '@/lib/account/incomplete-profiles'
+import { purgeTaxDocuments } from '@/lib/verification/brand-verification'
+import { purgeExpiredShipping } from '@/lib/collaborations/collaboration-shipping'
+import { purgeOrphanAvatars, shrinkLargeAvatars } from '@/lib/platform/storage-maintenance'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -38,17 +38,17 @@ const HOURLY_STATS_START_BUDGET_MS = 10_000
  * - Apify anahtarlarının sağlık ve kredi kontrolü; sorun varsa admin'e özet e-posta.
  * - Mavi tik kuralının yeniden değerlendirilmesi (Spotlight süresi dolanlar, eşiğin altına düşenler).
  * - Sarı tik (Resmi İşletme) kurala göre eşitlenir; geri alınana bildirim gider.
- * - Milyon Kulübü rozeti (doğrulanmış hesapta 1M+ takipçi) ve etkinlik rozetleri (lib/activity-badges.ts).
- * - Kurucu Üye rozeti: 0₺ kampanyası son tarihine kadar doğrulanan hesaplara (lib/founder-badge.ts; geri alınmaz).
- * - Yayın linkine 7 gün yanıt verilmeyen iş birlikleri otomatik tamamlanır (lib/collaborations.ts).
- * - 7 gün yanıtlanmayan teklifler "Süresi doldu" olur, markaya bildirim gider (lib/offers.ts).
- * - Yeni açılan ilanlar influencer ilan alarmlarıyla eşleştirilir (lib/advert-alerts.ts).
+ * - Milyon Kulübü rozeti (doğrulanmış hesapta 1M+ takipçi) ve etkinlik rozetleri (lib/badges/activity-badges.ts).
+ * - Kurucu Üye rozeti: 0₺ kampanyası son tarihine kadar doğrulanan hesaplara (lib/badges/founder-badge.ts; geri alınmaz).
+ * - Yayın linkine 7 gün yanıt verilmeyen iş birlikleri otomatik tamamlanır (lib/collaborations/collaborations.ts).
+ * - 7 gün yanıtlanmayan teklifler "Süresi doldu" olur, markaya bildirim gider (lib/offers/offers.ts).
+ * - Yeni açılan ilanlar influencer ilan alarmlarıyla eşleştirilir (lib/adverts/advert-alerts.ts).
  * - Kayıttan 14 gün sonra profili hâlâ eksik (fotoğraf / logo ya da sosyal hesap yok) ve onay bekleyen hesaplar reddedilir;
- *   neden + itiraz hakkıyla (lib/incomplete-profiles.ts). Tur başına en fazla 20 hesap.
- * - Yayınlanan teslimatların gönderi ölçümleri (sonuç raporu, lib/post-metrics.ts): tek Apify koşusu, en fazla 10 gönderi.
- * - Güvenli iş birliği (lib/collaboration-trust.ts, lib/collaboration-disputes.ts, lib/trust-badges.ts): ödeme / teyit hatırlatmaları,
+ *   neden + itiraz hakkıyla (lib/account/incomplete-profiles.ts). Tur başına en fazla 20 hesap.
+ * - Yayınlanan teslimatların gönderi ölçümleri (sonuç raporu, lib/collaborations/post-metrics.ts): tek Apify koşusu, en fazla 10 gönderi.
+ * - Güvenli iş birliği (lib/collaborations/collaboration-trust.ts, lib/collaborations/collaboration-disputes.ts, lib/badges/trust-badges.ts): ödeme / teyit hatırlatmaları,
  *   7 gün yanıtsız anlaşmazlıkların incelemeye alınması, Zamanında Ödeme / Teslim rozetleri. Tablolar yoksa atlanır.
- * - Depo bakımı (lib/storage-maintenance.ts): sahipsiz avatarlar silinir, eski büyük avatarlar küçültülür (Supabase 1 GB sınırı).
+ * - Depo bakımı (lib/platform/storage-maintenance.ts): sahipsiz avatarlar silinir, eski büyük avatarlar küçültülür (Supabase 1 GB sınırı).
  * - Abonelikler (lib/payments/billing-jobs.ts): kaçan iyzico/mağaza bildirimleri, ödemesi alınamayanların ek süre sonu,
  *   hatırlatmalar, 0₺ dönemi Pro dağıtımı. İstatistikle paralel, kendi süre bütçesiyle (45. saniyede durur).
  */
@@ -210,7 +210,7 @@ export async function GET(req: Request) {
   // 2026-10-08). İkisi paralel çalışır (ölçüm tek koşu: istatistiğin 3 eşzamanlı koşusuna en fazla 1 ekler). Taramalar uzun
   // sürdüyse bu turda yapılmaz; istatistiği günlük cron, ölçümü bir sonraki saat sürdürür.
   const statsDeadline = startedAt + HOURLY_STATS_START_BUDGET_MS
-  // Görev ölçümü (tanıtım videoları, lib/tasks.ts) de aynı turda: tek koşu, en fazla 10 gönderi.
+  // Görev ölçümü (tanıtım videoları, lib/tasks/tasks.ts) de aynı turda: tek koşu, en fazla 10 gönderi.
   const [stats, metrics, taskMetrics, billing, avatars] = await Promise.allSettled([
     refreshStaleAccounts(admin, { deadline: statsDeadline, limit: 10 }),
     processDueMetrics(admin, { deadline: statsDeadline }),

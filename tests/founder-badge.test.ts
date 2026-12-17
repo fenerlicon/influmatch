@@ -5,7 +5,7 @@ import {
   istanbulLocalToIso,
   isoToIstanbulLocal,
   normalizeFounderCutoff,
-} from '@/lib/founder-badge-shared'
+} from '@/lib/badges/founder-badge-shared'
 
 describe('Kurucu Üye son tarihi', () => {
   it('belirlenmemiş son tarihte rozet verilir', () => {

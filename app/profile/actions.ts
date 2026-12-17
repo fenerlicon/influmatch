@@ -1,14 +1,14 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createOfferAs } from '@/lib/offers'
+import { createOfferAs } from '@/lib/offers/offers'
 import {
   deleteOfferTemplateAs,
   lastOfferDraftAs,
   listOfferTemplatesAs,
   saveOfferTemplateAs,
   type SaveOfferTemplateInput,
-} from '@/lib/offer-templates'
+} from '@/lib/offers/offer-templates'
 
 interface CreateOfferPayload {
   receiverId: string
@@ -36,7 +36,7 @@ export async function createOffer(payload: CreateOfferPayload) {
   return createOfferAs(supabase, user.id, payload)
 }
 
-// ---- Teklif şablonları (lib/offer-templates.ts); rol ve sahiplik orada kontrol edilir ----
+// ---- Teklif şablonları (lib/offers/offer-templates.ts); rol ve sahiplik orada kontrol edilir ----
 
 export async function listOfferTemplates() {
   const { supabase, user } = await currentUser()

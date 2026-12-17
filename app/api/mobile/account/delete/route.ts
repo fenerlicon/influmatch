@@ -1,13 +1,13 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { deleteAccountCompletely, verifyAccountPassword } from '@/lib/account-deletion'
+import { deleteAccountCompletely, verifyAccountPassword } from '@/lib/account/account-deletion'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 /**
  * Uygulama içinden hesap silme (App Store / Google Play uygulama içi silme şartı; KVKK silme hakkı).
- * Web ayarlarıyla aynı kural: şifre tekrar doğrulanır, silme lib/account-deletion.ts ile (kilit → dosyalar → profil → giriş kaydı).
+ * Web ayarlarıyla aynı kural: şifre tekrar doğrulanır, silme lib/account/account-deletion.ts ile (kilit → dosyalar → profil → giriş kaydı).
  * Gövde: { password }
  */
 export async function POST(request: Request) {

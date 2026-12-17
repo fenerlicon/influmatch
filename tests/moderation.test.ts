@@ -1,4 +1,4 @@
-// Ret nedeni ve itiraz kuralları (lib/moderation-shared.ts, 2026-10-26).
+// Ret nedeni ve itiraz kuralları (lib/moderation/moderation-shared.ts, 2026-10-26).
 import { describe, expect, it } from 'vitest'
 import {
   MODERATION_REASONS,
@@ -8,7 +8,7 @@ import {
   isOwnAppealFilePath,
   parseAppealMessage,
   parseDecisionReason,
-} from '@/lib/moderation-shared'
+} from '@/lib/moderation/moderation-shared'
 
 describe('ret nedeni', () => {
   it('her akışta "Diğer" sonda ve kodlar benzersiz', () => {

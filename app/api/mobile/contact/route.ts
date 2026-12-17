@@ -1,10 +1,10 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getOwnContact, needsPhone, saveOwnContact } from '@/lib/user-contact'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getOwnContact, needsPhone, saveOwnContact } from '@/lib/account/user-contact'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Telefon numarası (2026-11-24; yalnızca platform görür, lib/user-contact.ts).
+ * Telefon numarası (2026-11-24; yalnızca platform görür, lib/account/user-contact.ts).
  * GET → { phone, marketingSms, required } (required: numarası olmayan influencer / marka; panel kapısı)
  * POST { phone, marketingSms? } → { success }
  */

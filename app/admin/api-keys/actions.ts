@@ -1,28 +1,18 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { API_PROVIDERS, PROVIDER_LABELS, STATUS_LABELS, listApiKeys, type ApiKeyRow, type ApiProvider } from '@/lib/api-keys'
-import { checkAndStoreKey, runApiKeyHealthCheck } from '@/lib/api-key-health'
-import { adminPanelUrl, sendAdminAlertEmail } from '@/lib/email'
+import { API_PROVIDERS, PROVIDER_LABELS, STATUS_LABELS, listApiKeys, type ApiKeyRow, type ApiProvider } from '@/lib/platform/api-keys'
+import { checkAndStoreKey, runApiKeyHealthCheck } from '@/lib/platform/api-key-health'
+import { adminPanelUrl, sendAdminAlertEmail } from '@/lib/notifications/email'
 import { loadApiKeyDashboard, type ApiKeyDashboard } from './data'
 
 type ActionResult = { success: true; dashboard: ApiKeyDashboard; message?: string } | { success: false; error: string }
 
 async function requireAdmin(): Promise<{ admin: SupabaseClient } | { error: string }> {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { error: 'Oturum açmanız gerekiyor.' }
-
-  const { data: profile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') return { error: 'Bu işlem için yetkiniz yok.' }
-
-  const admin = createSupabaseAdminClient()
-  if (!admin) return { error: 'Sistem yapılandırma hatası: SUPABASE_SERVICE_ROLE_KEY eksik.' }
-  return { admin }
+  const auth = await requireAdminPermission('api-keys')
+  if ('error' in auth) return { error: auth.error }
+  return { admin: auth.supabaseAdmin }
 }
 
 async function withAdmin(task: (admin: SupabaseClient) => Promise<string | undefined>): Promise<ActionResult> {

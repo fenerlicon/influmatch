@@ -1,6 +1,6 @@
 'use client'
 
-import { ticketCode } from '@/lib/support-ticket'
+import { ticketCode } from '@/lib/moderation/support-ticket'
 import { useState, useEffect } from 'react'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import { MessageSquare } from 'lucide-react'

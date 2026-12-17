@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { ShieldAlert } from 'lucide-react'
-import type { AdminNotice } from '@/lib/admin-notices-shared'
+import type { AdminNotice } from '@/lib/moderation/admin-notices-shared'
 import { markNotificationAsRead } from '@/app/actions/notifications'
 import { Button, Modal } from '@/components/ui'
 
@@ -11,7 +11,7 @@ const formatDate = (value: string) =>
   new Date(value).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
 
 /**
- * Admin duyurusu penceresi (lib/admin-notices-shared.ts): panele girişte okunmamış duyurular sırayla gösterilir;
+ * Admin duyurusu penceresi (lib/moderation/admin-notices-shared.ts): panele girişte okunmamış duyurular sırayla gösterilir;
  * "Anladım" duyuruyu okundu işaretler, bir daha açılmaz.
  */
 export default function AdminNoticeDialog({ notices }: { notices: AdminNotice[] }) {

@@ -1,6 +1,6 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createClaimProofUploadUrlAs, createProofUploadUrlAs, proofUrlFor } from '@/lib/collaboration-disputes'
-import { logPrivacyAccess } from '@/lib/privacy-audit'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createClaimProofUploadUrlAs, createProofUploadUrlAs, proofUrlFor } from '@/lib/collaborations/collaboration-disputes'
+import { logPrivacyAccess } from '@/lib/account/privacy-audit'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 export const dynamic = 'force-dynamic'

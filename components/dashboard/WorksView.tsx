@@ -4,9 +4,9 @@ import OffersManager, { type OfferListItem } from '@/components/dashboard/Offers
 import BrandOffersList from '@/components/dashboard/BrandOffersList'
 import CollaborationsManager from '@/components/dashboard/CollaborationsManager'
 import { ButtonLink, PageHeader, Segmented } from '@/components/ui'
-import type { CollaborationListItem } from '@/lib/collaborations'
-import type { CollaborationStageRef } from '@/lib/collaboration-shared'
-import { worksHref, type BrandOfferItem, type WorkCounts, type WorkStage } from '@/lib/works'
+import type { CollaborationListItem } from '@/lib/collaborations/collaborations'
+import type { CollaborationStageRef } from '@/lib/collaborations/collaboration-shared'
+import { worksHref, type BrandOfferItem, type WorkCounts, type WorkStage } from '@/lib/offers/works'
 import { cn } from '@/utils/cn'
 
 type Props = {

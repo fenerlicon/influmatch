@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { markNotificationsReadAs } from '@/lib/notification-reads'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { markNotificationsReadAs } from '@/lib/notifications/notification-reads'
 
 export const dynamic = 'force-dynamic'
 

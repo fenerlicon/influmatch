@@ -1,11 +1,11 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { profileReader } from '@/lib/profile-reads'
+import { profileReader } from '@/lib/profile/profile-reads'
 import { type DiscoverInfluencer } from '@/types/influencer'
-import { categoryQueryValues, influencerCategoriesForBrand } from '@/lib/category-map'
-import { effectiveAvailability } from '@/lib/availability-shared'
-import { loadPromoPeriod } from '@/lib/tasks-promo'
-import { completedCollaborationCounts } from '@/lib/collaborations'
-import { meritScore, meritTrust } from '@/lib/merit-ranking'
+import { categoryQueryValues, influencerCategoriesForBrand } from '@/lib/discovery/category-map'
+import { effectiveAvailability } from '@/lib/profile/availability-shared'
+import { loadPromoPeriod } from '@/lib/tasks/tasks-promo'
+import { completedCollaborationCounts } from '@/lib/collaborations/collaborations'
+import { meritScore, meritTrust } from '@/lib/discovery/merit-ranking'
 
 // `.in(...)` listeleri URL'ye yazıldığı için kimlikler parça parça sorgulanır (3.5-S2).
 const ID_CHUNK = 100
@@ -32,7 +32,7 @@ export async function getEnrichedInfluencers(filters?: { ids?: string[], limit?:
         .eq('verification_status', 'verified')
         .eq('is_showcase_visible', true)
 
-    // 0₺ dönemi: liyakatli listeleme (Spotlight önceliği yok; lib/merit-ranking.ts).
+    // 0₺ dönemi: liyakatli listeleme (Spotlight önceliği yok; lib/discovery/merit-ranking.ts).
     const merit = await loadPromoPeriod(supabase)
     let data: any[] = []
     if (filters?.ids && filters.ids.length > 0) {
@@ -200,7 +200,7 @@ export async function getAIRecommendations(
 ): Promise<DiscoverInfluencer[]> {
     const { calculateMatchScore, getMatchReason } = await import('@/utils/matching')
 
-    // Önce marka sektörüne uyan influencer kategorilerinden (lib/category-map.ts) aday kimlikler SQL ile seçilir,
+    // Önce marka sektörüne uyan influencer kategorilerinden (lib/discovery/category-map.ts) aday kimlikler SQL ile seçilir,
     // ardından zenginleştirilip puanlanır. Aday sayısı sınırlı (sınırsız `.in('id', ids)` yerine).
     const supabase = profileReader(createSupabaseServerClient())
     if (!supabase) return []

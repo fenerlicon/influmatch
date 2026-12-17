@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { RECOVERY_COOKIE } from '@/lib/password-recovery'
+import { RECOVERY_COOKIE } from '@/lib/account/password-recovery'
 
 export async function completePasswordReset(
   newPassword: string,

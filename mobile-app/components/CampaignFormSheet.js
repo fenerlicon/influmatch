@@ -38,7 +38,7 @@ const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !==
 
 /**
  * Kampanya oluşturma / düzenleme (3.19). Web sihirbazının brief + hedef adımlarıyla aynı alanlar; doğrulama sunucuda
- * (lib/campaigns.ts validateCampaignInput). campaign verilirse düzenler.
+ * (lib/campaigns/campaigns.ts validateCampaignInput). campaign verilirse düzenler.
  */
 export default function CampaignFormSheet({ visible, onClose, campaign, onSaved }) {
     const [form, setForm] = useState(() => stateFrom(campaign));

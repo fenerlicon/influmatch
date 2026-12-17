@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { handleLicenseDocAction } from '@/lib/collaboration-license-doc'
+import { handleLicenseDocAction } from '@/lib/collaborations/collaboration-license-doc'
 
 export const dynamic = 'force-dynamic'
 

@@ -6,7 +6,7 @@ import { ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button, Modal, Notice } from '@/components/ui'
 import { acceptCommitmentAction } from '@/app/dashboard/collaborations/trust-actions'
-import { COMMITMENT_CHECKBOX_LABEL, COMMITMENT_REQUIRED_ERROR, COMMITMENT_TEXT, COMMITMENT_VERSION } from '@/lib/collaboration-trust-shared'
+import { COMMITMENT_CHECKBOX_LABEL, COMMITMENT_REQUIRED_ERROR, COMMITMENT_TEXT, COMMITMENT_VERSION } from '@/lib/collaborations/collaboration-trust-shared'
 
 const OPEN_EVENT = 'influmatch:commitment-required'
 const SEEN_KEY = 'im_commitment_prompt_seen'

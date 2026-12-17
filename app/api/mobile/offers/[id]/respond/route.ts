@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { respondToOfferAs, type OfferResponse } from '@/lib/offers'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { respondToOfferAs, type OfferResponse } from '@/lib/offers/offers'
 
 export const dynamic = 'force-dynamic'
 

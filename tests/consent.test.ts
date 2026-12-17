@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COOKIE_POLICY_VERSION, decodeCookieChoice, encodeCookieChoice } from '@/lib/consent-shared'
+import { COOKIE_POLICY_VERSION, decodeCookieChoice, encodeCookieChoice } from '@/lib/account/consent-shared'
 
 describe('çerez tercihi çerezi', () => {
   it('sürümle yazılır ve geri okunur', () => {

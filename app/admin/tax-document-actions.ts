@@ -1,25 +1,18 @@
 'use server'
 
-import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { TAX_DOCUMENTS_BUCKET } from '@/lib/tax-verification'
-import { logPrivacyAccess } from '@/lib/privacy-audit'
-import { TAX_FILE_PURGED_MESSAGE } from '@/lib/brand-verification'
+import { requireAdminPermission } from '@/lib/admin/access'
+import { TAX_DOCUMENTS_BUCKET } from '@/lib/verification/tax-verification'
+import { logPrivacyAccess } from '@/lib/account/privacy-audit'
+import { TAX_FILE_PURGED_MESSAGE } from '@/lib/verification/brand-verification'
 
 // Vergi levhası belgesini admin için 10 dakikalık imzalı bağlantıyla açar ve açılışı hassas erişim günlüğüne yazar
 // (KVKK veri güvenliği tedbiri; SYSTEM_MAP 14). app/admin/actions.ts içindeki eski günlüksüz sürümün yerine bu kullanılır.
 export async function getTaxDocumentUrl(verificationId: string): Promise<{ url?: string; error?: string }> {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { error: 'Oturum açmanız gerekiyor.' }
+  const auth = await requireAdminPermission('users')
+  if ('error' in auth) return { error: auth.error }
+  const { user, supabaseAdmin } = auth
 
-  const { data: adminProfile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (adminProfile?.role !== 'admin') return { error: 'Bu işlem için yetkiniz yok.' }
-
-  const admin = createSupabaseAdminClient()
-  if (!admin) return { error: 'Sistem yapılandırma hatası.' }
+  const admin = supabaseAdmin
 
   const { data: verification } = await admin
     .from('tax_verifications')

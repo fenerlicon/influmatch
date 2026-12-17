@@ -12,7 +12,7 @@ import {
   setApiKeyEnabled,
 } from '@/app/admin/api-keys/actions'
 import type { ApiKeyDashboard, ApiKeyView } from '@/app/admin/api-keys/data'
-import type { ApiKeyStatus, ApiProvider } from '@/lib/api-keys'
+import type { ApiKeyStatus, ApiProvider } from '@/lib/platform/api-keys'
 import ResendStatusCard from '@/components/admin/ResendStatusCard'
 import { Button, Card, CardHeader, Chip, ConfirmDialog, Eyebrow, Input, Notice, PageHeader, type ChipTone } from '@/components/ui'
 import { cn } from '@/utils/cn'

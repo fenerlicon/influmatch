@@ -1,11 +1,11 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { editOfferAs, withdrawOfferAs } from '@/lib/offers'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { editOfferAs, withdrawOfferAs } from '@/lib/offers/offers'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * Marka bekleyen teklifini düzenler (2026-10-14). Gövde: { campaignName, campaignType?, budget?, message?, paymentType? }
- * Süre yeniden başlamaz, kotaya sayılmaz; kurallar ve bildirim lib/offers.ts (web ile aynı).
+ * Süre yeniden başlamaz, kotaya sayılmaz; kurallar ve bildirim lib/offers/offers.ts (web ile aynı).
  */
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
   const ctx = await getBearerContext(request)

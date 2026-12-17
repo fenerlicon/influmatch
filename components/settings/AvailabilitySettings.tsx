@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { Button, Card, CardBody, CardHeader, Field, Input, Segmented } from '@/components/ui'
 import { updateAvailability } from '@/app/dashboard/influencer/settings/actions'
-import { AVAILABILITY_NOTE_MAX, availabilityText, istanbulToday, type Availability } from '@/lib/availability-shared'
+import { AVAILABILITY_NOTE_MAX, availabilityText, istanbulToday, type Availability } from '@/lib/profile/availability-shared'
 
 /**
  * "İş alıyorum / Şu an dolu" (3.19). Doluyken keşifte alt sırada görünürsün ve teklif penceresi markayı uyarır

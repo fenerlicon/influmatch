@@ -78,7 +78,7 @@ Gizli değerler hiçbir dosyaya, commit'e ya da sohbete açık metin olarak yaz�
   | `tax-documents` | gizli | `{uid}/…` |
 
 - **Cloudflare R2 (2026-11-24):** sohbet görselleri `chat/{oda}/{gönderen}/…`, teslimat dosyaları `deliverables/{iş birliği}/{influencer}/…`
-  (`lib/r2.ts`). Kurulum:
+  (`lib/platform/r2.ts`). Kurulum:
   1. Cloudflare → R2 → kova oluştur (ör. `influmatch`), herkese açık erişim **kapalı**.
   2. R2 → "Manage API tokens" → yalnızca bu kovaya "Object Read & Write" yetkili token; Access Key ID / Secret ve hesap kimliği Vercel'e
      (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`; Production + Preview).

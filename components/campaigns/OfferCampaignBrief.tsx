@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { getOfferCampaignBrief } from '@/app/actions/campaign-brief'
-import type { CampaignBrief } from '@/lib/campaigns-shared'
+import type { CampaignBrief } from '@/lib/campaigns/campaigns-shared'
 import CampaignBriefView from './CampaignBriefView'
 
 /** Teklif ayrıntısında kampanya brief'i (3.19); sunucudan, teklifin tarafı olarak yüklenir. */

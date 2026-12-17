@@ -1,9 +1,9 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { submitFeedbackAs } from '@/lib/feedback'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { submitFeedbackAs } from '@/lib/moderation/feedback'
 
 export const dynamic = 'force-dynamic'
 
-/** Geri bildirim (web ile aynı kod, lib/feedback.ts). Gövde: { description, imageUrl? } */
+/** Geri bildirim (web ile aynı kod, lib/moderation/feedback.ts). Gövde: { description, imageUrl? } */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
   if (!ctx) return mobileJson({ success: false, error: 'Oturum bulunamadı. Lütfen yeniden giriş yapın.' }, 401)

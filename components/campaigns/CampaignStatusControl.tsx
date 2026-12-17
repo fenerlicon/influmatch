@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { setCampaignStatus } from '@/app/dashboard/brand/campaigns/actions'
 import { Select } from '@/components/ui'
-import { CAMPAIGN_STATUSES, CAMPAIGN_STATUS_LABELS, type CampaignStatus } from '@/lib/campaigns-shared'
+import { CAMPAIGN_STATUSES, CAMPAIGN_STATUS_LABELS, type CampaignStatus } from '@/lib/campaigns/campaigns-shared'
 
 /** Kampanya durumu: taslak / aktif / tamamlandı / arşiv. */
 export default function CampaignStatusControl({ campaignId, status }: { campaignId: string; status: CampaignStatus }) {

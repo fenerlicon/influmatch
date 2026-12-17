@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { runCollaborationAction, type CollaborationActionInput } from '@/lib/collaborations'
+import { runCollaborationAction, type CollaborationActionInput } from '@/lib/collaborations/collaborations'
 
 // Yetki kontrolü ortak kodda: kullanıcı kaydın tarafı değilse veya işlem rolüne/duruma uymuyorsa reddedilir.
 export async function collaborationAction(

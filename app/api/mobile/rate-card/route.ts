@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getOwnRateCard, getVisibleRateCard, saveRateCardAs } from '@/lib/rate-card'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getOwnRateCard, getVisibleRateCard, saveRateCardAs } from '@/lib/profile/rate-card'
 
 export const dynamic = 'force-dynamic'
 

@@ -1,9 +1,9 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { deleteSavedShippingAs, deletedShippingMessage } from '@/lib/collaboration-shipping'
+import { deleteSavedShippingAs, deletedShippingMessage } from '@/lib/collaborations/collaboration-shipping'
 
 export const dynamic = 'force-dynamic'
 
-/** Kayıtlı barter teslimat adreslerini sil (web, çerez oturumu). Kurallar lib/collaboration-shipping.ts (mobil ile ortak). */
+/** Kayıtlı barter teslimat adreslerini sil (web, çerez oturumu). Kurallar lib/collaborations/collaboration-shipping.ts (mobil ile ortak). */
 export async function DELETE() {
   const supabase = createSupabaseServerClient()
   const {

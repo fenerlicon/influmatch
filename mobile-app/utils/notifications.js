@@ -4,10 +4,10 @@ import { Platform } from 'react-native';
 import { supabase } from '../lib/supabase';
 import { apiRequest } from '../lib/api';
 
-// Push bildirimleri: sunucu (lib/notify.ts → lib/push.ts) site içi bildirimle birlikte push gönderir.
+// Push bildirimleri: sunucu (lib/notifications/notify.ts → lib/notifications/push.ts) site içi bildirimle birlikte push gönderir.
 // Token sunucu ucundan kaydedilir (/api/mobile/push-token); çıkışta silinir.
 
-// 2026-12-07: push KAPALI (Expo ile yurt dışı aktarım sözleşmesi yok; web lib/push.ts PUSH_ENABLED ile birlikte açılır).
+// 2026-12-07: push KAPALI (Expo ile yurt dışı aktarım sözleşmesi yok; web lib/notifications/push.ts PUSH_ENABLED ile birlikte açılır).
 // Kapalıyken izin istenmez, token alınmaz ve sunucuya gönderilmez; site içi bildirimler sürer.
 export const PUSH_ENABLED = false;
 

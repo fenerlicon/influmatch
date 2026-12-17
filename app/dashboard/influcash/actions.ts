@@ -2,9 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { awardDailyLogin, redeemItem } from '@/lib/influcash'
+import { awardDailyLogin, redeemItem } from '@/lib/influcash/influcash'
 
-// Influcash (2026-11-23) web aksiyonları. Kurallar ve yetki lib/influcash.ts'te (bayrak, rol, bakiye, saatlik sınır).
+// Influcash (2026-11-23) web aksiyonları. Kurallar ve yetki lib/influcash/influcash.ts'te (bayrak, rol, bakiye, saatlik sınır).
 
 async function currentUserId() {
   const supabase = createSupabaseServerClient()

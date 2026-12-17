@@ -1,8 +1,8 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { participantLastReadAs } from '@/lib/chat-reads'
-import { getLastReadMap } from '@/lib/room-reads'
+import { participantLastReadAs } from '@/lib/messaging/chat-reads'
+import { getLastReadMap } from '@/lib/messaging/room-reads'
 
 export async function getTotalUnreadCount() {
   const supabase = createSupabaseServerClient()
@@ -56,7 +56,7 @@ export async function getTotalUnreadCount() {
 }
 
 
-/** Karşı tarafın bu sohbetteki son okuma zamanı ("Görüldü"; lib/chat-reads.ts). */
+/** Karşı tarafın bu sohbetteki son okuma zamanı ("Görüldü"; lib/messaging/chat-reads.ts). */
 export async function getParticipantLastRead(participantId: string, roomIds: string[]): Promise<string | null> {
   const supabase = createSupabaseServerClient()
   const {

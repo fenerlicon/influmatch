@@ -3,9 +3,9 @@
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createAppealUploadUrlAs, submitAppealAs, type SubmitAppealInput } from '@/lib/moderation'
+import { createAppealUploadUrlAs, submitAppealAs, type SubmitAppealInput } from '@/lib/moderation/moderation'
 
-// İtiraz (kullanıcı, 2026-10-26). Kurallar sunucuda (lib/moderation.ts); mobil aynı fonksiyonları /api/mobile/appeals üzerinden çağırır.
+// İtiraz (kullanıcı, 2026-10-26). Kurallar sunucuda (lib/moderation/moderation.ts); mobil aynı fonksiyonları /api/mobile/appeals üzerinden çağırır.
 // Reddedilmiş hesap da (panele giremese de) oturum açıkken buradan itiraz eder.
 async function currentUserId() {
   const supabase = createSupabaseServerClient()

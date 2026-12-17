@@ -2,7 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextFetchEvent, NextRequest } from 'next/server'
 import { migrateLegacySessionCookies, supabaseStorageKey } from '@/lib/supabase/legacy-session-cookie'
-import { bearerSubject, clientIp, shouldLogTraffic, writeTrafficLog } from '@/lib/traffic-log'
+import { bearerSubject, clientIp, shouldLogTraffic, writeTrafficLog } from '@/lib/moderation/traffic-log'
 
 const PROTECTED_ROUTES = ['/dashboard', '/admin', '/onboarding', '/profile', '/toplanti']
 const AUTH_ROUTES = ['/login', '/signup', '/signup-role']
@@ -63,7 +63,7 @@ export async function middleware(req: NextRequest, event: NextFetchEvent) {
     data: { session },
   } = await supabase.auth.getSession()
 
-  // 5651 trafik günlüğü (lib/traffic-log.ts): yanıtı bekletmeden yazılır.
+  // 5651 trafik günlüğü (lib/moderation/traffic-log.ts): yanıtı bekletmeden yazılır.
   if (shouldLogTraffic(req.method, pathname)) {
     const bearer = session ? null : bearerSubject(req.headers.get('authorization'))
     event.waitUntil(

@@ -1,24 +1,16 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 import { revalidatePath } from 'next/cache'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { appealAttachmentUrl, resolveAppealAsAdmin } from '@/lib/moderation'
+import { appealAttachmentUrl, resolveAppealAsAdmin } from '@/lib/moderation/moderation'
 
 type Result = { success: true; message?: string; url?: string } | { success: false; error: string }
 
 // İtirazlar (admin, 2026-10-26). Rol DB'den kontrol edilir; tablolar yalnızca service role ile okunur/yazılır.
 async function requireAdmin() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { error: 'Oturum açmanız gerekiyor.' as const }
-  const { data: profile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') return { error: 'Bu işlem için yetkiniz yok.' as const }
-  const admin = createSupabaseAdminClient()
-  if (!admin) return { error: 'Sistem yapılandırma hatası: SUPABASE_SERVICE_ROLE_KEY eksik.' as const }
-  return { admin, userId: user.id }
+  const auth = await requireAdminPermission('appeals')
+  if ('error' in auth) return { error: auth.error }
+  return { admin: auth.supabaseAdmin, userId: auth.user.id }
 }
 
 export async function resolveAppeal(appealId: string, action: 'accept' | 'reject', response: string): Promise<Result> {

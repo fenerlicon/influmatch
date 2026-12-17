@@ -7,7 +7,7 @@ import { FileUp, FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button, Notice } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
-import { LICENSE_DOC_MISSING, LICENSE_DOC_OK, LICENSE_DOC_OUTDATED, type LicenseDocStatus } from '@/lib/collaboration-workspace-shared'
+import { LICENSE_DOC_MISSING, LICENSE_DOC_OK, LICENSE_DOC_OUTDATED, type LicenseDocStatus } from '@/lib/collaborations/collaboration-workspace-shared'
 
 async function call(collaborationId: string, body: Record<string, unknown>) {
   const res = await fetch(`/api/collaborations/${collaborationId}/license-document`, {

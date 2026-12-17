@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { resolveSubscriptionTier } from '@/lib/subscription-tier'
-import { effectiveOfferStatus, OFFER_EXPIRY_MS } from '@/lib/offer-shared'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { resolveSubscriptionTier } from '@/lib/spotlight/subscription-tier'
+import { effectiveOfferStatus, OFFER_EXPIRY_MS } from '@/lib/offers/offer-shared'
 
 const future = new Date(Date.now() + 86_400_000).toISOString()
 const past = new Date(Date.now() - 86_400_000).toISOString()

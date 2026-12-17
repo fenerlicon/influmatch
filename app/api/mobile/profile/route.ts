@@ -1,6 +1,6 @@
 import { revalidatePath } from 'next/cache'
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { saveBrandProfile, saveInfluencerProfile } from '@/lib/profile-update'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { saveBrandProfile, saveInfluencerProfile } from '@/lib/profile/profile-update'
 import { awardBadgesForUser } from '@/utils/badgeAwarding'
 
 export const dynamic = 'force-dynamic'
@@ -9,7 +9,7 @@ const str = (value: unknown): string | undefined => (typeof value === 'string' ?
 
 /**
  * Profil düzenleme (kısmi). Gövdede yalnızca değişen alanlar gelir; diğerleri mevcut kayıttan tamamlanır
- * ve web formuyla aynı doğrulama/kayıt kodu çalışır (lib/profile-update.ts).
+ * ve web formuyla aynı doğrulama/kayıt kodu çalışır (lib/profile/profile-update.ts).
  * Influencer: { fullName, city, bio, category, avatarUrl, creatorType, socialLinks }
  * Marka: { brandName, city, bio, category, avatarUrl, website, companyLegalName }
  */

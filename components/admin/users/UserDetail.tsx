@@ -10,8 +10,8 @@ import TaxVerificationReview from '@/components/admin/TaxVerificationReview'
 import UserPhone from './UserPhone'
 import { Avatar, Button, buttonClasses, Card, Chip, Eyebrow, Notice } from '@/components/ui'
 import { getCategoryLabel } from '@/utils/categories'
-import { validateTaxNumber } from '@/lib/tax-id'
-import { formatLastSeen, isOnline } from '@/lib/presence'
+import { validateTaxNumber } from '@/lib/verification/tax-id'
+import { formatLastSeen, isOnline } from '@/lib/messaging/presence'
 import { displayName, formatDay, hasTick, missingInfo, socialCount, socialLink, socialUrl, type AdminUser } from './types'
 
 export interface UserDetailActions {

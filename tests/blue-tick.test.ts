@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BLUE_TICK_RULES, evaluateBlueTick, type BlueTickAccount, type BlueTickProfile } from '@/lib/blue-tick-rules'
+import { BLUE_TICK_RULES, evaluateBlueTick, type BlueTickAccount, type BlueTickProfile } from '@/lib/badges/blue-tick-rules'
 
 const NOW = Date.parse('2026-10-16T12:00:00Z')
 const DAY = 24 * 60 * 60 * 1000

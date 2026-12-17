@@ -204,7 +204,7 @@ export const phaseConfig = {
     },
 };
 
-// Kazanma koşulları: web components/badges/BadgeProgressInfo.tsx ile aynı. Mavi tik eşikleri web lib/blue-tick-rules.ts.
+// Kazanma koşulları: web components/badges/BadgeProgressInfo.tsx ile aynı. Mavi tik eşikleri web lib/badges/blue-tick-rules.ts.
 export const BLUE_TICK_RULES = { minTrustScore: 80, minFollowers: 10000 };
 
 const AUTOMATIC = 'Koşulu sağladığınızda saatlik kontrolde otomatik verilir; koşul bozulursa geri alınır.';

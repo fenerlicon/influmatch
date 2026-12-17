@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { handleLicenseDocAction } from '@/lib/collaboration-license-doc'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { handleLicenseDocAction } from '@/lib/collaborations/collaboration-license-doc'
 
 export const dynamic = 'force-dynamic'
 

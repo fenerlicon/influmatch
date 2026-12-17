@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Field, Modal, Select, Textarea } from '@/components/ui'
-import { MODERATION_REASONS, REASON_TEXT_MAX, type ModerationSubjectType } from '@/lib/moderation-shared'
+import { MODERATION_REASONS, REASON_TEXT_MAX, type ModerationSubjectType } from '@/lib/moderation/moderation-shared'
 
 export interface RejectReasonValue {
   code: string

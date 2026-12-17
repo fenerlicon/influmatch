@@ -1,5 +1,5 @@
 // Eski zorunlu telefon kapısı (2026-11-24; avukat T3.a ile kapı kapandı, sunucu required=false döner; web /onboarding/phone ile aynı): numarası olmayan influencer / UGC / marka panele girmeden
-// önce bir kez numarasını ekler. Numarayı yalnızca Influmatch ekibi görür (web lib/user-contact.ts).
+// önce bir kez numarasını ekler. Numarayı yalnızca Influmatch ekibi görür (web lib/account/user-contact.ts).
 import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
 import { LogOut } from 'lucide-react-native';

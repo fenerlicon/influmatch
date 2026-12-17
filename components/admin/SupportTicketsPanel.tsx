@@ -1,6 +1,6 @@
 'use client'
 
-import { ticketCode } from '@/lib/support-ticket'
+import { ticketCode } from '@/lib/moderation/support-ticket'
 import { useState, useEffect, useTransition } from 'react'
 import { toast } from 'sonner'
 import { getAttachmentUrl } from '@/app/admin/attachments/actions'

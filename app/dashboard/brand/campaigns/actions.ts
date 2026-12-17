@@ -11,9 +11,9 @@ import {
   suggestCampaignProfilesAs,
   type CampaignInput,
   type InviteInput,
-} from '@/lib/campaigns'
+} from '@/lib/campaigns/campaigns'
 
-// Kampanya işlemleri (3.19). Rol, onay, sahiplik ve Spotlight Pro kapısı lib/campaigns.ts'te; mobil aynı fonksiyonları
+// Kampanya işlemleri (3.19). Rol, onay, sahiplik ve Spotlight Pro kapısı lib/campaigns/campaigns.ts'te; mobil aynı fonksiyonları
 // /api/mobile/campaigns uçlarından çağırır.
 
 async function sessionUser() {

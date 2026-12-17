@@ -1,7 +1,7 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getProfileForViewer } from '@/lib/profile-reads'
-import { resolveSubscriptionTier } from '@/lib/subscription-tier'
-import { canRunAnalysis, generateLocalAnalysis, statsFromSocialAccount, type AnalysisType } from '@/lib/profile-analysis'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getProfileForViewer } from '@/lib/profile/profile-reads'
+import { resolveSubscriptionTier } from '@/lib/spotlight/subscription-tier'
+import { canRunAnalysis, generateLocalAnalysis, statsFromSocialAccount, type AnalysisType } from '@/lib/profile/profile-analysis'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,7 +9,7 @@ const PLATFORMS = ['instagram', 'tiktok'] as const
 
 /**
  * Profil analizi (mobil profil detayı, 10.3-S25). Web profil istatistik kartındaki kural tabanlı analizle aynı kod
- * (lib/profile-analysis.ts) ve aynı seviye kuralı (lib/subscription-tier.ts, sunucuda):
+ * (lib/profile/profile-analysis.ts) ve aynı seviye kuralı (lib/spotlight/subscription-tier.ts, sunucuda):
  *   - "Genel Özet" her seviyede açık;
  *   - "Kampanya ROI" yalnızca marka izleyiciye listelenir ve yalnızca Marka Pro'da (BRAND_PRO) içerik döner; diğerinde locked.
  * Profil erişim kuralı (oturum, marka onayı, keşif çarkı) getProfileForViewer ile uygulanır. İstatistik istemciden alınmaz;

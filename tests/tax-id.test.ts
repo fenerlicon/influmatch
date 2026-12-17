@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { isValidTckn, isValidVkn, normalizeTaxNumber, validateTaxNumber } from '@/lib/tax-id'
+import { isValidTckn, isValidVkn, normalizeTaxNumber, validateTaxNumber } from '@/lib/verification/tax-id'
 
-// GİB'in yayımladığı VKN kontrol hanesi algoritmasının bağımsız yazımı (lib/tax-id.ts ile karşılaştırmak için).
+// GİB'in yayımladığı VKN kontrol hanesi algoritmasının bağımsız yazımı (lib/verification/tax-id.ts ile karşılaştırmak için).
 function referenceVknCheckDigit(first9: string): number {
   let sum = 0
   for (let i = 0; i < 9; i++) {

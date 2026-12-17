@@ -1,16 +1,16 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { fetchAccountRole } from '@/lib/viewer-role'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
 import {
   getBrandPortfolioSettingAs,
   getOwnPortfolioAs,
   setBrandPortfolioSettingAs,
   setPortfolioItemHiddenAs,
-} from '@/lib/portfolio-results'
+} from '@/lib/collaborations/portfolio-results'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Portföy sonuçları (4.3-S7), web ile aynı kod (lib/portfolio-results.ts).
+ * Portföy sonuçları (4.3-S7), web ile aynı kod (lib/collaborations/portfolio-results.ts).
  * Influencer: { portfolio: { mode: 'owner', items, pro } } — kendi sonuçları, gizliler dahil.
  * Marka: { showBrandName } — "İş birliği sonuçlarımda markamın adı görünsün" (varsayılan kapalı).
  */

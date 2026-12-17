@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { MERIT_COLLAB_CAP, MERIT_COLLAB_POINTS, meritScore, meritTrust } from '@/lib/merit-ranking'
-import { sortDiscoverProfiles, type FilterableProfile } from '@/lib/discover-filters'
+import { MERIT_COLLAB_CAP, MERIT_COLLAB_POINTS, meritScore, meritTrust } from '@/lib/discovery/merit-ranking'
+import { sortDiscoverProfiles, type FilterableProfile } from '@/lib/discovery/discover-filters'
 
 const profile = { id: 'u1', full_name: 'Test', username: 'test', category: 'beauty', avatar_url: 'https://example.com/a.png' }
 const account = { follower_count: 50_000, engagement_rate: 3, stats_payload: { avg_comments: 40 } }

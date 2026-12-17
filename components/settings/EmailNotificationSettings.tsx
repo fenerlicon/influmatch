@@ -18,7 +18,7 @@ interface EmailNotificationSettingsProps {
 
 type Key = keyof EmailNotificationSettingsProps['initialSettings']
 
-// Anahtarlar lib/email-preferences.ts ile aynı; gönderimde lib/notify.ts bu tercihlere uyar (mobil Ayarlar da aynı alan).
+// Anahtarlar lib/notifications/email-preferences.ts ile aynı; gönderimde lib/notifications/notify.ts bu tercihlere uyar (mobil Ayarlar da aynı alan).
 const TYPES: { key: Key; label: string; description: string }[] = [
   { key: 'offers', label: 'Teklifler', description: 'Yeni teklifler, teklif durumu ve iş birliği güncellemeleri' },
   { key: 'advert_applications', label: 'İlan başvuruları', description: 'Başvuru sonuçları ve ilan alarmları' },

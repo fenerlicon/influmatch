@@ -1,6 +1,6 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { listCollaborationsFor, runCollaborationAction, type CollaborationAction } from '@/lib/collaborations'
-import { fetchAccountRole } from '@/lib/viewer-role'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { listCollaborationsFor, runCollaborationAction, type CollaborationAction } from '@/lib/collaborations/collaborations'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
 
 export const dynamic = 'force-dynamic'
 

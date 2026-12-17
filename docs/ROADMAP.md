@@ -179,7 +179,7 @@ Sıra (birbirine bağlı): **1 → 2 → 3 → 4**. Çok hesaplı toplu test 1. 
      Influencer Pro; marka adı yalnızca markanın izniyle (varsayılan kapalı). Influencer Pro listesine eklendi.
    - **Haftalık özette detaylı istatistik** (3.20-N7): veri fonksiyonu + admin önizlemesi hazır; **gönderim Resend ücretli planı bekliyor** (sonra Pro listesine eklenir).
 4. **Kampanya sihirbazı + müsaitlik** (Aralık başı)
-   - Marka kısa brief → uygun profiller (`lib/category-map.ts` + fiyat kartı + müsaitlik) → toplu davet.
+   - Marka kısa brief → uygun profiller (`lib/discovery/category-map.ts` + fiyat kartı + müsaitlik) → toplu davet.
    - Influencer "iş alıyorum / dolu" durumu; doluyken keşifte alt sırada, teklif butonu uyarı gösterir.
    - ✅ 2026-10-14 yapıldı, kullanıcı onayıyla Aralık'tan öne çekildi (SYSTEM_MAP 3.19, `claude/campaigns`): kampanya (brief, hedef, bütçe, tarihler, varsayılan
      teslimatlar), sihirbaz + önerilen profiller + toplu davet (her davet ayrı teklif, kota geçerli), kampanya panosu + CSV, teklif / ilan bağlama, davetliye brief;
@@ -197,7 +197,7 @@ Sıra (birbirine bağlı): **1 → 2 → 3 → 4**. Çok hesaplı toplu test 1. 
   - **İlan:** ücretsiz markada **1 aktif ilan**. Spotlight'ta daha fazla.
   - **Favoriler ve listeler (Inflist):** ücretsiz markada yok, yalnızca Spotlight (Basic/Pro). Kayıtlı olanlar silinmez, Spotlight ile geri gelir.
   - **Satış başlarken (bayrak `free_brand_limits_enabled` açıldığı anda) yapılacaklar:** "Kampanya sihirbazı ve toplu davet" Marka Pro paket
-    listesine eklenir (`lib/spotlight-plans.ts` + mobil `constants/spotlightPlans.js`, SSS; 2026-10-14 kararı, SYSTEM_MAP 3.19-N8).
+    listesine eklenir (`lib/spotlight/spotlight-plans.ts` + mobil `constants/spotlightPlans.js`, SSS; 2026-10-14 kararı, SYSTEM_MAP 3.19-N8).
 - **Teklif şablonu:** marka bir teklifi şablon olarak kaydeder / son teklifini kopyalayıp başka influencer'a gönderir.
 - **Kaydedilen ilanlar + ilan alarmı:** influencer ilanı kaydeder; kategori/bütçe/platform alarmı kurar, yeni uygun ilan çıkınca
   bildirim (+ e-posta tercihine göre).
@@ -207,7 +207,7 @@ Sıra (birbirine bağlı): **1 → 2 → 3 → 4**. Çok hesaplı toplu test 1. 
 - **Ödeme teyidi + teslim kilidi + marka güvenilirliği, davet kodu (Spotlight günü), admin metrik paneli:** kabul edildi (önceki tur).
 - **İlk adımlar kontrol listesi:** kabul edildi 2026-10-10 (web + mobil panelde yapıldı, SYSTEM_MAP 3.16).
 - **Spotlight paketleri:** karşılığı olmayan maddeler kaldırıldı (PR #50). Boşalan yerler **yalnızca çalışan özelliklerle** doldurulur;
-  bir özellik canlıya çıkınca `lib/spotlight-plans.ts`'teki listeye eklenir. Önerilen dağılım (sayılar kullanıcı onayıyla).
+  bir özellik canlıya çıkınca `lib/spotlight/spotlight-plans.ts`'teki listeye eklenir. Önerilen dağılım (sayılar kullanıcı onayıyla).
   2026-10-14: influencer "uyum skoru analizi" ve "profil koçu" çalışmadığı için paketlerden çıktı (SYSTEM_MAP 4.3-S6); bugün influencer
   Basic ve Pro listesi aynı (rozet/çerçeve, öncelikli listeleme, profil görüntülenmeleri; 4.3-S7):
 

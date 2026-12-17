@@ -1,11 +1,11 @@
 import { ArrowLeft } from 'lucide-react'
 import { ButtonLink, Notice } from '@/components/ui'
-import { worksHref } from '@/lib/works'
+import { worksHref } from '@/lib/offers/works'
 import { redirect } from 'next/navigation'
 import CollaborationWorkspaceView from '@/components/dashboard/CollaborationWorkspace'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { fetchAccountRole } from '@/lib/viewer-role'
-import { getCollaborationWorkspace } from '@/lib/collaboration-workspace'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
+import { getCollaborationWorkspace } from '@/lib/collaborations/collaboration-workspace'
 
 export const revalidate = 0
 // "Şimdi güncelle" (sonuç raporu) bir Apify koşusu bekler (en fazla ~45 sn).

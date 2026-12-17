@@ -13,7 +13,7 @@ import {
 } from '../components/ui';
 
 // İşler: teklifler + iş birlikleri tek ekranda (design/mobile/influencer.html "İşler").
-// Teklif işlemleri lib/offers.ts (/api/mobile/offers), iş birliği işlemleri lib/collaborations.ts (/api/mobile/collaborations);
+// Teklif işlemleri lib/offers/offers.ts (/api/mobile/offers), iş birliği işlemleri lib/collaborations/collaborations.ts (/api/mobile/collaborations);
 // yetki, doğrulama, sohbet odası ve bildirimler sunucuda.
 
 const OFFER_STATUS = {
@@ -92,7 +92,7 @@ export default function JobsScreen({ navigation, route }) {
         });
     };
 
-    // ── Teklif işlemleri (lib/offers.ts) ──
+    // ── Teklif işlemleri (lib/offers/offers.ts) ──
     const respond = async (offer, response) => {
         setBusy(`${offer.id}:${response}`);
         // seenEditedAt: marka teklifi bu arada düzenlediyse sunucu kabulü reddeder (eski koşullarla kabul olmasın).
@@ -119,7 +119,7 @@ export default function JobsScreen({ navigation, route }) {
         ]);
     };
 
-    // ── Marka: bekleyen teklifi düzenle / geri çek (lib/offers.ts; süre yeniden başlamaz, kota iade edilmez) ──
+    // ── Marka: bekleyen teklifi düzenle / geri çek (lib/offers/offers.ts; süre yeniden başlamaz, kota iade edilmez) ──
     const openOfferEdit = (offer) => {
         setSelected(null);
         setOfferEdit({
@@ -182,7 +182,7 @@ export default function JobsScreen({ navigation, route }) {
         );
     };
 
-    // ── İş birliği işlemleri (lib/collaborations.ts) ──
+    // ── İş birliği işlemleri (lib/collaborations/collaborations.ts) ──
     const run = async (item, action, extra = {}) => {
         setBusy(`${item.id}:${action}`);
         const result = await apiRequest('collaborations', { method: 'POST', body: { id: item.id, action, ...extra } });

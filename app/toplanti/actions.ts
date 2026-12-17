@@ -2,15 +2,15 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { getViewer } from '@/lib/viewer-role'
+import { getViewer } from '@/lib/account/viewer-role'
 import {
   CONTENT_PLAN_OWNER_ID,
   deleteContentItem,
   deleteContentSeries,
   saveContentItem,
   saveContentSeries,
-} from '@/lib/content-plan'
-import type { ContentItemInput, ContentPlanResult, ContentSeriesInput } from '@/lib/content-plan-shared'
+} from '@/lib/content-plan/content-plan'
+import type { ContentItemInput, ContentPlanResult, ContentSeriesInput } from '@/lib/content-plan/content-plan-shared'
 
 // Yazma yalnızca plan sahibine açık (adminler salt okunur takip eder); kimlik her eylemde sunucuda doğrulanır.
 async function requireOwner() {

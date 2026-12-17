@@ -15,7 +15,7 @@ import {
 } from '../../components/ui';
 
 // Marka doğrulaması web ile aynı akış: kurumsal kimlik (unvan, vergi no, daire, il) → kurumsal e-posta kodu →
-// vergi levhası. Tüm kurallar sunucuda (lib/brand-verification.ts, lib/corporate-email-verification.ts).
+// vergi levhası. Tüm kurallar sunucuda (lib/verification/brand-verification.ts, lib/verification/corporate-email-verification.ts).
 // Vergi levhası yalnızca kendi sunucumuzda kontrol edilir; dış servislere gönderilmez.
 
 const MAX_BYTES = 5 * 1024 * 1024;

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Crown } from 'lucide-react'
 import { runFounderBadgeSweep, setFounderBadgeCutoff } from '@/app/admin/tasks/actions'
-import { founderWindowOpen, isoToIstanbulLocal } from '@/lib/founder-badge-shared'
+import { founderWindowOpen, isoToIstanbulLocal } from '@/lib/badges/founder-badge-shared'
 import { Button, Card, CardBody, CardHeader, Field, Input } from '@/components/ui'
 
 /** Kurucu Üye rozeti son tarihi (0₺ kampanyası başlangıcı) ve elle tarama. Karar 2026-10-26 (SYSTEM_MAP 3.21-N3). */

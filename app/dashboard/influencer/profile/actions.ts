@@ -3,8 +3,8 @@
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { awardBadgesForUser } from '@/utils/badgeAwarding'
-import { saveInfluencerProfile, type UpdateProfilePayload } from '@/lib/profile-update'
-import { saveRateCardAs, type RateCard, type RateCardInput } from '@/lib/rate-card'
+import { saveInfluencerProfile, type UpdateProfilePayload } from '@/lib/profile/profile-update'
+import { saveRateCardAs, type RateCard, type RateCardInput } from '@/lib/profile/rate-card'
 
 export async function updateProfile(payload: UpdateProfilePayload): Promise<{ success: true; error?: undefined } | { success?: undefined; error: string }> {
   const supabase = createSupabaseServerClient()
@@ -17,7 +17,7 @@ export async function updateProfile(payload: UpdateProfilePayload): Promise<{ su
     return { error: 'Oturum bulunamadı. Lütfen yeniden giriş yapın.' }
   }
 
-  // Doğrulama ve kayıt ortak kodda (lib/profile-update.ts); mobil uç da aynısını kullanır.
+  // Doğrulama ve kayıt ortak kodda (lib/profile/profile-update.ts); mobil uç da aynısını kullanır.
   // Ortak kod hatayı istisna olarak fırlatır; canlıda istisna mesajı istemciye ulaşmadığı için burada mesaja çevrilir.
   try {
     await saveInfluencerProfile(supabase, user.id, payload)
@@ -40,7 +40,7 @@ export async function updateProfile(payload: UpdateProfilePayload): Promise<{ su
 }
 
 
-// Fiyat kartı: doğrulama ve kayıt ortak kodda (lib/rate-card.ts); mobil uç da aynısını kullanır.
+// Fiyat kartı: doğrulama ve kayıt ortak kodda (lib/profile/rate-card.ts); mobil uç da aynısını kullanır.
 export async function saveRateCard(input: RateCardInput): Promise<{ success: true; error?: undefined; rateCard: RateCard | null } | { success?: undefined; error: string }> {
   const supabase = createSupabaseServerClient()
   const {

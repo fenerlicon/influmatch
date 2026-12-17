@@ -1,6 +1,6 @@
 
 import { createSupabaseAdminClient } from './supabase/admin'
-import { syncBlueTick } from '@/lib/blue-tick'
+import { syncBlueTick } from '@/lib/badges/blue-tick'
 
 /**
  * Meta/Instagram Service for handling OAuth and Data Fetching via Instagram Graph API

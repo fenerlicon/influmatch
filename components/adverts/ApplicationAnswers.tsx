@@ -1,4 +1,4 @@
-import { formatAnswer, type AdvertAnswer } from '@/lib/adverts-shared'
+import { formatAnswer, type AdvertAnswer } from '@/lib/adverts/adverts-shared'
 
 /** Başvurudaki soru yanıtları (marka başvuru listesi ve influencer'ın kendi başvurusu). */
 export default function ApplicationAnswers({ answers }: { answers?: AdvertAnswer[] }) {

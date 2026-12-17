@@ -1,8 +1,9 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { markNotificationsReadAs } from '@/lib/notification-reads'
+import { markNotificationsReadAs } from '@/lib/notifications/notification-reads'
 
 export type NotificationType = 'system' | 'info' | 'warning' | 'success'
 
@@ -16,21 +17,11 @@ export async function sendNotification(
     type: NotificationType = 'info',
     link?: string
 ) {
-    const supabase = createSupabaseServerClient()
-
-    // GÜVENLİK: Sadece adminler bildirim gönderebilir
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { success: false, error: 'Yetkisiz erişim.' }
-
-    const { data: profile } = await supabase
-        .from('users')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-
-    if (!profile || profile.role !== 'admin') {
-        return { success: false, error: 'Sadece admin yetkisi olanlar bildirim gönderebilir.' }
-    }
+    // GÜVENLİK: yalnızca yönetici ve "Bildirim gönder" yetkisi olan çalışan (lib/admin/permissions.ts).
+    // Yazım yetki kontrolünden sonra service role ile (çalışan RLS'te admin sayılmaz).
+    const auth = await requireAdminPermission('notify')
+    if ('error' in auth) return { success: false, error: auth.error }
+    const supabase = auth.supabaseAdmin
 
     const cleanTitle = title?.trim() ?? ''
     const cleanMessage = message?.trim() ?? ''
@@ -123,7 +114,7 @@ export async function markNotificationAsRead(notificationId: string) {
     if (!user) return { success: false, error: 'Yetkisiz erişim.' }
 
     try {
-        // Ortak kod (lib/notification-reads.ts); mobil uç da aynısını kullanır.
+        // Ortak kod (lib/notifications/notification-reads.ts); mobil uç da aynısını kullanır.
         const result = await markNotificationsReadAs(supabase, user.id, [notificationId])
         if (!result.success) return result
 

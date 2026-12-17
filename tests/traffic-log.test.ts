@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bearerSubject, clientIp, shouldLogTraffic } from '@/lib/traffic-log'
+import { bearerSubject, clientIp, shouldLogTraffic } from '@/lib/moderation/traffic-log'
 
 describe('5651 trafik günlüğü kapsamı', () => {
   it('yazma istekleri ve oturum geri dönüşü kaydedilir, okuma ve cron kaydedilmez', () => {

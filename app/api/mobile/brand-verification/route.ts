@@ -1,7 +1,7 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createTaxUploadUrlAs, loadBrandVerificationState, ownTaxDocumentUrlAs, saveBrandIdentityAs, submitTaxCertificateAs } from '@/lib/brand-verification'
-import { saveCorporateEmail, sendCorporateEmailCode, verifyCorporateEmailCode } from '@/lib/corporate-email-verification'
+import { createTaxUploadUrlAs, loadBrandVerificationState, ownTaxDocumentUrlAs, saveBrandIdentityAs, submitTaxCertificateAs } from '@/lib/verification/brand-verification'
+import { saveCorporateEmail, sendCorporateEmailCode, verifyCorporateEmailCode } from '@/lib/verification/corporate-email-verification'
 
 export const dynamic = 'force-dynamic'
 // Vergi levhası PDF'i sunucuda ayrıştırılıyor; varsayılan 10 sn yetmeyebilir.

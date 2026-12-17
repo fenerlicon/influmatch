@@ -7,13 +7,13 @@ import CampaignLinks, { DetachOfferButton } from '@/components/campaigns/Campaig
 import CampaignProLockedCard from '@/components/campaigns/CampaignProLockedCard'
 import CampaignResultsLockedCard from '@/components/campaigns/CampaignResultsLockedCard'
 import CampaignResultsTable from '@/components/campaigns/CampaignResultsTable'
-import { buildCampaignResults } from '@/lib/post-metrics'
-import { COST_NOTE, METRICS_SOURCE_NOTE } from '@/lib/post-metrics-shared'
+import { buildCampaignResults } from '@/lib/collaborations/post-metrics'
+import { COST_NOTE, METRICS_SOURCE_NOTE } from '@/lib/collaborations/post-metrics-shared'
 import CampaignStatusControl from '@/components/campaigns/CampaignStatusControl'
 import { CAMPAIGN_OFFER_STATUS_TONES, formatCampaignDate } from '@/components/campaigns/campaign-ui'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { COLLABORATION_STATUS_LABELS, type CollaborationStatus } from '@/lib/collaboration-shared'
-import { COLLABORATION_TONES } from '@/lib/works'
+import { COLLABORATION_STATUS_LABELS, type CollaborationStatus } from '@/lib/collaborations/collaboration-shared'
+import { COLLABORATION_TONES } from '@/lib/offers/works'
 import {
   CAMPAIGN_OFFER_STATUS_LABELS,
   CAMPAIGN_OPEN_STATUSES,
@@ -21,7 +21,7 @@ import {
   formatTryAmount,
   getCampaignDashboardAs,
   targetSummary,
-} from '@/lib/campaigns'
+} from '@/lib/campaigns/campaigns'
 
 export const revalidate = 0
 

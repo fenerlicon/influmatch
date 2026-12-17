@@ -13,7 +13,7 @@ describe('R2', () => {
   })
 
   it('yükleme adresi boyut ve türle imzalanır', async () => {
-    const { createR2UploadUrl } = await import('@/lib/r2')
+    const { createR2UploadUrl } = await import('@/lib/platform/r2')
     const url = new URL((await createR2UploadUrl(`chat/${ROOM}/${USER}/1_a.webp`, 'image/webp', 1234))!)
     expect(url.host).toBe('acc.r2.cloudflarestorage.com')
     expect(url.pathname).toBe(`/influmatch/chat/${ROOM}/${USER}/1_a.webp`)
@@ -23,14 +23,14 @@ describe('R2', () => {
   })
 
   it('güvensiz anahtar imzalanmaz', async () => {
-    const { createR2UploadUrl, createR2ViewUrl } = await import('@/lib/r2')
+    const { createR2UploadUrl, createR2ViewUrl } = await import('@/lib/platform/r2')
     expect(await createR2UploadUrl('../x', 'image/webp', 10)).toBeNull()
     expect(await createR2ViewUrl('a//b')).toBeNull()
     expect(await createR2UploadUrl('chat/a.webp', 'image/webp', 0)).toBeNull()
   })
 
   it('indirme adresi attachment başlığı taşır', async () => {
-    const { createR2ViewUrl } = await import('@/lib/r2')
+    const { createR2ViewUrl } = await import('@/lib/platform/r2')
     const url = new URL((await createR2ViewUrl('deliverables/x/y/1_a.mp4', { downloadName: 'a b.mp4' }))!)
     expect(url.searchParams.get('response-content-disposition')).toBe('attachment; filename="a_b.mp4"')
   })
@@ -38,7 +38,7 @@ describe('R2', () => {
 
 describe('sohbet görseli referansı', () => {
   it('r2 biçimi tanınır, oda ve gönderen çıkar', async () => {
-    const { parseChatImageUrl, chatAttachmentR2Key, chatR2KeyParts } = await import('@/lib/chat-image')
+    const { parseChatImageUrl, chatAttachmentR2Key, chatR2KeyParts } = await import('@/lib/messaging/chat-image')
     const ref = `r2://chat/${ROOM}/${USER}/1700000000_abc.webp`
     expect(parseChatImageUrl(`![image](${ref})`)).toBe(ref)
     expect(chatR2KeyParts(chatAttachmentR2Key(ref)!)).toEqual({ roomId: ROOM, senderId: USER })
@@ -47,7 +47,7 @@ describe('sohbet görseli referansı', () => {
   })
 
   it('tam boy dosya referansı', async () => {
-    const { parseChatImageUrl, chatAttachmentR2Key, chatAttachmentFullKey } = await import('@/lib/chat-image')
+    const { parseChatImageUrl, chatAttachmentR2Key, chatAttachmentFullKey } = await import('@/lib/messaging/chat-image')
     const ref = `r2://chat/${ROOM}/${USER}/1700000000_abc.webp?full=jpg`
     expect(parseChatImageUrl(`![image](${ref})`)).toBe(ref)
     expect(chatAttachmentR2Key(ref)).toBe(`chat/${ROOM}/${USER}/1700000000_abc.webp`)
@@ -59,7 +59,7 @@ describe('sohbet görseli referansı', () => {
 
 describe('teslimat dosyası referansı', () => {
   it('yalnızca beklenen biçim', async () => {
-    const { parseDeliverableFileRef, deliverableFileKind } = await import('@/lib/deliverable-files-shared')
+    const { parseDeliverableFileRef, deliverableFileKind } = await import('@/lib/collaborations/deliverable-files-shared')
     const ref = `r2://deliverables/${ROOM}/${USER}/1700000000_abc.mov`
     expect(parseDeliverableFileRef(ref)).toMatchObject({ collaborationId: ROOM, uploaderId: USER, extension: 'mov' })
     expect(deliverableFileKind(ref)).toBe('video')

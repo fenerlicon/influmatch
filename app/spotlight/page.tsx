@@ -1,12 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import LandingHeader from '@/components/landing/LandingHeader'
-import LandingFooter from '@/components/landing/LandingFooter'
-import PricingCard from '@/components/spotlight/PricingCard'
-import { Eyebrow, Segmented } from '@/components/ui'
-import { planFeatures, planPrice, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight-plans'
+import Link from 'next/link'
+import { ArrowRight, Check } from 'lucide-react'
+import ProductStageHeader from '@/components/landing/ProductStageHeader'
+import PremiumFooter from '@/components/landing/PremiumFooter'
+import { planFeatures, planPrice, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight/spotlight-plans'
+import '@/components/landing/landing.css'
+
+// Herkese açık Spotlight sayfası (2026-12-17): ana sayfa ile aynı premium dil (components/landing/landing.css, .spl).
+// Fiyat ve maddeler lib/spotlight/spotlight-plans.ts'ten (kullanıcı kararı 2026-10-15; fiyatlar KDV hariç, 2026-12-07).
+// Fiyat rakamları Geist ile (Instrument Serif'te ₺ yok, rakamlar serif'te zayıf okunuyordu).
 
 type Role = 'brand' | 'influencer'
 
@@ -15,67 +19,90 @@ const PLANS: Record<Role, [SpotlightPlanCode, SpotlightPlanCode]> = {
   brand: ['mbasic', 'mpro'],
 }
 
+const INTRO: Record<Role, string> = {
+  influencer: 'Keşifte üst sıralarda listelen, profilini kimin gördüğünü takip et, uygun ilanlardan anında haberin olsun.',
+  brand: 'Bütün profilleri gör, akıllı eşleştirme önerileri ve uyum skorlarıyla doğru içerik üreticisini daha hızlı bul.',
+}
+
 export default function PublicSpotlightPage() {
-  const router = useRouter()
-  const [activeTab, setActiveTab] = useState<Role>('influencer')
-  const [billingInterval, setBillingInterval] = useState<BillingInterval>('mo')
-  const [basicPlan, proPlan] = PLANS[activeTab]
-  const signup = () => router.push(`/signup?role=${activeTab}`)
+  const [role, setRole] = useState<Role>('influencer')
+  const [interval, setInterval] = useState<BillingInterval>('mo')
+  const [basic, pro] = PLANS[role]
 
   return (
-    <div className="min-h-screen bg-background text-ink">
-      <LandingHeader />
-      <main className="mx-auto max-w-[1000px] px-4 py-10 sm:px-6 md:py-14">
-        <Eyebrow className="text-gold">Spotlight</Eyebrow>
-        <h1 className="mb-2 mt-3 font-display text-[36px] font-normal leading-[1.1] md:text-[44px]">Öne çıkmak isteyenler için</h1>
-        <p className="mb-6 max-w-2xl text-ink-muted">
-          Influencerlar keşifte üst sıralarda listelenir ve profillerini kimin gördüğünü takip eder; markalar akıllı eşleştirme önerilerini
-          ve uyum skorlarını görür. Temel kullanım ücretsizdir.
-        </p>
+    <div className="lp">
+      <ProductStageHeader current="spotlight" />
+      <main>
+        <section className="sp-hero" style={{ paddingBottom: 0 }}>
+          <div className="wrap">
+            <span className="eyebrow gold">Spotlight</span>
+            <h1>
+              Öne çıkmak <em>isteyenler</em> için.
+            </h1>
+            <div className="under">
+              <p className="lede">{INTRO[role]}</p>
+              <div className="cta">
+                <small>Kayıt ve temel kullanım ücretsiz. Spotlight isteğe bağlı, ücretli bir görünürlük paketidir.</small>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Segmented
-            label="Paket türü"
-            value={activeTab}
-            onSelect={(v) => setActiveTab(v as Role)}
-            items={[
-              { value: 'influencer', label: 'Influencerlar için' },
-              { value: 'brand', label: 'Markalar için' },
-            ]}
-          />
-          <Segmented
-            label="Ödeme dönemi"
-            value={billingInterval}
-            onSelect={(v) => setBillingInterval(v as BillingInterval)}
-            items={[
-              { value: 'mo', label: 'Aylık' },
-              { value: 'yr', label: 'Yıllık' },
-            ]}
-          />
-        </div>
+        <section className="spl">
+          <div className="wrap">
+            <div className="spl-controls">
+              <div className="spl-seg" role="radiogroup" aria-label="Paket türü">
+                {(['influencer', 'brand'] as Role[]).map((r) => (
+                  <button key={r} type="button" role="radio" aria-checked={role === r} className={role === r ? 'on' : ''} onClick={() => setRole(r)}>
+                    {r === 'influencer' ? 'Influencer ve UGC' : 'Markalar'}
+                  </button>
+                ))}
+              </div>
+              <div className="spl-seg" role="radiogroup" aria-label="Ödeme dönemi">
+                {(['mo', 'yr'] as BillingInterval[]).map((i) => (
+                  <button key={i} type="button" role="radio" aria-checked={interval === i} className={interval === i ? 'on' : ''} onClick={() => setInterval(i)}>
+                    {i === 'mo' ? 'Aylık' : 'Yıllık'}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <PricingCard
-            title="Spotlight Basic"
-            price={planPrice(basicPlan, billingInterval).price}
-            interval={billingInterval}
-            features={planFeatures(basicPlan)}
-            buttonText="Ücretsiz kayıt ol"
-            onSelect={signup}
-          />
-          <PricingCard
-            title="Spotlight Pro"
-            price={planPrice(proPlan, billingInterval).price}
-            interval={billingInterval}
-            features={planFeatures(proPlan)}
-            recommended
-            buttonText="Ücretsiz kayıt ol"
-            onSelect={signup}
-          />
-        </div>
-        <p className="mt-4 text-[12.5px] text-ink-faint">Yıllık ödemede iki ay ücretsiz. Paket satın alma yakında açılıyor; kayıt ve temel kullanım ücretsiz.</p>
+            <div className="spl-plans">
+              {[
+                { code: basic, name: 'Basic', pro: false },
+                { code: pro, name: 'Pro', pro: true },
+              ].map((p) => (
+                <article key={p.code} className={p.pro ? 'spl-plan pro' : 'spl-plan'}>
+                  <div className="spl-head">
+                    <h2>
+                      Spotlight <em>{p.name}</em>
+                    </h2>
+                    {p.pro && <span className="spl-tag">Önerilen</span>}
+                  </div>
+                  <p className="spl-price">
+                    <b>{planPrice(p.code, interval).price}</b>
+                    <span>/ {interval === 'mo' ? 'ay' : 'yıl'} · KDV hariç</span>
+                  </p>
+                  <ul>
+                    {planFeatures(p.code).map((f) => (
+                      <li key={f.text} className={f.highlight ? 'hi' : ''}>
+                        <Check aria-hidden />
+                        {f.text}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className={p.pro ? 'btn btn-primary' : 'btn btn-ghost'} href={`/signup?role=${role}`}>
+                    Ücretsiz kayıt ol
+                    {p.pro && <ArrowRight aria-hidden />}
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <p className="spl-note">Yıllık ödemede iki ay ücretsiz. Paket satın alma yakında açılıyor; kayıt ve temel kullanım ücretsiz.</p>
+          </div>
+        </section>
       </main>
-      <LandingFooter />
+      <PremiumFooter />
     </div>
   )
 }

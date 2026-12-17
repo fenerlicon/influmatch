@@ -7,8 +7,8 @@ import { toast } from 'sonner'
 import { Copy, Send, Trash2 } from 'lucide-react'
 import { Button, Field, Input, Modal, Notice, Select, Textarea } from '@/components/ui'
 import { createOffer, deleteOfferTemplate, getLastOfferDraft, listOfferTemplates, saveOfferTemplate } from '@/app/profile/actions'
-import { OFFER_CAMPAIGN_TYPES, OFFER_TEMPLATE_LIMIT } from '@/lib/offer-shared'
-import type { OfferDraft, OfferTemplate } from '@/lib/offer-templates'
+import { OFFER_CAMPAIGN_TYPES, OFFER_TEMPLATE_LIMIT } from '@/lib/offers/offer-shared'
+import type { OfferDraft, OfferTemplate } from '@/lib/offers/offer-templates'
 import { handleCommitmentError } from '@/components/trust/CommitmentDialog'
 
 interface OfferModalProps {

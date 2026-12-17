@@ -1,4 +1,4 @@
-import { BADGE_DISCLAIMER } from '@/lib/collaboration-trust-shared'
+import { BADGE_DISCLAIMER } from '@/lib/collaborations/collaboration-trust-shared'
 import BadgeProgressInfo from '@/components/badges/BadgeProgressInfo'
 import BadgeCatalog from '@/components/badges/BadgeCatalog'
 import { PageHeader } from '@/components/ui'

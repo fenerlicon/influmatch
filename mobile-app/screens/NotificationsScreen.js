@@ -8,7 +8,7 @@ import { routeForLink } from '../utils/notifications';
 import { timeAgo, dayGroup } from '../lib/format';
 import { Screen, StackHeader, Text, ListGroup, ListRow, IconBox, EmptyState, colors } from '../components/ui';
 
-// Bildirim türü → simge ve ton (lib/notify.ts: info | success | warning | system)
+// Bildirim türü → simge ve ton (lib/notifications/notify.ts: info | success | warning | system)
 const TYPE_STYLE = {
     success: { icon: CircleCheck, tone: 'success' },
     warning: { icon: AlertTriangle, tone: 'warning' },

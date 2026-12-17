@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Lock } from 'lucide-react'
 import { buttonClasses } from '@/components/ui'
 import { setPortfolioItemHidden } from '@/app/actions/portfolio'
-import { engagementLabel, formatCount, formatPercent, METRIC_STATUS_LABELS, METRICS_SOURCE_NOTE } from '@/lib/post-metrics-shared'
+import { engagementLabel, formatCount, formatPercent, METRIC_STATUS_LABELS, METRICS_SOURCE_NOTE } from '@/lib/collaborations/post-metrics-shared'
 import {
   PORTFOLIO_DESCRIPTION,
   PORTFOLIO_EMPTY_OWNER,
@@ -15,13 +15,13 @@ import {
   PORTFOLIO_TITLE,
   type PortfolioItem,
   type PortfolioView,
-} from '@/lib/portfolio-results-shared'
+} from '@/lib/collaborations/portfolio-results-shared'
 
 const formatDate = (value: string | null | undefined) =>
   value ? new Date(value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'
 
 /**
- * Profildeki "Sonuçlar" (portföyde iş birliği sonuçları, 4.3-S7). Veri sunucuda hazırlanır (lib/portfolio-results.ts):
+ * Profildeki "Sonuçlar" (portföyde iş birliği sonuçları, 4.3-S7). Veri sunucuda hazırlanır (lib/collaborations/portfolio-results.ts):
  * başkalarına yalnızca Influencer Pro profilinde ve gizlenmemiş kayıtlar; sahibine hepsi + gizle / göster.
  */
 export default function PortfolioResults({ view }: { view: PortfolioView }) {

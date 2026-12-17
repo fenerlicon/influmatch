@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from '@/utils/supabase/server'
 import SettingsTabs from '@/components/settings/SettingsTabs'
 import BillingSettings from '@/components/settings/BillingSettings'
 import BrandPortfolioSetting from '@/components/settings/BrandPortfolioSetting'
-import { getBrandPortfolioSettingAs } from '@/lib/portfolio-results'
+import { getBrandPortfolioSettingAs } from '@/lib/collaborations/portfolio-results'
 
 export default async function BrandSettingsPage({ searchParams }: { searchParams: { bolum?: string; kart?: string } }) {
   const supabase = createSupabaseServerClient()

@@ -1,12 +1,12 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { dataExportFileName, exportUserData } from '@/lib/data-export'
+import { dataExportFileName, exportUserData } from '@/lib/account/data-export'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
 
 /**
- * "Verilerimi indir" (mobil, Bearer). Web /api/account/export ile aynı kod ve hız sınırı (lib/data-export.ts).
+ * "Verilerimi indir" (mobil, Bearer). Web /api/account/export ile aynı kod ve hız sınırı (lib/account/data-export.ts).
  * Yanıt: { fileName, data } — uygulama paylaşım penceresiyle kaydettirir.
  */
 export async function POST(request: Request) {

@@ -1,12 +1,12 @@
 // Ödeme ve abonelik kurallarının saf (veritabanı / ağ kullanmayan) kısmı. Sunucu kodu, admin ekranı ve testler ortak kullanır.
-// Fiyatlar lib/spotlight-plans.ts'ten gelir (iş kararı; değiştirmeden önce kullanıcıya sorulur).
+// Fiyatlar lib/spotlight/spotlight-plans.ts'ten gelir (iş kararı; değiştirmeden önce kullanıcıya sorulur).
 // İndirim kuralları (2026-10-15 / 2026-10-18 kararları, docs/ROADMAP.md):
 //  - 0₺ döneminde Spotlight Pro kullananlara satış başlayınca **ilk ay %50** (yalnızca aylık planda, ilk ücretli abonelikte, bir kez).
 //  - Görev ödülü indirim kodu (`IM-XXXXXXXX`, task_rewards): tek kullanımlık, kişiye özel.
 //  - İkisi birleşmez, büyük olan geçer. Kod "2. aydan itibaren ya da yıllık planda" kullanılır: aylıkta ilk ay %50 geçerse
 //    kod saklanır, sonraki bir yenilemeye (aktif abonelikte "Kodu kullan") ya da yıllık plana uygulanır.
 
-import { SPOTLIGHT_PLAN_AMOUNTS, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight-plans'
+import { SPOTLIGHT_PLAN_AMOUNTS, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight/spotlight-plans'
 
 export type { BillingInterval, SpotlightPlanCode }
 

@@ -2,7 +2,7 @@
 import { getInstagramAuthUrl } from '@/utils/meta-service'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { NextResponse } from 'next/server'
-import { createOAuthState } from '@/lib/oauth-state'
+import { createOAuthState } from '@/lib/account/oauth-state'
 
 /**
  * Initiates the Meta/Instagram OAuth login flow

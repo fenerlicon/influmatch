@@ -7,8 +7,8 @@ import { FileDown, Paperclip, Scale } from 'lucide-react'
 import { Button, Card, CardBody, Chip, EmptyState, Field, Modal, PageHeader, Tabs, Textarea, type ChipTone } from '@/components/ui'
 import { RejectReasonFields, isReasonReady, type RejectReasonValue } from '@/components/admin/RejectReasonDialog'
 import { decideDispute, getDisputeProof, getRecordLink } from '@/app/admin/disputes/actions'
-import type { AdminDisputeDecision, AdminDisputeView } from '@/lib/collaboration-disputes'
-import type { DisputeStatus } from '@/lib/collaboration-trust-shared'
+import type { AdminDisputeDecision, AdminDisputeView } from '@/lib/collaborations/collaboration-disputes'
+import type { DisputeStatus } from '@/lib/collaborations/collaboration-trust-shared'
 
 const TONE: Record<DisputeStatus, ChipTone> = {
   open: 'warning',

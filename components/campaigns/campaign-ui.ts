@@ -1,5 +1,5 @@
 import type { ChipTone } from '@/components/ui'
-import type { CampaignOfferStatus, CampaignStatus } from '@/lib/campaigns-shared'
+import type { CampaignOfferStatus, CampaignStatus } from '@/lib/campaigns/campaigns-shared'
 
 // Kampanya ekranlarının ortak görsel eşlemeleri (3.19).
 

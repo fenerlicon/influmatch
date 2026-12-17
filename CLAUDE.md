@@ -2,7 +2,10 @@
 
 Bu dosya Claude Code tarafından her oturumda otomatik okunur. Proje sahibinin verdiği kararlar ve
 çalışma kuralları burada; güncel durum, geçmiş ve açık işler `docs/HANDOFF.md`'de; numaralı sorun
-listesinin tamamı `docs/SYSTEM_MAP.md`'de. **İşe başlamadan önce üçünü de oku.** Aynı soruları
+listesinin tamamı `docs/SYSTEM_MAP.md`'de. **İşe başlamadan önce üçünü de oku.**
+
+**Devam notu (2026-12-17, kullanıcı isteği):** her oturum — yerel, bulut, hangi hesap olursa — işe `docs/DEVAM_NOTU.md`'yi okuyarak
+başlar ve bitirirken günceller (son durum, sıradakiler, günlük satırı). Notu değiştiren oturum küçük bir PR ile main'e birleştirir. Aynı soruları
 kullanıcıya tekrar sorma; karar burada yazıyorsa ona uy.
 
 **Paralel oturumlar (2026-10-14):** kullanıcı web paneli, admin, tanıtım sayfaları ve mobili aynı anda farklı Claude
@@ -15,6 +18,8 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
 - Influencer/UGC ↔ marka eşleştirme platformu. Web: Next.js 14.2.35 (app router, server actions), Tailwind,
   Vercel Hobby. Veri: Supabase (Postgres + RLS + kolon yetkileri, Auth, Storage, Realtime, pg_cron).
   Mobil: `mobile-app/` (Expo) — test aşamasında, web ile tam uyum hedefi (kural 3).
+- Kod yapısı (2026-12-17): `lib/` konu klasörlerine bölündü (`lib/README.md`); admin işlemleri `app/admin/_actions/*`, tek yetki kapısı
+  `lib/admin/access.ts`. Yeni dosya konu klasörüne konur.
 - Kullanıcı Türkçe yazar; yanıtlar Türkçe, sade ve kısa olmalı. Kod yorumları Türkçe (mevcut stil).
 - Supabase projesi: `aiftdpagcnwqzzemtkwt`. Vercel takımı `team_Htk8Xf8Vn8T348y3KswsfwHn`, proje
   `prj_cn5IhkAOOUtEDCxCumw9MMWjk5Dx` (influmatch). GitHub: `fenerlicon/influmatch`. Alan adı: influmatch.net.
@@ -26,7 +31,7 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
 
 1. **Vergi belgeleri ve kişisel veriler hiçbir dış yapay zekâya / üçüncü tarafa gönderilmez.** Özellikle Google
    Gemini ücretsiz katmanı yasak ("eğitim amacıyla veriyor ve dönütleri inceliyorlar"). Vergi levhası
-   yerelde doğrulanır (`lib/tax-verification.ts`); otomatik onay `TAX_AUTO_APPROVE` ile ve varsayılan **kapalı**.
+   yerelde doğrulanır (`lib/verification/tax-verification.ts`); otomatik onay `TAX_AUTO_APPROVE` ile ve varsayılan **kapalı**.
    Gemini 2026-10-10'da tamamen kaldırıldı (anahtar havuzunda yalnızca Apify var, 6.7-S1); geri ekleme.
 2. **Giriş yapmadan profiller görünmez.** `/profile/*` korumalı, site haritasında yok, robots engelliyor. Değiştirme.
 3. **Mobil (2026-10-09 kararı):** dondurma kalktı. Uygulama **test aşamasında** (mağazada değil, gerçek kullanıcı yok);
@@ -60,7 +65,7 @@ ve sıradaki iş orada. Bir işe başlamadan o tabloda kilitle, bitince güncell
      paket kimliği `net.influmatch.app` (iOS ve Android).
    - **2026-10-10 (2. tur):** OAuth (2.3-S2/S3/S4, 3.13 kod/OAuth ayrımı) mobil uygulamanın **mağaza yayınından sonra**
      açılır. 5 Yıldız rozeti de yayından sonra. Okundu bilgisi `room_reads` tablosunda (5.3-S2), mobil kritik yazımlar
-     web uçlarında, marka sektörü → influencer kategorisi eşlemesi `lib/category-map.ts` (3.5-S2), gönderisiz hesap
+     web uçlarında, marka sektörü → influencer kategorisi eşlemesi `lib/discovery/category-map.ts` (3.5-S2), gönderisiz hesap
      doğrulanmaz (3.13-N6), Gemini tamamen kaldırıldı (6.7-S1).
    - **Strateji ve takvim:** `docs/ROADMAP.md` (Aralık son hafta 0₺ kampanya, şirket 1 Ocak'ta, satış Ocak ortası–sonu,
      Akademi kararları, R2 "Drive", mağazaya önce bireysel hesapla çıkış). Kasım'ın ana işi Akademi + R2.

@@ -1,4 +1,4 @@
-// Spotlight paketleri: web lib/spotlight-plans.ts ile birebir aynı tutulmalı.
+// Spotlight paketleri: web lib/spotlight/spotlight-plans.ts ile birebir aynı tutulmalı.
 // Fiyatlar ve paket içerikleri iş kararıdır; değiştirmeden önce kullanıcıya sorulur.
 // Listede yalnızca sistemde gerçekten çalışan özellikler yer alır. Satın alma kapalı; planları admin açar.
 

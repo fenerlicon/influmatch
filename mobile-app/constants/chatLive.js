@@ -1,4 +1,4 @@
-// Sohbette "yazıyor…" ve "Görüldü"; web lib/chat-live-shared.ts ile aynı tutulmalı (web ↔ mobil aynı kanalı dinler).
+// Sohbette "yazıyor…" ve "Görüldü"; web lib/messaging/chat-live-shared.ts ile aynı tutulmalı (web ↔ mobil aynı kanalı dinler).
 
 export const CHAT_TYPING_EVENT = 'typing';
 export const CHAT_READ_EVENT = 'read';

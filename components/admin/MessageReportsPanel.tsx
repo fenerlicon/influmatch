@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Eye, CheckCircle, XCircle, Trash2, Flag, ImageIcon } from 'lucide-react'
 import { updateReportStatus, deleteMessage } from '@/app/admin/messages/actions'
 import { getAttachmentUrl } from '@/app/admin/attachments/actions'
-import { parseChatImageUrl } from '@/lib/chat-image'
+import { parseChatImageUrl } from '@/lib/messaging/chat-image'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import { Avatar, Button, Card, Chip, ConfirmDialog, EmptyState, Eyebrow, PageHeader, Tabs, type ChipTone } from '@/components/ui'
 

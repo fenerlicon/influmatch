@@ -1,5 +1,5 @@
 import { type DiscoverInfluencer } from '@/types/influencer'
-import { categoryMatchLevel, influencerCategoriesForBrand } from '@/lib/category-map'
+import { categoryMatchLevel, influencerCategoriesForBrand } from '@/lib/discovery/category-map'
 
 function parseMultiplier(str: string): number {
     if (!str) return 0
@@ -85,7 +85,7 @@ export function calculateMatchScore(influencer: DiscoverInfluencer, criteria: Ma
     let score = 0
     const stats = influencer.stats
 
-    // 1. Kategori uyumu (+40): marka sektörü influencer kategorilerine lib/category-map.ts ile eşlenir.
+    // 1. Kategori uyumu (+40): marka sektörü influencer kategorilerine lib/discovery/category-map.ts ile eşlenir.
     // Birincil kategori 40, ilgili kategori 25 puan. Hedef yoksa ya da sektör her kategoriyle çalışıyorsa 10.
     if (criteria.targetCategory && influencerCategoriesForBrand(criteria.targetCategory).length > 0) {
         const level = categoryMatchLevel(criteria.targetCategory, influencer.category)

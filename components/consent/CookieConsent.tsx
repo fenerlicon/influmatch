@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from '@supabase/auth-helpers-react'
 import { buttonClasses } from '@/components/ui'
-import { COOKIE_POLICY_VERSION, COOKIE_PREFERENCES_EVENT, decodeCookieChoice, encodeCookieChoice, type CookieChoice } from '@/lib/consent-shared'
+import { COOKIE_POLICY_VERSION, COOKIE_PREFERENCES_EVENT, decodeCookieChoice, encodeCookieChoice, type CookieChoice } from '@/lib/account/consent-shared'
 
 // Çerez tercihi (yalnızca web). Tercih birinci taraf çerezde 12 ay saklanır (değer: "all.<sürüm>" / "essential.<sürüm>").
 // Zorunlu olmayan araç şu an YOK: Vercel Speed Insights 2026-12-07'de kaldırıldı (avukat 3. tur: yurt dışı aktarım sözleşmesi

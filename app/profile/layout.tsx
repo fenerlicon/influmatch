@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import AppShell from '@/components/shell/AppShell'
-import { SHELL_USER_COLUMNS, buildShellUser } from '@/lib/shell-user'
+import { SHELL_USER_COLUMNS, buildShellUser } from '@/lib/account/shell-user'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 // Başkasının profili panel kabuğunun içinde açılır (kenar çubuğu kaybolmaz, docs/REDESIGN.md).

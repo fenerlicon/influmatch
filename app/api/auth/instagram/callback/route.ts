@@ -2,7 +2,7 @@
 import { getMetaTokens, getInstagramBusinessAccount, saveInstagramMetaAccount } from '@/utils/meta-service'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { NextResponse } from 'next/server'
-import { consumeOAuthState } from '@/lib/oauth-state'
+import { consumeOAuthState } from '@/lib/account/oauth-state'
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)

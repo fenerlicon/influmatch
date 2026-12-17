@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation'
 import BrandLockScreen from '@/components/dashboard/BrandLockScreen'
 import WorksView from '@/components/dashboard/WorksView'
-import { listCollaborationsFor } from '@/lib/collaborations'
-import { brandReliability } from '@/lib/collaboration-workspace'
-import { WORK_STAGES, countWorks, loadIncomingOffers, loadSentOffers, type WorkStage } from '@/lib/works'
+import { listCollaborationsFor } from '@/lib/collaborations/collaborations'
+import { brandReliability } from '@/lib/collaborations/collaboration-workspace'
+import { WORK_STAGES, countWorks, loadIncomingOffers, loadSentOffers, type WorkStage } from '@/lib/offers/works'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 export const revalidate = 0

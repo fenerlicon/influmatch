@@ -8,11 +8,11 @@ import { toast } from 'sonner'
 import { MessageSquare, Pencil, Send, Undo2, X } from 'lucide-react'
 import { dismissInfluencer } from '@/app/dashboard/brand/offers/dismiss/actions'
 import { editOffer, withdrawOffer } from '@/app/dashboard/brand/offers/actions'
-import type { BrandOfferItem } from '@/lib/works'
-import { countUnreadInRoom } from '@/lib/unread-messages'
-import { OFFER_CAMPAIGN_TYPES, OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offer-shared'
-import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref, type CollaborationStageRef } from '@/lib/collaboration-shared'
-import { COLLABORATION_TONES } from '@/lib/works'
+import type { BrandOfferItem } from '@/lib/offers/works'
+import { countUnreadInRoom } from '@/lib/messaging/unread-messages'
+import { OFFER_CAMPAIGN_TYPES, OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offers/offer-shared'
+import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref, type CollaborationStageRef } from '@/lib/collaborations/collaboration-shared'
+import { COLLABORATION_TONES } from '@/lib/offers/works'
 import { Avatar, Button, ButtonLink, Card, Chip, ConfirmDialog, EmptyState, Field, Input, ListRow, Modal, Select, Textarea, VerifiedTick, type ChipTone } from '@/components/ui'
 
 interface BrandOffersListProps {
@@ -122,7 +122,7 @@ export default function BrandOffersList({
   const [isDismissing, startDismissTransition] = useTransition()
   const [dismissTarget, setDismissTarget] = useState<string | null>(null)
 
-  // Bekleyen teklifi düzenleme / geri çekme (lib/offers.ts; süre yeniden başlamaz, kota iade edilmez).
+  // Bekleyen teklifi düzenleme / geri çekme (lib/offers/offers.ts; süre yeniden başlamaz, kota iade edilmez).
   const [isSaving, startSaveTransition] = useTransition()
   const [editing, setEditing] = useState<BrandOfferItem | null>(null)
   const [editForm, setEditForm] = useState<EditForm | null>(null)

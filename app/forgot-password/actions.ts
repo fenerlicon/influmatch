@@ -7,7 +7,7 @@ import {
   RESET_REQUEST_MAX_AGE,
   recoveryCookieOptions,
   requestBaseUrl,
-} from '@/lib/password-recovery'
+} from '@/lib/account/password-recovery'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 

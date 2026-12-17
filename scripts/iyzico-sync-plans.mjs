@@ -1,4 +1,4 @@
-// iyzico abonelik ürünleri ve fiyatlandırma planlarını lib/spotlight-plans.ts fiyatlarından oluşturur (docs/PAYMENTS.md).
+// iyzico abonelik ürünleri ve fiyatlandırma planlarını lib/spotlight/spotlight-plans.ts fiyatlarından oluşturur (docs/PAYMENTS.md).
 // Tekrar çalıştırmak güvenlidir: ürün ve plan ADA göre aranır, yoksa oluşturulur, varsa dokunulmaz. Hiçbir şey SİLMEZ.
 // iyzico plan fiyatı sonradan değiştirilemez; fiyatı farklı mevcut plan "UYUŞMAZLIK" olarak yazılır (çözüm: docs/PAYMENTS.md).
 //
@@ -39,10 +39,10 @@ const API_KEY = env('IYZICO_API_KEY')
 const SECRET_KEY = env('IYZICO_SECRET_KEY')
 const BASE_URL = env('IYZICO_BASE_URL', 'https://sandbox-api.iyzipay.com').replace(/\/+$/, '')
 
-// Fiyatlar tek kaynaktan: lib/spotlight-plans.ts içindeki SPOTLIGHT_PLAN_AMOUNTS.
+// Fiyatlar tek kaynaktan: lib/spotlight/spotlight-plans.ts içindeki SPOTLIGHT_PLAN_AMOUNTS.
 function readAmounts() {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-  const src = readFileSync(join(root, 'lib', 'spotlight-plans.ts'), 'utf8')
+  const src = readFileSync(join(root, 'lib', 'spotlight', 'spotlight-plans.ts'), 'utf8')
   const block = /SPOTLIGHT_PLAN_AMOUNTS[^=]*=\s*\{([\s\S]*?)\n\}/.exec(src)
   if (!block) throw new Error('SPOTLIGHT_PLAN_AMOUNTS bulunamadı.')
   const out = {}

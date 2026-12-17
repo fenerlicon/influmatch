@@ -1,12 +1,12 @@
 import { redirect } from 'next/navigation'
 import { getBrandApplicationsAdmin } from './actions'
 import BrandAdverts from '@/components/adverts/BrandAdverts'
-import { parseAnswers, type AdvertApplication, type AdvertProject } from '@/lib/adverts-shared'
+import { parseAnswers, type AdvertApplication, type AdvertProject } from '@/lib/adverts/adverts-shared'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { getAdvertOwnerCards } from '@/lib/profile-reads'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { collaborationStagesBySource } from '@/lib/collaborations'
-import { getBrandLimitContext } from '@/lib/brand-limits'
+import { getAdvertOwnerCards } from '@/lib/profile/profile-reads'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { collaborationStagesBySource } from '@/lib/collaborations/collaborations'
+import { getBrandLimitContext } from '@/lib/discovery/brand-limits'
 
 export const revalidate = 0
 export const dynamic = 'force-dynamic'

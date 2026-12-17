@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import * as web from '@/lib/chat-live-shared'
+import * as web from '@/lib/messaging/chat-live-shared'
 import * as mobile from '@/mobile-app/constants/chatLive.js'
-import { adminNoticeLink, cleanRemovalReason, isAdminNoticeLink } from '@/lib/admin-notices-shared'
+import { adminNoticeLink, cleanRemovalReason, isAdminNoticeLink } from '@/lib/moderation/admin-notices-shared'
 
 describe('sohbet canlı durumu', () => {
   it('kanal adı iki kişi için sıradan bağımsız', () => {

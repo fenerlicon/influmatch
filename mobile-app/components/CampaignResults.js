@@ -6,7 +6,7 @@ import { COST_NOTE, METRICS_SOURCE_NOTE, engagementLabel, formatCount, formatMon
 
 /**
  * Kampanya sonuçları (3.20): toplamlar + profil satırları; web kampanya panosundaki "Sonuçlar" ile aynı sayılar
- * (sunucuda lib/post-metrics.ts buildCampaignResults). Yalnızca ölçülen sayılar; kıyas yok.
+ * (sunucuda lib/collaborations/post-metrics.ts buildCampaignResults). Yalnızca ölçülen sayılar; kıyas yok.
  */
 export default function CampaignResults({ results }) {
     if (!results) return null;

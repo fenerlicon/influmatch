@@ -1,5 +1,5 @@
 export type PlatformType = 'instagram' | 'tiktok' | 'youtube' | 'kick'
-import type { Availability } from '@/lib/availability-shared'
+import type { Availability } from '@/lib/profile/availability-shared'
 
 export interface DiscoverInfluencer {
     id: string
@@ -33,6 +33,6 @@ export interface DiscoverInfluencer {
     availability?: Availability | null
     matchScore?: number
     matchReasons?: string[]
-    /** Liyakat puanı; yalnızca 0₺ döneminde dolu (lib/merit-ranking.ts). Doluysa ızgara Spotlight önceliği uygulamaz. */
+    /** Liyakat puanı; yalnızca 0₺ döneminde dolu (lib/discovery/merit-ranking.ts). Doluysa ızgara Spotlight önceliği uygulamaz. */
     merit_score?: number
 }

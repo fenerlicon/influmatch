@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { campaignFeaturesFor, listCampaignsAs, saveCampaignAs } from '@/lib/campaigns'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { campaignFeaturesFor, listCampaignsAs, saveCampaignAs } from '@/lib/campaigns/campaigns'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   return mobileJson({ campaigns: result.campaigns, features: await campaignFeaturesFor(ctx.user.id) })
 }
 
-/** Kampanya oluşturur. Gövde: lib/campaigns-shared.ts CampaignInput (name, goal, ..., defaultDeliverables). */
+/** Kampanya oluşturur. Gövde: lib/campaigns/campaigns-shared.ts CampaignInput (name, goal, ..., defaultDeliverables). */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
   if (!ctx) return mobileJson({ error: 'Oturum gerekli.' }, 401)

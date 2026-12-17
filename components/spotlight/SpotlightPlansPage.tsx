@@ -9,7 +9,7 @@ import SpotlightFeatureList, { type SpotlightFeature } from '@/components/spotli
 import { ConfirmDialog, Notice, PageHeader, Segmented } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
 import { checkSpotlightStatus, cancelSpotlightPlan } from '@/app/actions/spotlight'
-import { planFeatures, planPrice, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight-plans'
+import { planFeatures, planPrice, type BillingInterval, type SpotlightPlanCode } from '@/lib/spotlight/spotlight-plans'
 import type { PurchaseState } from '@/lib/payments/purchase-state'
 
 type Role = 'influencer' | 'brand'

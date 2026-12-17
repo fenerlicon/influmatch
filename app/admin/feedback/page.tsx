@@ -1,33 +1,13 @@
 import { redirect } from 'next/navigation'
 import FeedbackAdminPanel from '@/components/admin/FeedbackAdminPanel'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 
 export const revalidate = 0
 
 export default async function AdminFeedbackPage() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    redirect('/login')
-  }
-
-  // Check if user is admin
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    redirect('/dashboard')
-  }
+  await requireAdminPage('feedback')
 
   // Fetch feedback submissions with user details
   // Kullanıcı e-postaları istemci rollerine kapalı; admin ekranı service role ile okur.

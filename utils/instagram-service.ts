@@ -1,5 +1,5 @@
-import { runApifyActor } from '@/lib/apify'
-import { ApiRequestError, ApiServiceError } from '@/lib/api-keys'
+import { runApifyActor } from '@/lib/profile/apify'
+import { ApiRequestError, ApiServiceError } from '@/lib/platform/api-keys'
 
 // Interfaces for Internal Use (Normalized Data)
 export interface NormalizedInstagramData {

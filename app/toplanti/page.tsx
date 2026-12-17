@@ -4,8 +4,8 @@ import { notFound, redirect } from 'next/navigation'
 import ContentPlanBoard from '@/components/content-plan/ContentPlanBoard'
 import SignOutButton from '@/components/content-plan/SignOutButton'
 import { Notice } from '@/components/ui'
-import { CONTENT_PLAN_OWNER_ID, loadContentPlan } from '@/lib/content-plan'
-import { dashboardHomeFor, getViewer } from '@/lib/viewer-role'
+import { CONTENT_PLAN_OWNER_ID, loadContentPlan } from '@/lib/content-plan/content-plan'
+import { dashboardHomeFor, getViewer } from '@/lib/account/viewer-role'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 export const revalidate = 0

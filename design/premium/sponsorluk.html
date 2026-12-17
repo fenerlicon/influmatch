@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influmatch Sponsorluk — Influmatch</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="demo.js" defer></script>
+<style>
+  /* /sponsorluk — editoryal düzen (seçilen ana sayfa yönüne göre başlık/çizgi ayrıntısı uyarlanır).
+     Form yok (ROADMAP: Şubat–Mart); çağrı info@influmatch.net'e e-posta. Fiyat, kâr payı, garanti yok. */
+  .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+
+  .crumb { border-bottom: 1px solid var(--line); }
+  .crumb .wrap { height: 44px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-faint); }
+  .crumb svg { width: 12px; height: 12px; }
+
+  .hero { padding: clamp(64px, 9vw, 128px) 0 clamp(56px, 8vw, 104px); }
+  .hero h1 { grid-column: 1 / 11; margin: 26px 0 0; font: 400 clamp(52px, 8vw, 120px)/0.98 var(--serif); letter-spacing: -0.025em; }
+  .hero .under { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: clamp(40px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line-strong); }
+  .hero .lede { grid-column: 1 / 7; margin: 0; font-size: 19px; color: var(--ink-muted); max-width: 560px; }
+  .hero .cta { grid-column: 8 / -1; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .hero .cta .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .cta small { font-size: 13px; color: var(--ink-faint); }
+
+  .sec { padding: clamp(80px, 10vw, 136px) 0; border-top: 1px solid var(--line); }
+  .label { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 10px; }
+  .label .n { font: italic 400 22px/1 var(--serif); color: var(--gold); }
+  .body { grid-column: 4 / -1; }
+  .sec h2 { margin: 0; font: 400 clamp(40px, 5.2vw, 72px)/1.02 var(--serif); letter-spacing: -0.02em; max-width: 15ch; }
+  .sec .intro { margin: 22px 0 0; font-size: 18px; color: var(--ink-muted); max-width: 580px; }
+
+  /* Hizmetler */
+  .services { display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; border-top: 1px solid var(--line-strong); }
+  .services article { padding: 36px 40px 0 0; }
+  .services article + article { border-left: 1px solid var(--line); padding: 36px 0 0 40px; }
+  .services .k { font: italic 400 18px/1 var(--serif); color: var(--gold); }
+  .services h3 { margin: 14px 0 14px; font: 400 34px/1.06 var(--serif); }
+  .services p { margin: 0; color: var(--ink-muted); }
+  .services ul { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .services li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 12px; align-items: center; }
+  .services li svg { width: 16px; height: 16px; color: var(--ink-faint); flex: 0 0 16px; }
+
+  /* Kimler için */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 1px solid var(--line-strong); }
+  .who > div { padding: 32px 32px 0 0; }
+  .who > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+  .who svg { width: 22px; height: 22px; color: var(--champagne); }
+  .who h3 { margin: 20px 0 10px; font: 400 28px/1.1 var(--serif); }
+  .who p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  /* Süreç */
+  .steps { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--line-strong); counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 80px 1fr 1.4fr; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .steps .n { font: italic 400 20px/1 var(--serif); color: var(--ink-faint); }
+  .steps li:first-child .n { color: var(--gold); }
+  .steps h3 { margin: 0; font: 400 28px/1.1 var(--serif); }
+  .steps p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  /* Platformla farkı */
+  .cmp { width: 100%; margin-top: 56px; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { text-align: left; padding: 20px 24px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp thead th { border-bottom: 1px solid var(--line-strong); font: 400 26px/1.1 var(--serif); padding-bottom: 18px; }
+  .cmp thead th:first-child { width: 22%; }
+  .cmp tbody th { font-weight: 400; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-faint); padding-top: 23px; }
+  .cmp td { color: var(--ink-muted); }
+  .cmp td.us { color: var(--ink); }
+  .cmp thead th.us { color: var(--champagne); }
+
+  /* Kapanış: e-posta çağrısı */
+  .contact { padding: clamp(96px, 12vw, 168px) 0; border-top: 1px solid var(--line); }
+  .contact h2 { margin: 18px 0 0; font: 400 clamp(48px, 7.4vw, 108px)/0.98 var(--serif); letter-spacing: -0.025em; max-width: 13ch; }
+  .contact .row { display: flex; gap: 28px; align-items: center; margin-top: 44px; flex-wrap: wrap; }
+  .contact .mail { font: 400 24px/1 var(--serif); border-bottom: 1px solid var(--line-strong); padding-bottom: 6px; }
+  .contact .mail:hover { border-color: var(--champagne); }
+  .contact small { display: block; margin-top: 28px; font-size: 13px; color: var(--ink-faint); max-width: 560px; }
+
+  @media (max-width: 860px) {
+    .grid12 { display: block; }
+    .hero h1 { font-size: 50px; margin-top: 18px; }
+    .hero .under { display: block; padding-top: 22px; margin-top: 32px; }
+    .hero .lede { font-size: 17px; }
+    .hero .cta { margin-top: 26px; }
+    .hero .cta .row { width: 100%; }
+    .hero .cta .btn { flex: 1; justify-content: center; }
+    .label { flex-direction: row; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .sec h2 { font-size: 40px; }
+    .sec .intro { font-size: 16px; }
+    .services, .who { grid-template-columns: 1fr; margin-top: 40px; }
+    .services article, .services article + article, .who > div, .who > div + div { padding: 28px 0; border-left: 0; }
+    .services article + article, .who > div + div { border-top: 1px solid var(--line); }
+    .services h3 { font-size: 28px; }
+    .steps li { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+    .steps li p { grid-column: 2; }
+    .steps h3 { font-size: 24px; }
+    .cmp, .cmp thead, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+    .cmp thead { display: none; }
+    .cmp tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .cmp th, .cmp td { border: 0; padding: 4px 0; }
+    .cmp tbody th { padding: 0 0 8px; }
+    .cmp td::before { content: attr(data-k); display: block; font-size: 12px; color: var(--ink-faint); margin-top: 6px; }
+    .contact h2 { font-size: 48px; }
+    .contact .row { flex-direction: column; align-items: stretch; gap: 20px; }
+    .contact .row .btn { justify-content: center; }
+    .contact .mail { font-size: 20px; align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="yon-a-editoryal.html">INFLU<b>MATCH</b></a>
+    <nav aria-label="Ana menü">
+      <a href="yon-a-editoryal.html#platform">Platform</a>
+      <a class="on" href="#">Sponsorluk</a>
+      <a href="#">Spotlight</a>
+      <a href="#">S.S.S.</a>
+    </nav>
+    <div class="acts">
+      <a class="hide-sm muted" href="giris.html">Giriş yap</a>
+      <a class="btn btn-gold btn-sm hide-sm" href="mailto:info@influmatch.net?subject=Influmatch%20Sponsorluk%20g%C3%B6r%C3%BC%C5%9Fme%20talebi">Görüşme talep et</a>
+      <button class="menu-btn" data-menu aria-label="Menü"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="crumb"><div class="wrap"><a href="yon-a-editoryal.html">Influmatch</a><i data-lucide="chevron-right"></i><span>Sponsorluk</span></div></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid12">
+      <span class="eyebrow gold" style="grid-column:1/-1">Influmatch Sponsorluk</span>
+      <h1 class="pending" title="Başlık metni onay bekliyor">Sponsorluğu <em>baştan sona</em> biz yürütürüz.</h1>
+      <div class="under">
+        <p class="lede">Sponsor arayan YouTube programlarını, podcast'leri ve yayıncıları bütçeli markalarla buluşturuyor; UGC ve influencer
+          kampanyalarını markalar adına yönetiyoruz.</p>
+        <div class="cta">
+          <div class="row">
+            <a class="btn btn-gold" href="mailto:info@influmatch.net?subject=Influmatch%20Sponsorluk%20g%C3%B6r%C3%BC%C5%9Fme%20talebi">Görüşme talep et <i data-lucide="arrow-up-right"></i></a>
+            <a class="btn btn-line" href="#surec">Süreci gör</a>
+          </div>
+          <small>Görüşme talebi e-postayla alınır: info@influmatch.net</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid12">
+      <div class="label"><span class="n">I.</span><span class="eyebrow">Ne yapıyoruz</span></div>
+      <div class="body">
+        <h2>İki hizmet, <em>tek muhatap.</em></h2>
+        <p class="intro">Platformda marka ile içerik üreticisi kendi başına anlaşır. Influmatch Sponsorluk'ta ise süreci sizin adınıza biz yürütürüz.</p>
+        <div class="services">
+          <article>
+            <span class="k">a.</span>
+            <h3>Program ve yayın sponsorluğu</h3>
+            <p>Markanıza uygun bir YouTube programı, podcast ya da yayıncı; sponsorluk görüşmesinden yayına kadar.</p>
+            <ul>
+              <li><i data-lucide="mic"></i>YouTube programları ve podcast'ler</li>
+              <li><i data-lucide="radio"></i>Yayıncılar</li>
+              <li><i data-lucide="calendar-check"></i>Görüşme, anlaşma ve yayın takibi</li>
+            </ul>
+          </article>
+          <article>
+            <span class="k">b.</span>
+            <h3>Yönetilen UGC ve influencer kampanyası</h3>
+            <p>Brief'ten yayına kampanyanın tamamı: üretici seçimi, iletişim, içerik onayı ve yayın takibi.</p>
+            <ul>
+              <li><i data-lucide="users"></i>Doğrulanmış influencer ve UGC üreticileri</li>
+              <li><i data-lucide="clipboard-check"></i>İçerik onayı ve teslim takibi</li>
+              <li><i data-lucide="file-text"></i>Yayın linkleri ve kampanya özeti</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid12">
+      <div class="label"><span class="n">II.</span><span class="eyebrow">Kimler için</span></div>
+      <div class="body">
+        <h2>Markalar ve <em>sponsor arayan</em> programlar.</h2>
+        <div class="who">
+          <div><i data-lucide="building-2"></i><h3>Markalar</h3><p>Bir programa sponsor olmak ya da UGC ve influencer kampanyasını tek muhatapla yürütmek isteyen markalar.</p></div>
+          <div><i data-lucide="clapperboard"></i><h3>Programlar ve yayıncılar</h3><p>Reklam alanına uygun sponsor arayan YouTube programları, podcast'ler ve yayıncılar.</p></div>
+          <div><i data-lucide="sparkles"></i><h3>İçerik üreticileri</h3><p>Yönetilen kampanyalarda yer alan influencer ve UGC üreticilerinden ücret alınmaz.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="surec">
+    <div class="wrap grid12">
+      <div class="label"><span class="n">III.</span><span class="eyebrow">Süreç</span></div>
+      <div class="body">
+        <h2>Görüşmeden <em>yayına.</em></h2>
+        <ol class="steps pending" title="Süreç adımları onay bekliyor">
+          <li><span class="n">01</span><h3>Görüşme</h3><p>Hedefinizi, takviminizi ve beklentinizi dinleriz. Talep e-postayla gelir, görüşmeyi biz planlarız.</p></li>
+          <li><span class="n">02</span><h3>Eşleştirme</h3><p>Markaya uygun programları ya da programa uygun markaları belirler, size kısa bir liste sunarız.</p></li>
+          <li><span class="n">03</span><h3>Teklif ve sözleşme</h3><p>Kapsam, takvim ve bedel netleşir; ayrı bir hizmet sözleşmesi imzalanır.</p></li>
+          <li><span class="n">04</span><h3>Yürütme</h3><p>İletişim, içerik onayı ve yayın takvimi bizde. Her aşamada bilgilendiririz.</p></li>
+          <li><span class="n">05</span><h3>Kapanış</h3><p>Yayın linkleri ve kampanya özetiyle iş kapanır.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid12">
+      <div class="label"><span class="n">IV.</span><span class="eyebrow">Platformla farkı</span></div>
+      <div class="body">
+        <h2>Aynı güven, <em>farklı</em> yapı.</h2>
+        <table class="cmp pending" title="Karşılaştırma metni onay bekliyor">
+          <thead><tr><th></th><th>Platform</th><th class="us">Influmatch Sponsorluk</th></tr></thead>
+          <tbody>
+            <tr><th>Kim yürütür</th><td data-k="Platform">Marka ve içerik üreticisi, kendi başına</td><td class="us" data-k="Influmatch Sponsorluk">Influmatch</td></tr>
+            <tr><th>Ücret</th><td data-k="Platform">Kayıt ücretsiz; anlaşmalardan komisyon alınmaz. Spotlight isteğe bağlı.</td><td class="us" data-k="Influmatch Sponsorluk">Ücretli hizmet; kapsam ve bedel görüşmede belirlenir</td></tr>
+            <tr><th>Ödeme</th><td data-k="Platform">Taraflar arasında; platform üzerinden yapılmaz</td><td class="us" data-k="Influmatch Sponsorluk">Hizmet sözleşmesine göre</td></tr>
+            <tr><th>Sözleşme</th><td data-k="Platform">Kullanıcı Sözleşmesi</td><td class="us" data-k="Influmatch Sponsorluk">Ayrı hizmet sözleşmesi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <span class="eyebrow gold">Görüşme</span>
+      <h2>Projenizi <em>konuşalım.</em></h2>
+      <div class="row">
+        <a class="btn btn-gold" href="mailto:info@influmatch.net?subject=Influmatch%20Sponsorluk%20g%C3%B6r%C3%BC%C5%9Fme%20talebi">Görüşme talep et <i data-lucide="arrow-up-right"></i></a>
+        <a class="mail" href="mailto:info@influmatch.net">info@influmatch.net</a>
+      </div>
+      <small>E-postanıza markanızı ya da programınızı, hedefinizi ve düşündüğünüz takvimi yazmanız yeterli.</small>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="logo" href="yon-a-editoryal.html">INFLU<b>MATCH</b></a><p style="margin:14px 0 0;max-width:300px">Markalar, içerik üreticileri ve programlar için iş birliği platformu.</p></div>
+    <div><h4>Platform</h4><ul><li><a href="#">Keşfet</a></li><li><a href="#">Spotlight</a></li><li><a href="#">Rozetler</a></li></ul></div>
+    <div><h4>Sponsorluk</h4><ul><li><a href="#">Influmatch Sponsorluk</a></li><li><a href="mailto:info@influmatch.net">info@influmatch.net</a></li></ul></div>
+    <div><h4>Kurumsal</h4><ul><li><a href="#">Yasal</a></li><li><a href="#">Gizlilik</a></li><li><a href="#">Geri bildirim</a></li></ul></div>
+    <div class="legal"><span>© 2026 Influmatch</span><span>info@influmatch.net</span></div>
+  </div>
+</footer>
+
+<div class="demo-bar"><span>/sponsorluk</span><a href="index.html">Tüm ekranlar</a></div>
+</body>
+</html>

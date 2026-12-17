@@ -2,7 +2,7 @@
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { profileReader } from '@/lib/profile-reads'
+import { profileReader } from '@/lib/profile/profile-reads'
 
 export async function blockUser(blockedUserId: string) {
   const supabase = createSupabaseServerClient()

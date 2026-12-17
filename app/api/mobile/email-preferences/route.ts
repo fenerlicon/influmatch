@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getEmailPreferences, saveEmailPreferences } from '@/lib/email-preferences'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getEmailPreferences, saveEmailPreferences } from '@/lib/notifications/email-preferences'
 
 export const dynamic = 'force-dynamic'
 

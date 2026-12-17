@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Mail } from 'lucide-react'
 import { Button, Input, Notice } from '@/components/ui'
 import { confirmCorporateEmailCode, resendCorporateEmailCode, submitCorporateEmail } from '@/app/dashboard/brand/profile/corporate-email-actions'
-import { validateCorporateEmail } from '@/lib/corporate-email'
+import { validateCorporateEmail } from '@/lib/verification/corporate-email'
 
 interface CorporateEmailVerificationProps {
   initialEmail: string | null

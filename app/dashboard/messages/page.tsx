@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
 import Inbox from '@/components/messages/Inbox'
-import { conversationJobs } from '@/lib/conversation-jobs'
+import { conversationJobs } from '@/lib/messaging/conversation-jobs'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { getLastReadMap } from '@/lib/room-reads'
+import { getLastReadMap } from '@/lib/messaging/room-reads'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

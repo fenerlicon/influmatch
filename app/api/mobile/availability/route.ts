@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getOwnAvailability, setAvailabilityAs } from '@/lib/availability'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getOwnAvailability, setAvailabilityAs } from '@/lib/profile/availability'
 
 export const dynamic = 'force-dynamic'
 

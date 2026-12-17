@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { deleteSavedShippingAs, deletedShippingMessage } from '@/lib/collaboration-shipping'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { deleteSavedShippingAs, deletedShippingMessage } from '@/lib/collaborations/collaboration-shipping'
 
 export const dynamic = 'force-dynamic'
 

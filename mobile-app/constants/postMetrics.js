@@ -1,4 +1,4 @@
-// Sonuç raporu (3.20) sabitleri ve hesapları; web lib/post-metrics-shared.ts ile aynı tutulmalı.
+// Sonuç raporu (3.20) sabitleri ve hesapları; web lib/collaborations/post-metrics-shared.ts ile aynı tutulmalı.
 // Yalnızca ölçülen sayılar gösterilir: kıyas, "sektör ortalaması" ya da tahmin yok.
 
 export const MANUAL_REFRESH_HOURS = 6;

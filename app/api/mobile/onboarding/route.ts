@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache'
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { saveOnboarding } from '@/lib/onboarding'
-import { needsSignupConsent } from '@/lib/oauth-signup'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { saveOnboarding } from '@/lib/account/onboarding'
+import { needsSignupConsent } from '@/lib/account/oauth-signup'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +10,7 @@ const str = (value: unknown): string => (typeof value === 'string' ? value : '')
 const optStr = (value: unknown): string | null => (typeof value === 'string' && value.trim() ? value : null)
 
 /**
- * Mobil profil tamamlama. Web onboarding'le aynı doğrulama ve kayıt kodu (lib/onboarding.ts).
+ * Mobil profil tamamlama. Web onboarding'le aynı doğrulama ve kayıt kodu (lib/account/onboarding.ts).
  * Gövde: { role, fullName, username, city, bio, category, avatarUrl, creatorType,
  *          socialLinks: { instagram, tiktok, youtube, website },
  *          marka için: corporateEmail, taxId, taxOffice, taxOfficeCity,

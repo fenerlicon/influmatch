@@ -1,34 +1,16 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 import { revalidatePath } from 'next/cache'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 
 export async function updateReportStatus(
   reportId: string,
   status: 'pending' | 'reviewed' | 'resolved' | 'dismissed',
 ) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    return { error: 'Oturum açmanız gerekiyor.' }
-  }
-
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    return { error: 'Bu işlem için yetkiniz yok.' }
-  }
+  const auth = await requireAdminPermission('reports')
+  if ('error' in auth) return { error: auth.error }
+  const { user, supabaseAdmin } = auth
 
   const updateData: any = {
     status,
@@ -39,7 +21,7 @@ export async function updateReportStatus(
     updateData.reviewed_by = user.id
   }
 
-  const { error } = await supabase
+  const { error } = await supabaseAdmin
     .from('message_reports')
     .update(updateData)
     .eq('id', reportId)
@@ -60,29 +42,11 @@ const REMOVED_MESSAGE_TEXT = 'Bu mesaj platform kurallarına aykırı bulunduğu
  * messages tablosundaki koruma trigger'ları yalnızca istemci rollerini durdurur; service role ile yapılır.
  */
 export async function deleteMessage(messageId: string) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const auth = await requireAdminPermission('reports')
+  if ('error' in auth) return { error: auth.error }
+  const { user, supabaseAdmin } = auth
 
-  if (!user) {
-    return { error: 'Oturum açmanız gerekiyor.' }
-  }
-
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  if (adminProfile?.role !== 'admin') {
-    return { error: 'Bu işlem için yetkiniz yok.' }
-  }
-
-  const admin = createSupabaseAdminClient()
-  if (!admin) {
-    return { error: 'Sistem yapılandırma hatası: SUPABASE_SERVICE_ROLE_KEY eksik.' }
-  }
+  const admin = supabaseAdmin
 
   const { data: message, error: readError } = await admin
     .from('messages')

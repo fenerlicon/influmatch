@@ -1,7 +1,7 @@
 import AppealsPanel from '@/components/admin/AppealsPanel'
 import { Card, CardBody, Notice, PageHeader } from '@/components/ui'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { MODERATION_SUBJECT_TYPES, loadAdminAppeals, type AppealStatus, type ModerationSubjectType } from '@/lib/moderation'
+import { MODERATION_SUBJECT_TYPES, loadAdminAppeals, type AppealStatus, type ModerationSubjectType } from '@/lib/moderation/moderation'
 
 export const revalidate = 0
 

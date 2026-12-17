@@ -1,6 +1,6 @@
 'use client'
 
-import { TAX_UPLOAD_MASK_HINT, TAX_UPLOAD_NOTE } from '@/lib/tax-upload-notes'
+import { TAX_UPLOAD_MASK_HINT, TAX_UPLOAD_NOTE } from '@/lib/verification/tax-upload-notes'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
@@ -8,7 +8,7 @@ import { CheckCircle, Clock, Eye, FileUp, XCircle } from 'lucide-react'
 import { Button, Notice } from '@/components/ui'
 import { requestTaxUploadUrl, submitTaxCertificate, viewOwnTaxDocument } from '@/app/dashboard/brand/profile/tax-actions'
 import AppealBox from '@/components/appeals/AppealBox'
-import type { DecisionView } from '@/lib/moderation-shared'
+import type { DecisionView } from '@/lib/moderation/moderation-shared'
 
 export interface TaxVerificationSummary {
   id?: string

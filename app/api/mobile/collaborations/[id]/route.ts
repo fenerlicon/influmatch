@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getCollaborationWorkspace, parseWorkspaceInput, runWorkspaceAction } from '@/lib/collaboration-workspace'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getCollaborationWorkspace, parseWorkspaceInput, runWorkspaceAction } from '@/lib/collaborations/collaboration-workspace'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: { params: { id: string }
  * Takip alanı işlemi. Gövde: { action, agreement?, version?, deliverableId?, url?, note?, date? }
  * action: save_agreement | confirm_agreement | submit_draft | approve_draft | request_revision | publish_deliverable |
  *         mark_paid | unmark_paid | confirm_payment | unconfirm_payment | report_nonpayment
- * Yetki ortak kodda (lib/collaboration-workspace.ts): yalnızca kaydın tarafı, rolüne ve duruma uygun işlemi yapabilir.
+ * Yetki ortak kodda (lib/collaborations/collaboration-workspace.ts): yalnızca kaydın tarafı, rolüne ve duruma uygun işlemi yapabilir.
  */
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   const ctx = await getBearerContext(request)

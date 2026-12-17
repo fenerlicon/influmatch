@@ -1,7 +1,7 @@
 
 import { createSupabaseAdminClient } from './supabase/admin'
-import { runApifyActor } from '@/lib/apify'
-import { ApiServiceError } from '@/lib/api-keys'
+import { runApifyActor } from '@/lib/profile/apify'
+import { ApiServiceError } from '@/lib/platform/api-keys'
 
 /**
  * TikTok Service for handling OAuth and Data Fetching via TikTok for Developers (API v2)

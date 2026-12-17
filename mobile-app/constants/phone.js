@@ -1,4 +1,4 @@
-// Telefon numarası biçimi (web lib/phone-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts denetler).
+// Telefon numarası biçimi (web lib/account/phone-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts denetler).
 export const PHONE_REQUIRED_ERROR = 'Telefon numaranı gir.';
 export const PHONE_INVALID_ERROR = 'Geçerli bir telefon numarası gir (ör. 0532 123 45 67).';
 

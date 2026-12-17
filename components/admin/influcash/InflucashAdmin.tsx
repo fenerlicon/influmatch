@@ -21,8 +21,8 @@ import {
   type InflucashAudience,
   type InflucashRewardType,
   type InflucashRules,
-} from '@/lib/influcash-shared'
-import type { InflucashAdminData, InflucashCatalogItem } from '@/lib/influcash'
+} from '@/lib/influcash/influcash-shared'
+import type { InflucashAdminData, InflucashCatalogItem } from '@/lib/influcash/influcash'
 
 const fmt = (v: string) => new Date(v).toLocaleString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 

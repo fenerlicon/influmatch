@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { dailyInflucashAction } from '@/app/dashboard/influcash/actions'
-import { istanbulDay } from '@/lib/influcash-shared'
+import { istanbulDay } from '@/lib/influcash/influcash-shared'
 
 const KEY = 'im_influcash_daily'
 

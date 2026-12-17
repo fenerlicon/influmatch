@@ -7,9 +7,9 @@ import { toast } from 'sonner'
 import { FileText, MessageSquare } from 'lucide-react'
 import { cancelApplication } from '@/app/dashboard/influencer/advert/actions'
 import { Avatar, Button, ButtonLink, Card, Chip, ConfirmDialog, EmptyState, ListRow, VerifiedTick } from '@/components/ui'
-import { worksHref, COLLABORATION_TONES } from '@/lib/works'
-import { APPLICATION_STATUS, formatExpectation, relativeDay, type AdvertApplication } from '@/lib/adverts-shared'
-import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref } from '@/lib/collaboration-shared'
+import { worksHref, COLLABORATION_TONES } from '@/lib/offers/works'
+import { APPLICATION_STATUS, formatExpectation, relativeDay, type AdvertApplication } from '@/lib/adverts/adverts-shared'
+import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref } from '@/lib/collaborations/collaboration-shared'
 import ApplicationAnswers from './ApplicationAnswers'
 
 /** Influencer'ın başvuruları: durum, mesaj, bekleyen başvuruyu geri çekme. */

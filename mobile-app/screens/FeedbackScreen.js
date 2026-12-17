@@ -4,7 +4,7 @@ import { MessageSquare, Send } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { Screen, StackHeader, BottomBar, Text, Button, TextField, IconBox } from '../components/ui';
 
-// Uygulama geri bildirimi. Web ile aynı sunucu kodu (lib/feedback.ts): admin panelindeki geri bildirim listesine düşer.
+// Uygulama geri bildirimi. Web ile aynı sunucu kodu (lib/moderation/feedback.ts): admin panelindeki geri bildirim listesine düşer.
 export default function FeedbackScreen({ navigation }) {
     const [message, setMessage] = useState('');
     const [rating, setRating] = useState(5);

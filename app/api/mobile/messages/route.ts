@@ -1,7 +1,7 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { sendMessageAs } from '@/lib/messages'
-import { markRoomsRead } from '@/lib/room-reads'
-import { participantLastReadAs } from '@/lib/chat-reads'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { sendMessageAs } from '@/lib/messaging/messages'
+import { markRoomsRead } from '@/lib/messaging/room-reads'
+import { participantLastReadAs } from '@/lib/messaging/chat-reads'
 
 export const dynamic = 'force-dynamic'
 

@@ -36,11 +36,11 @@ export default function MyProfileScreen({ navigation, route }) {
     const [busy, setBusy] = useState(false);
     const [verifiedData, setVerifiedData] = useState(null);
 
-    // Fiyat kartı (yalnızca doğrulanmış markalar görür; kayıt /api/mobile/rate-card → lib/rate-card.ts)
+    // Fiyat kartı (yalnızca doğrulanmış markalar görür; kayıt /api/mobile/rate-card → lib/profile/rate-card.ts)
     const [ratePrices, setRatePrices] = useState(EMPTY_PRICES);
     const [rateNegotiable, setRateNegotiable] = useState(false);
     const [savingRate, setSavingRate] = useState(false);
-    // Portföy sonuçları (4.3-S7; /api/mobile/portfolio → lib/portfolio-results.ts): kendi sonuçları, gizle / göster.
+    // Portföy sonuçları (4.3-S7; /api/mobile/portfolio → lib/collaborations/portfolio-results.ts): kendi sonuçları, gizle / göster.
     const [portfolio, setPortfolio] = useState(null);
 
     // ── Fetch data ─────────────────────────────────────────────────────────────

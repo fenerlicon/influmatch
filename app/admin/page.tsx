@@ -1,11 +1,12 @@
 import { redirect } from 'next/navigation'
+import { requireAdminPage } from '@/lib/admin/access'
 import AdminPanel from '@/components/admin/AdminPanel'
 import type { AdminUser } from '@/components/admin/users/types'
 import { ButtonLink, Card, CardBody, Notice, PageHeader } from '@/components/ui'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { ADMIN_USER_SELECT } from '@/lib/user-columns'
-import { loadLatestTaxVerifications } from '@/lib/tax-verification'
-import { loadLastSeen } from '@/lib/presence'
+import { ADMIN_USER_SELECT } from '@/lib/account/user-columns'
+import { loadLatestTaxVerifications } from '@/lib/verification/tax-verification'
+import { loadLastSeen } from '@/lib/messaging/presence'
 
 export const revalidate = 0
 
@@ -17,9 +18,10 @@ const isRateLimit = (error: DbError) =>
   !!error.message?.includes('429') ||
   !!error.message?.toLowerCase().includes('too many requests')
 
-// Yetki: app/admin/layout.tsx (yalnızca DB rolü admin). Hassas kolonlar (e-posta, vergi no, admin notu)
+// Yetki: Kullanıcılar (lib/admin/access.ts). Hassas kolonlar (e-posta, vergi no, admin notu)
 // istemci rollerine kapalı; admin listesi service role ile okunur.
 export default async function AdminPage({ searchParams }: { searchParams?: { ara?: string } }) {
+  await requireAdminPage('users')
   let message = 'Bir hata oluştu'
 
   try {

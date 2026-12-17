@@ -1,7 +1,7 @@
 import InflucashAdmin from '@/components/admin/influcash/InflucashAdmin'
 import { Card, CardBody, Notice, PageHeader } from '@/components/ui'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { loadInflucashAdmin } from '@/lib/influcash'
+import { loadInflucashAdmin } from '@/lib/influcash/influcash'
 
 export const revalidate = 0
 

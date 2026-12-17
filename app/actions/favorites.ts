@@ -2,9 +2,9 @@
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { toggleFavoriteAs } from '@/lib/favorites'
+import { toggleFavoriteAs } from '@/lib/discovery/favorites'
 
-// Ortak kod: lib/favorites.ts (mobil /api/mobile/favorites ile aynı). Ücretsiz markada (bayrak açıkken) kilitli.
+// Ortak kod: lib/discovery/favorites.ts (mobil /api/mobile/favorites ile aynı). Ücretsiz markada (bayrak açıkken) kilitli.
 export async function toggleFavorite(influencerId: string) {
     const supabase = createSupabaseServerClient()
     const { data: { user } } = await supabase.auth.getUser()

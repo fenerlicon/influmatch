@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PROFILE_COMPLETION_DAYS, completionDeadline, hasSocialLink, missingForApproval } from '@/lib/incomplete-profiles-shared'
+import { PROFILE_COMPLETION_DAYS, completionDeadline, hasSocialLink, missingForApproval } from '@/lib/account/incomplete-profiles-shared'
 
 describe('eksik profil kuralı', () => {
   it('yalnızca e-postası onaylı, hiçbir şey yüklememiş hesap eksik sayılır', () => {

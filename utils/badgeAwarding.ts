@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { calculateProfileCompletion } from '@/utils/profileCompletion'
 import type { ProfileRecord } from '@/utils/profileCompletion'
-import { awardFounderBadgeIfEligible } from '@/lib/founder-badge'
+import { awardFounderBadgeIfEligible } from '@/lib/badges/founder-badge'
 
 /**
  * Award badges automatically based on user achievements
@@ -40,7 +40,7 @@ export async function awardBadgesForUser(userId: string) {
   const existingBadgeIds = existingBadges?.map((b) => b.badge_id) ?? []
 
   if (role === 'influencer') {
-    // 1. Mavi tik (verified-account) burada verilmez: lib/blue-tick.ts (syncBlueTick) kuralı uygular
+    // 1. Mavi tik (verified-account) burada verilmez: lib/badges/blue-tick.ts (syncBlueTick) kuralı uygular
     //    (Spotlight + doğrulanmış hesap + taze istatistik + takipçi + güven skoru); admin istisnası
     //    users.blue_tick_override ile.
     // No automatic logic here.
@@ -63,7 +63,7 @@ export async function awardBadgesForUser(userId: string) {
     // 3. Kurucu Üye rozeti artık rol bağımsız ve doğrulamaya bağlı (2026-10-26 kararı): aşağıda awardFounderBadgeIfEligible.
   } else if (role === 'brand') {
     // 1. Official Business Badge (sarı tik) burada verilmez: vergi onayı + doğrulanmış kurumsal
-    // e-posta kuralı lib/official-business.ts içindeki syncOfficialBusiness ile uygulanır.
+    // e-posta kuralı lib/badges/official-business.ts içindeki syncOfficialBusiness ile uygulanır.
 
     // 2. Showcase Brand Badge (Complete profile)
     const profileData: ProfileRecord = {

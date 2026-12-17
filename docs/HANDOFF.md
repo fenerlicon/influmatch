@@ -31,7 +31,7 @@
   ("Paralel oturumlar" tablosu + "Aşamalar"). Bu belgenin aşağıdaki kısmı yeni görünümden önceki işleri anlatır.
 
 - **Influencer istekleri (2026-11-24, `claude/inspiring-euler-de8z2n`):** (1) **Google ile giriş** web + mobil, bayrak kapalı (SYSTEM_MAP 1.4-N1;
-  kurulum `docs/SETUP.md` "Google ile giriş"; iOS mağazasında Apple ile giriş de gerekecek). (2) **Cloudflare R2** katmanı (`lib/r2.ts`): sohbet görselleri
+  kurulum `docs/SETUP.md` "Google ile giriş"; iOS mağazasında Apple ile giriş de gerekecek). (2) **Cloudflare R2** katmanı (`lib/platform/r2.ts`): sohbet görselleri
   (5.1-N1) ve teslimat video / görselleri + teslim kilidi (3.18-N4) R2'de; R2 ortam değişkenleri yoksa eski yol / yalnızca link. Kurulum `docs/SETUP.md`
   "Cloudflare R2" (kova, token, CORS). (3) **Revize en fazla 2** (3.18-N6); DB kısıtı `supabase/manual/2026-11-24_revize_siniri.sql` canlıda (2026-11-24).
   (4) Davet kodu alanı kayıtta zaten vardı (web + mobil); Google ile gelenlere onboarding'de soruluyor. Mobilde yeni paketler: `expo-web-browser`, `expo-linking`
@@ -59,12 +59,12 @@
 - **Influcash (2026-11-23, aynı dal; SYSTEM_MAP 16):** puan defteri + bakiye (çift ödül yok), kazanım kuralları (iş birliği, zamanında teslim / ödeme, günlük giriş + seri,
   görev, profil, doğrulama; admin düzenler), geri alım, katalog + tek işlemde harcama (Spotlight indirim kodu / günü, görev ödülü yolundan), web + admin + mobil ekranlar.
   **Bayrak KAPALI** (`influcash_enabled`), **ilk etapta açılmayacak (2026-11-24 kullanıcı kararı)**; **SQL canlıda değil:** `supabase/manual/2026-11-23_influcash.sql`. Puan paraya çevrilemez, devredilemez.
-- **İçerik planı (2026-11-01, `claude/toplanti-planner`):** `/toplanti` yalnızca Damla Dalay'ın hesabına açık (`CONTENT_PLAN_OWNER_ID`, `lib/content-plan.ts`; diğer hesaplar 404, admin takip ekranına gider):
+- **İçerik planı (2026-11-01, `claude/toplanti-planner`):** `/toplanti` yalnızca Damla Dalay'ın hesabına açık (`CONTENT_PLAN_OWNER_ID`, `lib/content-plan/content-plan.ts`; diğer hesaplar 404, admin takip ekranına gider):
   takvim, liste, seri + alt başlıklar, fikirler, video/açıklama metni, çekim ve paylaşım tarihi. Takip `/admin/icerik-plani`'de salt okunur (admin rolündeki her hesap görür, yeni yönetici hesabında ek iş yok).
   Tablolar `content_series`, `content_items` istemcilere kapalı, migration `20261101000010_content_plan.sql`.
 
 - **KVKK (2026-10-26, `claude/kvkk`, PR açılmadı):** teknik envanter ve avukata / sahibe listeler `docs/KVKK.md` (hukuki görüş değil; yasal metinlere
-  dokunulmadı). Yapılanlar: "Verilerimi indir" (web Ayarlar → Güvenlik → Verilerin, mobil Ayarlar → Verilerin; `lib/data-export.ts`, 10 dk sınır, başkasının verisi yok),
+  dokunulmadı). Yapılanlar: "Verilerimi indir" (web Ayarlar → Güvenlik → Verilerin, mobil Ayarlar → Verilerin; `lib/account/data-export.ts`, 10 dk sınır, başkasının verisi yok),
   hesap silmede dosya boşlukları (sohbet ekleri, destek / geri bildirim ekleri, ilan kapakları), **mobil uygulama içi hesap silme**, rıza kayıtları
   (`consent_records`: kayıt onayı sürümüyle, çerez tercihi, pazarlama izni), admin vergi levhası / ek görüntüleme günlüğü (`privacy_audit_log`), çerez bandında
   eşit düğmeler + "Çerez tercihleri" bağlantısı + sürüm. **SQL canlıda değil** (Supabase bağlantısı yetkisizdi): `supabase/manual/2026-10-26_kvkk.sql` sahibin çalıştırması
@@ -74,15 +74,15 @@
   "Markayla görüş", kota, Resend) uygulandı (#37–#40).
 - **Mobil (test aşaması, hedef web ile tam uyum):** 6 parça bitti ve birleşti (#41–#46):
   1. Teklifler + ortak mesaj ekranı (`/api/mobile/offers`, `/api/mobile/messages`).
-  2. İlanlar + başvurular (`/api/mobile/adverts`, `/api/mobile/applications`, `lib/adverts.ts`).
+  2. İlanlar + başvurular (`/api/mobile/adverts`, `/api/mobile/applications`, `lib/adverts/adverts.ts`).
   3. Doğrulama: influencer zorunlu sosyal doğrulama kapısı (`mobile-app/lib/routing.js`, `SocialVerifyGate`), marka kurumsal
-     kimlik + kurumsal e-posta + vergi levhası (`/api/mobile/brand-verification`, `lib/brand-verification.ts`). Expo paketleri SDK 54'e eşitlendi.
-  4. Push: her bildirim push olarak da gider (`lib/push.ts`, `/api/mobile/push-token`); metin e-postadaki sade metin.
+     kimlik + kurumsal e-posta + vergi levhası (`/api/mobile/brand-verification`, `lib/verification/brand-verification.ts`). Expo paketleri SDK 54'e eşitlendi.
+  4. Push: her bildirim push olarak da gider (`lib/notifications/push.ts`, `/api/mobile/push-token`); metin e-postadaki sade metin.
   5. Sahte AI asistan kaldırıldı, mobil şifre sıfırlama (`/api/mobile/forgot-password`, token_hash bağlantısı), içerik üretici türü.
   6. DB sıkılaştırma: `social_accounts.verification_code` istemcilere kapalı, "avatars insert" kaldırıldı.
 - **2026-10-10 kararlarıyla yapılanlar (`claude/remaining-decisions`):** okundu bilgisi `room_reads` tablosuna (5.3-S2, canlıda),
   mobilde profil/vitrin/destek/geri bildirim/bildirim okundu yazımları web uçlarına (`/api/mobile/{profile,showcase,support,feedback,notifications}`),
-  marka sektörü → influencer kategorisi eşlemesi (3.5-S2, `lib/category-map.ts`), Gemini tamamen kaldırıldı (6.7-S1),
+  marka sektörü → influencer kategorisi eşlemesi (3.5-S2, `lib/discovery/category-map.ts`), Gemini tamamen kaldırıldı (6.7-S1),
   gönderisiz Instagram/TikTok hesabı doğrulanmıyor (3.13-N6). Yeni bulgular: 10.3-S18…S23, 5.3-S3, 6.7-S2.
 - **Yol haritası özellik 1 (`claude/collab-phase1`):** tek iş birliği akışı + fiyat kartı (SYSTEM_MAP 3.14). Teklif/başvuru kabulünde
   `collaborations` kaydı; aşamalar anlaşıldı → içerik hazırlanıyor → yayın linki → tamamlandı/iptal; marka 7 gün yanıt vermezse saatlik görev
@@ -95,25 +95,25 @@
   "Son teklifimi kopyala" web teklif penceresinde ve mobil teklif formunda (`/api/mobile/offer-templates`). Influencer ilan kaydetme
   (`saved_adverts`) ve ilan alarmı (`advert_alerts`, en fazla 5) web ilanlar sayfasında "Kaydedilenler"/"Alarmlar", mobil İlanlar ekranında;
   eşleştirme saatlik görevde (`advert_alert_runs`). Tablolar canlıda (`20261010000010`), RLS rollback'li denemeyle doğrulandı.
-- **`claude/map-cleanup-cookies`:** mobil onboarding web sunucu koduna taşındı (`lib/onboarding.ts`, `/api/mobile/onboarding`, 10.3-S23);
+- **`claude/map-cleanup-cookies`:** mobil onboarding web sunucu koduna taşındı (`lib/account/onboarding.ts`, `/api/mobile/onboarding`, 10.3-S23);
   `moveApiKey` tek SQL fonksiyonu `move_api_key` (6.7-S2, canlıda); vergi levhası yalnızca imzalı yükleme adresiyle (3.10-S1);
   web kök layout'ta çerez banner'ı, Speed Insights yalnızca "Tümünü kabul et" sonrası (1.12-S2). **Banner metni avukat onayından geçmeli.**
 - **`claude/first-steps-checklist`:** "İlk adımlar" kartı (SYSTEM_MAP 3.16) web influencer/marka panelinde ve mobil iki ana sayfada;
-  durum `lib/first-steps.ts` (web sayfaları + `/api/mobile/first-steps`), "Gizle" web'de çerez, mobilde AsyncStorage. Şema değişikliği yok.
+  durum `lib/account/first-steps.ts` (web sayfaları + `/api/mobile/first-steps`), "Gizle" web'de çerez, mobilde AsyncStorage. Şema değişikliği yok.
 - **Yol haritası adım 3 (`claude/free-brand-limits`, SYSTEM_MAP 3.17):** ücretsiz marka sınırları + keşif çarkı **kapalı bayrakla**.
   Ayarlar `platform_settings` (yalnızca service role), admin `/admin/limits` (panelde "Marka Sınırları"): bayrak, çark 10 profil / 24 saat,
   ücretsiz teklif günde 3 / ayda 15, 1 aktif ilan; Basic günde 10 / ayda 60 teklif, 3 aktif ilan (2026-10-15 kararı, canlıda `20261015000010`), Pro sınırsız. Bayrak açılınca ücretsiz
-  marka keşifte (web + mobil) yalnızca çarktaki profilleri görür, profil sayfası çark/ilişki dışında kapalı; teklif ve ilan sınırları `lib/offers.ts`,
-  `lib/adverts.ts` ve DB tetikleyicileriyle. **Bayrak KAPALI; satış (POS) başlayınca admin açar.** 3.17-S2 (profil okuma daraltması) canlıda. Tablolar canlıda (`20261010000020`), rollback'li denemeyle doğrulandı.
+  marka keşifte (web + mobil) yalnızca çarktaki profilleri görür, profil sayfası çark/ilişki dışında kapalı; teklif ve ilan sınırları `lib/offers/offers.ts`,
+  `lib/adverts/adverts.ts` ve DB tetikleyicileriyle. **Bayrak KAPALI; satış (POS) başlayınca admin açar.** 3.17-S2 (profil okuma daraltması) canlıda. Tablolar canlıda (`20261010000020`), rollback'li denemeyle doğrulandı.
 - **`claude/free-brand-favorites` (SYSTEM_MAP 3.17-N5, 3.13-N5):** aynı bayrakla ücretsiz markada favori ve liste (Inflist) kilitli, yalnızca Spotlight
-  Basic/Pro. Ortak `lib/favorites.ts`; mobil favori yazımı `/api/mobile/favorites` ucuna taşındı. Kayıtlar silinmez, gizlenir; Spotlight ile geri gelir.
+  Basic/Pro. Ortak `lib/discovery/favorites.ts`; mobil favori yazımı `/api/mobile/favorites` ucuna taşındı. Kayıtlar silinmez, gizlenir; Spotlight ile geri gelir.
   DB yedeği `enforce_brand_favorites_lock` tetikleyicileri (`20261010000030`, canlıda, rollback'li denemeyle doğrulandı). Bayrak hâlâ KAPALI.
-- **3.17-S2 (PR #58, birleşti; daraltma canlıda):** başka kullanıcıların profil verisi yalnızca sunucudan (`lib/profile-reads.ts`, service role +
+- **3.17-S2 (PR #58, birleşti; daraltma canlıda):** başka kullanıcıların profil verisi yalnızca sunucudan (`lib/profile/profile-reads.ts`, service role +
   onay/çark kuralı); mobilde `/api/mobile/discover`, `/api/mobile/profiles/[id]`, `GET /api/mobile/adverts`, `/api/mobile/check-username`.
   İlişkili taraflar için `public.my_related_user_ids()` canlıda (`20261010000050`). `20261010000051` (iki ALTER POLICY) üretim READY olduktan sonra
   2026-10-10'da canlıya uygulandı, `pg_policies` ile doğrulandı.
 - **Yol haritası özellik 2 (`claude/collab-workspace`, SYSTEM_MAP 3.18):** iş birliği detay sayfası `/dashboard/collaborations/[id]` (web) ve mobil
-  `CollaborationDetail` ekranı (`/api/mobile/collaborations/[id]`), ortak kod `lib/collaboration-workspace.ts`. Anlaşma özeti (teslimatlar, ücret + nakit/barter,
+  `CollaborationDetail` ekranı (`/api/mobile/collaborations/[id]`), ortak kod `lib/collaborations/collaboration-workspace.ts`. Anlaşma özeti (teslimatlar, ücret + nakit/barter,
   teslim tarihleri, kullanım hakkı, revize sayısı; bir taraf yazar, diğeri onaylar, değişiklik onayları sıfırlar; hukuki metin yok), teslimat takibi (taslak linki,
   revize sayacı "X / Y", teslimat başına yayın linki; hepsi yayınlanınca iş birliği `published` → mevcut 7 gün kuralı), ödeme teyidi (marka "Ödeme yapıldı",
   influencer "Ödeme alındı"), tamamlanmadan 14 gün sonra "Ödeme alamadım" → `support_tickets` (Ödeme Sorunu / Acil, admin `/admin/support`) + markaya bildirim.
@@ -123,10 +123,10 @@
   çıktı, yerine Pro keşif filtreleri (4.3-S4); analiz seviyesi markada da gerçek plana göre — **"Kampanya ROI" artık yalnızca Marka Pro'da** (4.3-S5);
   benzer profiller sunucuda Spotlight ister (4.4-S2); hesap onayı/reddi bildirimi + e-posta (5.4-S3); yeni başvuru markaya e-posta (saatte en fazla bir, 5.4-S4);
   "Ödeme alamadım" bütün teslimatlar onaylandıktan 14 gün sonra da açılır (3.18-S5); keşifte şehir, takipçi ve etkileşim aralığı filtreleri, mobil Keşfet
-  web'e eşit (platform, üretici türü, sıralama, Pro filtreleri; sunucuda `lib/discover-filters.ts`, 3.2-N1). Karar bekleyen yeni bulgu: 4.3-S6
+  web'e eşit (platform, üretici türü, sıralama, Pro filtreleri; sunucuda `lib/discovery/discover-filters.ts`, 3.2-N1). Karar bekleyen yeni bulgu: 4.3-S6
   (influencer paketlerindeki uyum skoru / profil koçu düğmeleri "Çok yakında"; ROI metinlerinde kaynaksız iddialar).
 - **`claude/brand-fixes-a2` (2026-10-14):** marka bekleyen teklifini **geri çekebilir** (`withdrawn`, 3.6-N1) ve **düzenleyebilir** (`edited_at`, "düzenlendi"
-  etiketi, 3.6-N2); ortak kod `lib/offers.ts`, web İşler > teklif ayrıntısı, mobil İşler ekranı (`/api/mobile/offers/[id]`). Influencer'a site içi + push.
+  etiketi, 3.6-N2); ortak kod `lib/offers/offers.ts`, web İşler > teklif ayrıntısı, mobil İşler ekranı (`/api/mobile/offers/[id]`). Influencer'a site içi + push.
   Düzenleme 7 günlük süreyi uzatmaz, kotaya sayılmaz; geri çekilen teklif kotadan düşmez. Marka düzenledikten sonra eski ekranla gelen kabul reddedilir
   (`seenEditedAt`). DB yedeği (3.6-S7): istemci `offers`'ta yalnızca `status`'u, yalnızca alıcı influencer olarak `accepted`/`rejected` yapabilir.
   Mobil ilan formu web'e eşit (10.3-S31); `saveAdvertAs` soruları/listeleri doğruluyor, "Diğer" ödeme türü artık korunuyor (3.7-S7/S8).
@@ -143,12 +143,12 @@
   3.19-N8 "Kampanya sihirbazı ve toplu davet" satış başlarken (bayrak açıldığı anda) Marka Pro listesine eklenir (ROADMAP'te not); 3.19-N9 kampanya silme yok, yalnızca arşiv.
 - **`claude/withdraw-room-claims` (2026-10-14):** marka teklifini geri çekince "Markayla görüş" odası kapanır (3.6-S8): `rooms.closed_at/closed_reason`,
   "Marka teklifini geri çekti." sistem mesajı (`messages.is_system`), web + mobil sohbet salt okunur (banner, yazma alanı kapalı), web birleşik sohbette yeni
-  mesaj en son **açık** odaya gider. Kapanış `lib/room-close.ts` (service role); DB yedeği tetikleyicilerle (migration `20261014000050`, canlıda, rollback'li
+  mesaj en son **açık** odaya gider. Kapanış `lib/messaging/room-close.ts` (service role); DB yedeği tetikleyicilerle (migration `20261014000050`, canlıda, rollback'li
   denemeyle doğrulandı). Reddedilen teklifin odası bilerek açık kalır. Influencer Spotlight paketlerinden çalışmayan "Uyum skoru analizi" / "Profil koçu"
   çıktı, düğmeleri ve analiz modülleri kaldırıldı; "Kampanya ROI" yalnızca profilin kendi ölçümleri; web + mobilde kaynaksız iddialar temizlendi (4.3-S6).
   Karar bekleyen yeni bulgu: 4.3-S7 (Influencer Basic ile Pro listesi artık aynı).
 - **Yol haritası özellik 3'ün rapor kısmı (`claude/results-report`, SYSTEM_MAP 3.20; R2 gerekmedi):** yayın linki girilen her teslimat için gönderi ölçümü
-  (`lib/post-metrics.ts`): saatlik görevde Apify ile herkese açık beğeni / yorum / izlenme, yayından ~1, 7, 30 gün sonra, sonra durur; marka "Şimdi güncelle"
+  (`lib/collaborations/post-metrics.ts`): saatlik görevde Apify ile herkese açık beğeni / yorum / izlenme, yayından ~1, 7, 30 gün sonra, sonra durur; marka "Şimdi güncelle"
   ile teslimat başına 6 saatte bir. Gönderiye 3 kez ulaşılamazsa "ulaşılamıyor" ve durur. Story ve YouTube ölçülmüyor. İş birliği detayında (web + mobil) iki taraf
   son ölçümü, geçmişi ve etkileşimi (izlenmeye ya da yayın anındaki takipçiye göre, etikette yazar) görür. Kampanya panosunda "Sonuçlar" (toplamlar, profil satırları,
   nakit ücrete göre 1000 izlenme / etkileşim başı maliyet), yazdırılabilir rapor `/dashboard/brand/campaigns/[id]/report` (tarayıcıdan PDF), CSV ölçüm sütunları,
@@ -159,8 +159,8 @@
   teslimat türleri, yayın tarihi, son ölçümleri (sonuç raporuyla aynı etiketler). Başkalarına **yalnızca Influencer Pro** (onaylı + aktif Spotlight + `ipro`, sunucuda;
   bayrağa bağlı değil); sahibi her zaman görür (influencer Ayarlar, kendi profili, mobil Profil → Sonuçlar), Pro değilse fiyatsız kilit notu. Influencer kayıtları tek tek
   gizler; marka adı + gönderi bağlantısı yalnızca marka izin verirse (marka Ayarlar "İş birliği sonuçlarımda markamın adı görünsün", **varsayılan kapalı**), yoksa
-  "Bir marka" + sektör. Kod `lib/portfolio-results.ts`, mobil `/api/mobile/portfolio`. Influencer Pro listesine (web + mobil + SSS) "Portföyde iş birliği sonuçları"
-  eklendi. **Haftalık özet:** `lib/weekly-summary.ts` (veri + e-posta HTML/metin) ve admin `/admin/weekly-preview?user=`; **gönderim / cron yok, Resend ücretli plan
+  "Bir marka" + sektör. Kod `lib/collaborations/portfolio-results.ts`, mobil `/api/mobile/portfolio`. Influencer Pro listesine (web + mobil + SSS) "Portföyde iş birliği sonuçları"
+  eklendi. **Haftalık özet:** `lib/notifications/weekly-summary.ts` (veri + e-posta HTML/metin) ve admin `/admin/weekly-preview?user=`; **gönderim / cron yok, Resend ücretli plan
   bekleniyor** (o zamana kadar paket listesinde yok). Migration `20261014000090` (iki tablo, istemcilere tamamen kapalı) canlıda, rollback'li denemeyle doğrulandı.
   Canlıda tamamlanmış iş birliği olmadığından gerçek veriyle denenmedi (3.20-S6).
 - **`claude/open-collab` (2026-10-15, PR açılmadı):** teklif / başvuru listelerinde iş birliği aşaması + detay bağlantısı (web + mobil, 3.14-S1);
@@ -172,7 +172,7 @@
 - **`claude/open-adverts` (2026-10-15, PR açılmadı):** ilan özel soruları artık başvuruda yanıtlanıyor (3.7-S6; `advert_applications.answers`, doğrulama
   `validateAnswers`, marka listesinde web + mobil). İlan kategorisi `INFLUENCER_CATEGORIES` + "Genel" seçicisi (3.7-S5), alarmda kategori seçimi + anahtar kelime
   (3.15-S2), influencer ana sayfasında "Kategorine uygun ilanlar" (web + mobil). **Anlık ilan alarmı** Influencer Spotlight Basic/Pro (3.15-S1; yayın anında arka
-  planda, `lib/background.ts`), paket listelerine eklendi; ücretsiz hesap saatlik. Saatlik görev artık alıcı başına kayıt tutuyor, yarım kalan ilan sonraki saatte
+  planda, `lib/platform/background.ts`), paket listelerine eklendi; ücretsiz hesap saatlik. Saatlik görev artık alıcı başına kayıt tutuyor, yarım kalan ilan sonraki saatte
   tamamlanıyor, çift bildirim yok (3.15-S3, `advert_alert_deliveries`). Yeni bulgular düzeltildi: mobil marka başvuru listesi boştu (3.8-S6), marka başvuru metnini
   değiştirebiliyordu (3.8-S7, kolon yetkisi), mobil influencer ana sayfa ilanları boştu (10.3-S32). Migration `20261015000020` canlıda, rollback'li denemeyle doğrulandı.
 - **`claude/rejection-appeals` (2026-10-26, PR açılmadı; SYSTEM_MAP 6.10, 1.8-S5, 3.21-S3):** admin reddi (hesap onayı, vergi levhası, görev gönderimi) hazır neden +
@@ -180,7 +180,7 @@
   ilgili yerde görür, karar başına **bir** itiraz (metin + isteğe bağlı PDF/görsel, `appeal-files` kovası). Web: ret ekranı, marka vergi levhası kartı, Görevler;
   mobil: yeni `Rejected` ekranı (reddedilen hesap artık oturumu kapatılmadan buraya gider), İşletme doğrulama, Görevler (`/api/mobile/appeals`). Admin `/admin/appeals`
   (menüde açık itiraz sayısı): kabulde kayıt yeniden incelemeye alınır (hesap → Bekleyen, levha → İnceleme gerekli, görev → İncelemede), retle yanıt zorunlu.
-  Kod `lib/moderation.ts` + `lib/moderation-shared.ts`. **Tablolar canlıda yok** (bu oturumda Supabase bağlantısı izin vermedi): `supabase/manual/2026-10-26_ret_nedeni_itiraz.sql`
+  Kod `lib/moderation/moderation.ts` + `lib/moderation/moderation-shared.ts`. **Tablolar canlıda yok** (bu oturumda Supabase bağlantısı izin vermedi): `supabase/manual/2026-10-26_ret_nedeni_itiraz.sql`
   çalıştırılmalı; çalıştırılana kadar kod çökmez, itiraz gizli kalır. KVKK oturumu için: hesap silmede `appeal-files/{uid}/` dosyaları da silinmeli (6.10-S5).
 - **Canlı SQL (2026-11-24):** `supabase/manual/BEKLEYEN_HEPSI_2026-11-24.sql` sahip tarafından çalıştırıldı ve canlıda doğrulandı (iş birliği RPC, ret/itiraz, KVKK, Kurucu Üye, ödemeler — 12 admin Spotlight aktarıldı —, güvenli iş birliği). **Tek bekleyen:** `supabase/manual/2026-11-23_influcash.sql` (Influcash ertelendi). Eski not: `supabase/manual/2026-11-23_influcash.sql` (görev ve ödeme SQL'lerinden sonra), `supabase/manual/2026-11-23_guvenli_is_birligi.sql` (güvenli iş birliği; ret/itiraz ve KVKK SQL'lerinden sonra). `supabase/manual/2026-11-23_odeme.sql` (ödemeler ve abonelik, eklemeli, tekrar çalıştırılabilir; mevcut admin Spotlight üyeliklerini aktarır). `supabase/manual/2026-10-26_ret_nedeni_itiraz.sql` (ret kararı + itiraz tabloları ve kovası; eklemeli, tekrar çalıştırılabilir).
   `supabase/manual/2026-10-15_is_birligi_rpc.sql` (`reopen_collaboration`, `save_collaboration_agreement`; eklemeli,
@@ -191,12 +191,12 @@
   5.3-S3 eski metadata anahtarları ve 10.3-S21 eski kategori değerleri silindi/düzeltildi. İsteğe bağlı: 6.7-S1 gemini satırı hâlâ canlıda
   (`DELETE FROM public.api_keys WHERE provider = 'gemini';`). 2026-10-08/09 dosyalarının hepsi (`supabase/manual/`) kullanıcı tarafından çalıştırıldı.
 - **`claude/decisions-oct26` (2026-10-26 kararları, PR açılmadı):** **Kurucu Üye** rozeti (3.21-N3): 0₺ kampanyası başlamadan önce hesabı doğrulanan
-  her influencer / UGC / marka kalıcı rozet alır (`lib/founder-badge.ts`, kural `lib/founder-badge-shared.ts`); son tarih `platform_settings.founder_badge_cutoff`
+  her influencer / UGC / marka kalıcı rozet alır (`lib/badges/founder-badge.ts`, kural `lib/badges/founder-badge-shared.ts`); son tarih `platform_settings.founder_badge_cutoff`
   (null = belirlenmemiş), admin `/admin/tasks` kartı + "Şimdi dağıt"; onayda ve saatlik görevde verilir, geri alınmaz, bir kez site içi + push bildirimi.
   **Admin, kampanya başlangıç tarihini karta girmeli ve başlamadan hemen önce "Şimdi dağıt"a basmalı** (3.21-S2). İsteğe bağlı SQL
   `supabase/manual/2026-10-26_kurucu_uye.sql` (Supabase MCP bu oturumda izin vermedi; kod satırsız çalışır). Eski kuralla verilmiş, doğrulanmamış rozet
   sahipleri kararı 3.21-N4. **Mobil sohbette görsel gönderme** (3.22-N2): `expo-image-manipulator` ~14.0.8 eklendi (mobilde `npm install` gerekir),
-  `/api/mobile/messages/upload-url` (`lib/chat-upload.ts`), `sendMessageAs` görsel yolunu doğruluyor. Fiyat kartı bütün doğrulanmış markalara açık kalır
+  `/api/mobile/messages/upload-url` (`lib/messaging/chat-upload.ts`), `sendMessageAs` görsel yolunu doğruluyor. Fiyat kartı bütün doğrulanmış markalara açık kalır
   (3.14-N1, 3.17-S5 karar). **Frankfurt taşıması Kasım'da**, plan `docs/REGION_MOVE.md` (3.22-N3; storage kopyalama betiği `scripts/storage-copy.mjs`).
 - Kullanıcı liste bitince çok hesapla toplu test yapacak (web + mobil). Ara testler istemiyor.
 
@@ -223,7 +223,7 @@
 |---|---|
 | Vergi levhası | Markalar için otomatik vergi levhası doğrulayıcı ilk öncelikti. Uygulandı: VKN/TCKN checksum, levha yerelde ayrıştırılıyor, admin inceleme ekranı var. **Dış yapay zekâ yok** (Gemini ücretsiz katmanı veriyi eğitimde kullanıyor; reddedildi). Otomatik onay **kapalı** (`TAX_AUTO_APPROVE`). |
 | Influencer/UGC doğrulama | Kayıt aşamasında hesabı doğrulatmak (bio kodu) zorunlu. Uygulandı. |
-| Mavi tik | Yeni kural: Spotlight × performans × güven eşiği (`lib/blue-tick-rules.ts`). Saatlik görev yeniden değerlendiriyor. |
+| Mavi tik | Yeni kural: Spotlight × performans × güven eşiği (`lib/badges/blue-tick-rules.ts`). Saatlik görev yeniden değerlendiriyor. |
 | Çoklu API anahtarı | Apify (ve anahtar sağlığı için Gemini; Gemini 10 Ekim'de kaldırıldı) çoklu anahtar havuzu kuruldu. Biten anahtarın yerine otomatik olarak diğeri geçiyor. Takip ekranı `/admin/api-keys`. Her saat kontrol edilip sorun varsa admin'e özet e-posta gidiyor. |
 | Resend | Vercel'e eklendi. Günlük 100 / aylık 3000 e-posta sınırı "riskli" kategorisinde (8.4-S1). Durumu admin panelinde izleniyor. `EMAIL_FROM` gönderici adresidir (ör. `Influmatch <dogrulama@influmatch.net>`). Resend'de influmatch.net alan adı doğrulanmış olmalı, yoksa e-postalar yalnızca hesap sahibine gider. Kayıt e-postaları gidiyor (kullanıcı onayladı). |
 | Kurumsal e-posta | Şirketler için sarı tik almak, şirket alan adıyla uyumlu bir e-postayı kodla doğrulamaya bağlı. Kayıt e-postası farklı olabilir. Uygulandı. |
@@ -260,7 +260,7 @@
 | 5 Yıldız (10 Ekim) | Mağaza yayınından sonra. |
 | Okundu bilgisi (10 Ekim) | `room_reads` tablosuna taşındı; eski metadata anahtarlarının silinmesi sonra (5.3-S3). |
 | Mobil yazımlar (10 Ekim) | Profil, destek, geri bildirim, bildirim okundu web sunucu uçlarına taşındı. |
-| Kategori eşlemesi (10 Ekim) | Listeler değişmez; marka sektörü → influencer kategorileri eşlemesi (`lib/category-map.ts`). |
+| Kategori eşlemesi (10 Ekim) | Listeler değişmez; marka sektörü → influencer kategorileri eşlemesi (`lib/discovery/category-map.ts`). |
 | Gemini (10 Ekim) | Tamamen kaldırıldı (havuz yalnızca Apify). |
 | Gönderisiz hesaplar (10 Ekim) | Yeni doğrulamada reddediliyor (3.13-N6); doğrulanmış hesaplar kalır. |
 | Çerez banner'ı (10 Ekim) | "Şimdi ekle." Yalnızca web; zorunlu / tümü seçimi, 12 ay çerez. Metin avukata gösterilecek. |
@@ -352,46 +352,46 @@ Ayrıntı için haritadaki satıra bak. Bunların hiçbiri kendi başına yapıl
   - `users` bilerek dışarıda (gizli kolonlar var).
 - **`users` gizli kolonları:** tax_id gibi kolonlar istemci rolüne okunamaz. Bu yüzden onboarding upsert yerine ayrı update/insert yapıyor. Gizli alanları sunucu, admin istemcisiyle yazar.
 - **Okunmamış mesaj sayısı:** `components/dashboard/useUnreadMessageCount.ts` içinde tek kanaldan izleniyor. Okundu bilgisi `room_reads`
-  tablosunda (`lib/room-reads.ts`; `markRoomsRead` tarayıcıda `influmatch:room-read` olayı yayınlar, sayaç onunla yenilenir).
-- **Arka plan işi (2026-10-15):** Next 14'te `after()` yok; `lib/background.ts` `runInBackground` Vercel istek bağlamının `waitUntil`'ini kullanır
+  tablosunda (`lib/messaging/room-reads.ts`; `markRoomsRead` tarayıcıda `influmatch:room-read` olayı yayınlar, sayaç onunla yenilenir).
+- **Arka plan işi (2026-10-15):** Next 14'te `after()` yok; `lib/platform/background.ts` `runInBackground` Vercel istek bağlamının `waitUntil`'ini kullanır
   (bağlam yoksa bekler). İş kendi süre bütçesiyle sınırlı olmalı (Hobby). İlk kullanım: anlık ilan alarmı.
 - **`advert_applications` yazma yetkisi (2026-10-15):** istemci yalnızca `status` güncelleyebilir (kolon yetkisi); yeni kolonu istemci güncelleyecekse ayrıca GRANT gerekir.
   Ekleme tablo düzeyinde (RLS: yalnızca onaylı influencer, açık ilan).
 - **İlan kategorisi:** `advert_projects.category` influencer kategori anahtarı ya da `general`; gösterim `advertCategoryLabel` (web `utils/categories.ts`, mobil
   `constants/categories.js`, ikisi aynı tutulur).
-- **Dış çağrılar:** `lib/api-keys.ts` `fetchExternal` 50 sn zaman aşımıyla çalışıyor. Apify çağrıları `?timeout=45`, Resend 15 sn.
+- **Dış çağrılar:** `lib/platform/api-keys.ts` `fetchExternal` 50 sn zaman aşımıyla çalışıyor. Apify çağrıları `?timeout=45`, Resend 15 sn.
 - **Apify aktörleri ve maliyet:** profil istatistiği `apify~instagram-profile-scraper` (yedek `apify~instagram-scraper`) ve `clockworks~tiktok-profile-scraper`;
   sonuç raporu (3.20) gönderi ölçümü `apify~instagram-scraper` (`directUrls` + `resultsType: details`) ve `clockworks~tiktok-scraper` (`postURLs`). İkisi de sonuç
   başına ücretli (Apify mağaza fiyatı, kabaca 1000 sonuç başına 2–4 $ civarı; kesin fiyat Apify panelinde): bir teslimat 3 otomatik ölçüm + en fazla 6 saatte bir elle
   ölçüm. Saatlik görevde ölçüm tek koşu (en fazla 10 gönderi, tek platform) ve istatistik yenilemesiyle paralel başlar; eşzamanlı koşu 3 → en fazla 4 (3.20-S3).
   Kullanım `/admin/api-keys` kredi satırlarından izlenir.
-- **Hesap silme:** `lib/account-deletion.ts` `deleteAccountCompletely` storage dosyalarını da siliyor. Kullanıcıdan şifre tekrar isteniyor.
-- **Avatar/logo adresi:** sunucuda `lib/avatar-url.ts` ile doğrulanıyor. Yalnızca `avatars/{uid}/` altındaki ya da zaten kayıtlı olan adres kabul ediliyor.
-- **Ortak sunucu kodu deseni:** `lib/offers.ts`, `lib/messages.ts`, `lib/adverts.ts`, `lib/brand-verification.ts` fonksiyonları
+- **Hesap silme:** `lib/account/account-deletion.ts` `deleteAccountCompletely` storage dosyalarını da siliyor. Kullanıcıdan şifre tekrar isteniyor.
+- **Avatar/logo adresi:** sunucuda `lib/profile/avatar-url.ts` ile doğrulanıyor. Yalnızca `avatars/{uid}/` altındaki ya da zaten kayıtlı olan adres kabul ediliyor.
+- **Ortak sunucu kodu deseni:** `lib/offers/offers.ts`, `lib/messaging/messages.ts`, `lib/adverts/adverts.ts`, `lib/verification/brand-verification.ts` fonksiyonları
   `(supabase, userId, ...)` alır. Web server action'ları çerez istemcisiyle, mobil `/api/mobile/*` uçları `getBearerContext(request)`
   (RLS'li, mobil JWT) ile aynı fonksiyonu çağırır. Mobil tarafta `mobile-app/lib/api.js` `apiRequest(path, {method, body})`.
-  Başka kullanıcıların profil satırları istemci oturumuyla okunmaz (3.17-S2): `lib/profile-reads.ts` (`profileReader`, `listDiscoverProfiles`,
+  Başka kullanıcıların profil satırları istemci oturumuyla okunmaz (3.17-S2): `lib/profile/profile-reads.ts` (`profileReader`, `listDiscoverProfiles`,
   `getProfileForViewer`, `getAdvertOwnerCards`, `isUsernameTaken`). İstemcide yalnızca kendi satırı + ilişkili taraflar (`my_related_user_ids`) okunur.
-  Aynı desende: `lib/collaborations.ts` ve `lib/collaboration-workspace.ts` (yazımlar service role, taraf kontrolü kodda), `lib/offer-templates.ts`, `lib/advert-alerts.ts`, `lib/rate-card.ts`, `lib/profile-update.ts`, `lib/showcase.ts`, `lib/support.ts`, `lib/feedback.ts`, `lib/notification-reads.ts`, `lib/room-reads.ts`, `lib/onboarding.ts`.
-- **Platform ayarları / bayraklar:** `platform_settings` (anahtar/değer) yalnızca service role; okuma `lib/platform-settings.ts` (hata olursa
-  varsayılan = bayrak kapalı). Sınır kuralı iki yerde: `lib/brand-limits.ts` ve DB `brand_limit_for()` + tetikleyiciler; ikisi birlikte değişir.
+  Aynı desende: `lib/collaborations/collaborations.ts` ve `lib/collaborations/collaboration-workspace.ts` (yazımlar service role, taraf kontrolü kodda), `lib/offers/offer-templates.ts`, `lib/adverts/advert-alerts.ts`, `lib/profile/rate-card.ts`, `lib/profile/profile-update.ts`, `lib/discovery/showcase.ts`, `lib/moderation/support.ts`, `lib/moderation/feedback.ts`, `lib/notifications/notification-reads.ts`, `lib/messaging/room-reads.ts`, `lib/account/onboarding.ts`.
+- **Platform ayarları / bayraklar:** `platform_settings` (anahtar/değer) yalnızca service role; okuma `lib/platform/platform-settings.ts` (hata olursa
+  varsayılan = bayrak kapalı). Sınır kuralı iki yerde: `lib/discovery/brand-limits.ts` ve DB `brand_limit_for()` + tetikleyiciler; ikisi birlikte değişir.
   Tetikleyici `CREATE OR REPLACE TRIGGER` ile (DROP gerekmez).
 - **Vergi levhası yükleme:** istemci kovaya doğrudan yüklemez; `createTaxUploadUrlAs` imzalı adres verir (`uploadToSignedUrl`).
   Mobil kategori listesi `mobile-app/constants/categories.js` web `utils/categories.ts` ile aynı tutulmalı.
 - **`users` güncelleme koruması:** `users_before_update_guard` tetikleyicisi istemci güncellemesinde yalnızca beyaz listedeki
   kolonları geçirir (rol, onay, spotlight vb. sessizce düşer); onaylı markanın yasal bilgisi değişirse onay düşer.
 - **`offers` güncelleme koruması (2026-10-14):** istemciye yalnızca `UPDATE (status)` yetkisi var; `secure_offers_final` içerik/kimlik/tarih kolonlarını dondurur,
-  durumu yalnızca alıcı influencer bekleyen teklifte `accepted`/`rejected` yapar. Geri çekme, düzenleme ve süre dolumu service role ile (`lib/offers.ts`).
+  durumu yalnızca alıcı influencer bekleyen teklifte `accepted`/`rejected` yapar. Geri çekme, düzenleme ve süre dolumu service role ile (`lib/offers/offers.ts`).
   Teklife yeni kolon eklenirse istemci yazmayacaksa ek yetki gerekmez.
 - **Kapalı sohbet odası (2026-10-14):** `rooms.closed_at` doluysa oda salt okunur; yalnızca sunucu (service role) kapatır ve `messages.is_system = true`
   sistem mesajı yazar. İstemci oturumunun yazdığı mesajda `is_system` tetikleyiciyle false'a çevrilir. Yeni kapanma nedeni eklenirse
-  `rooms_closed_reason_check`, `lib/room-close.ts` `ROOM_CLOSED_TEXT` ve mobil `MessagesScreen.js` metni birlikte değişir.
-- **Kampanyalar (3.19):** `campaigns` istemciye yalnızca sahibine SELECT; brief davetliye yalnızca `lib/campaigns.ts` (`briefsForOffers`,
+  `rooms_closed_reason_check`, `lib/messaging/room-close.ts` `ROOM_CLOSED_TEXT` ve mobil `MessagesScreen.js` metni birlikte değişir.
+- **Kampanyalar (3.19):** `campaigns` istemciye yalnızca sahibine SELECT; brief davetliye yalnızca `lib/campaigns/campaigns.ts` (`briefsForOffers`,
   `campaignBriefForCollaboration`) üzerinden, çağıran tarafın teklif / iş birliği tarafı olduğu RLS'li okumayla doğrulandıktan sonra. `offers.campaign_id` /
   `advert_projects.campaign_id` yazımlarını `enforce_campaign_owner` tetikleyicisi denetler. `createOfferAs` kota hatasında `code: 'quota'` döner (toplu davet bununla durur).
-- **Müsaitlik (3.19):** `users.availability_*` kolonları `users_before_update_guard` beyaz listesinde **değil**; istemci yazımı sessizce düşer, yazım `lib/availability.ts`
-  (service role). Kolon SELECT yetkisi sahibine verildi; diğer profiller `lib/profile-reads.ts` kart alanlarıyla (`availabilityOf`).
-- **Ret kararları ve itiraz (2026-10-26):** kullanıcıyı etkileyen her yeni admin reddi `parseDecisionReason` + `recordDecision` (`lib/moderation.ts`) kullanmalı;
+- **Müsaitlik (3.19):** `users.availability_*` kolonları `users_before_update_guard` beyaz listesinde **değil**; istemci yazımı sessizce düşer, yazım `lib/profile/availability.ts`
+  (service role). Kolon SELECT yetkisi sahibine verildi; diğer profiller `lib/profile/profile-reads.ts` kart alanlarıyla (`availabilityOf`).
+- **Ret kararları ve itiraz (2026-10-26):** kullanıcıyı etkileyen her yeni admin reddi `parseDecisionReason` + `recordDecision` (`lib/moderation/moderation.ts`) kullanmalı;
   yeni tür eklenirse `ModerationSubjectType`, DB `subject_type` CHECK'i, `currentDecisionIds` ve `revertDecision` birlikte değişir. Tablolar istemcilere kapalı.
 - **Yeni tablo güvenliği:** Supabase varsayılan yetkileri yeni tabloda anon/authenticated'a tüm yetkileri verir ve RLS kapalı doğar.
   `CREATE TABLE` ile `ENABLE ROW LEVEL SECURITY` + `REVOKE` aynı `execute_sql` çağrısında olmalı (2026-10-10'da çağrı zaman aşımına
@@ -412,13 +412,13 @@ Ayrıntı için haritadaki satıra bak. Bunların hiçbiri kendi başına yapıl
   (DELETE içeren deneme de onay bekler).
 - **Mobil tarih seçici:** `mobile-app/components/ui/DateField.js` (yerel paket yok, değer YYYY-AA-GG). Yeni tarih alanları bunu kullanır.
 - **Kurucu Üye rozeti (2026-10-26):** `founder-member` iki rolün kataloğunda aynı nesne (`app/badges/data.ts`, `mobile-app/constants/badges.js`).
-  `lib/founder-badge.ts` hiçbir zaman rozet silmez; yeni bir "kurala bağlı rozet" eşitleyicisi (`lib/badge-sync.ts`) bu rozete uygulanmamalı (geri alırdı).
+  `lib/badges/founder-badge.ts` hiçbir zaman rozet silmez; yeni bir "kurala bağlı rozet" eşitleyicisi (`lib/badges/badge-sync.ts`) bu rozete uygulanmamalı (geri alırdı).
 - **Sohbet görseli (2026-10-26):** görsel mesaj `![image](<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/chat-attachments/{oda}/{gönderen}/{dosya})`;
-  `sendMessageAs` yolun aynı oda + gönderen klasöründe olmasını şart koşar. Web doğrudan yükler (storage RLS), mobil imzalı adresle (`lib/chat-upload.ts`).
+  `sendMessageAs` yolun aynı oda + gönderen klasöründe olmasını şart koşar. Web doğrudan yükler (storage RLS), mobil imzalı adresle (`lib/messaging/chat-upload.ts`).
   Supabase adresi değişirse (bölge taşıma) eski mesajlardaki adresler SQL ile çevrilir (`docs/REGION_MOVE.md` bölüm 6).
 - **Ödemeler (2026-11-23):** `users.spotlight_*` alanlarını doğrudan yazma; `grantSubscription` / `endFreeSubscriptions` / `syncUserSpotlight` (`lib/payments/subscriptions.ts`)
   kullan (tablo yoksa bu fonksiyonlar `missingTable` döner, eski yol yedek). iyzico HTTP yalnızca `lib/payments/iyzico.ts`'te; tutar istemciden alınmaz; webhook / tarayıcı
-  dönüşüne güvenilmez, abonelik API'den okunur. Fiyat değişirse `lib/spotlight-plans.ts` (gösterim + `SPOTLIGHT_PLAN_AMOUNTS`) + mobil kopya + `scripts/iyzico-sync-plans.mjs`
+  dönüşüne güvenilmez, abonelik API'den okunur. Fiyat değişirse `lib/spotlight/spotlight-plans.ts` (gösterim + `SPOTLIGHT_PLAN_AMOUNTS`) + mobil kopya + `scripts/iyzico-sync-plans.mjs`
   (iyzico planı fiyatı değiştirilemez; yeni plan). Mağaza ürün kimlikleri web `STORE_PRODUCT_IDS` = mobil `constants/iap.js` (parite testi).
 - **Build:** `next build` için `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` gerekli. Route sildikten sonra `rm -rf .next/types` çalıştır.
 

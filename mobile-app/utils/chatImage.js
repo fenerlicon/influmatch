@@ -1,5 +1,5 @@
 // Sohbette görsel gönderme (3.22-N2, web ile aynı akış): galeriden seçilen görsel yüklemeden önce küçültülür
-// (en uzun kenar 1600 px, JPEG %80; web lib/image-compress.ts ile aynı amaç), sunucudan imzalı yükleme adresi alınır
+// (en uzun kenar 1600 px, JPEG %80; web lib/platform/image-compress.ts ile aynı amaç), sunucudan imzalı yükleme adresi alınır
 // (/api/mobile/messages/upload-url: oda üyeliği, kapalı oda, engel ve marka onayı kontrolü), gizli chat-attachments
 // kovasına yüklenir ve "![image](url)" mesajı web'in sunucu koduyla gönderilir (POST /api/mobile/messages).
 // R2 (2026-11-24): sunucu R2 ayarlıysa imzalı PUT adresi döner (provider 'r2'); dosya Cloudflare R2'ye doğrudan yüklenir.
@@ -11,7 +11,7 @@ import { apiRequest } from '../lib/api';
 
 export const CHAT_ATTACHMENT_BUCKET = 'chat-attachments';
 export const CHAT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
-// Tam boy orijinal (web lib/chat-image.ts ile aynı): sohbette önizleme görünür, "İndir" tam boyu verir.
+// Tam boy orijinal (web lib/messaging/chat-image.ts ile aynı): sohbette önizleme görünür, "İndir" tam boyu verir.
 export const CHAT_FULL_IMAGE_MAX_BYTES = 20 * 1024 * 1024;
 const FULL_BY_MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const MAX_EDGE = 1600;

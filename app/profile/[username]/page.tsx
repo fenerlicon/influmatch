@@ -5,23 +5,23 @@ import {
 import { Avatar, ButtonLink, buttonClasses, Card, CardBody, CardHeader, Chip, EmptyState, SpotlightMark, Tabs, VerifiedTick } from '@/components/ui'
 import OfferModal from '@/components/profile/OfferModal'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { resolveSubscriptionTier, type SubscriptionTier } from '@/lib/subscription-tier'
+import { resolveSubscriptionTier, type SubscriptionTier } from '@/lib/spotlight/subscription-tier'
 import BadgeDetailList from '@/components/badges/BadgeDetailList'
 import { getCategoryLabel } from '@/utils/categories'
 import InfluencerStats from '@/components/profile/InfluencerStats'
 import BrandLockScreen from '@/components/dashboard/BrandLockScreen'
-import { completedCollaborationCounts } from '@/lib/collaborations'
-import { brandReliability } from '@/lib/collaboration-workspace'
-import { reliabilityText } from '@/lib/collaboration-workspace-shared'
-import { lateStatsFor } from '@/lib/collaboration-trust'
-import { getVisibleRateCard } from '@/lib/rate-card'
+import { completedCollaborationCounts } from '@/lib/collaborations/collaborations'
+import { brandReliability } from '@/lib/collaborations/collaboration-workspace'
+import { reliabilityText } from '@/lib/collaborations/collaboration-workspace-shared'
+import { lateStatsFor } from '@/lib/collaborations/collaboration-trust'
+import { getVisibleRateCard } from '@/lib/profile/rate-card'
 import RateCardView from '@/components/profile/RateCardView'
 import DiscoveryWheelCard from '@/components/dashboard/DiscoveryWheelCard'
-import { availabilityOf, getProfileForViewer } from '@/lib/profile-reads'
-import { availabilityText, busyOfferWarning } from '@/lib/availability-shared'
-import { listOpenCampaignOptionsAs } from '@/lib/campaigns'
-import { getOfferQuota, offerQuotaSummary } from '@/lib/brand-limits'
-import { getPortfolioForProfile } from '@/lib/portfolio-results'
+import { availabilityOf, getProfileForViewer } from '@/lib/profile/profile-reads'
+import { availabilityText, busyOfferWarning } from '@/lib/profile/availability-shared'
+import { listOpenCampaignOptionsAs } from '@/lib/campaigns/campaigns'
+import { getOfferQuota, offerQuotaSummary } from '@/lib/discovery/brand-limits'
+import { getPortfolioForProfile } from '@/lib/collaborations/portfolio-results'
 import PortfolioResults from '@/components/profile/PortfolioResults'
 
 interface ProfilePageProps {
@@ -58,7 +58,7 @@ export default async function ProfileDetailPage({ params, searchParams }: Profil
   // Profiller yalnızca oturum açmış kullanıcılara görünür (middleware de korur).
   if (!viewer) notFound()
 
-  // Başkasının profili yalnızca sunucuda, kurallar uygulanarak okunur (lib/profile-reads.ts, 3.17-S2):
+  // Başkasının profili yalnızca sunucuda, kurallar uygulanarak okunur (lib/profile/profile-reads.ts, 3.17-S2):
   // onaysız marka profil görmez; ücretsiz marka (sınırlar açıkken) yalnızca çarktaki ya da daha önce teklif /
   // iş birliği / sohbet / başvuru ilişkisi olan profilleri açar. Bayrak kapalıyken herkes açılır.
   const access = await getProfileForViewer(supabase, viewer.id, { username: params.username })
@@ -178,7 +178,7 @@ export default async function ProfileDetailPage({ params, searchParams }: Profil
   const lateRow = lateStats ? (isBrand ? lateStats.payments : lateStats.deliveries) : null
   const isOwnProfile = viewer?.id === profile.id
   // Portföyde iş birliği sonuçları (4.3-S7): başkalarına yalnızca profil sahibi Influencer Pro ise; sahibi her zaman görür
-  // (gizle / göster + Pro değilse kilit notu). Kurallar sunucuda (lib/portfolio-results.ts).
+  // (gizle / göster + Pro değilse kilit notu). Kurallar sunucuda (lib/collaborations/portfolio-results.ts).
   const portfolio = isInfluencer ? await getPortfolioForProfile(viewer.id, profile) : null
 
   // Get all badge IDs for this user (only pass IDs, not badge objects)

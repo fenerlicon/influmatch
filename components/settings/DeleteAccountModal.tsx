@@ -1,12 +1,12 @@
 'use client'
 
-import { DELETE_ACCOUNT_NOTICE } from '@/lib/account-deletion-notes'
+import { DELETE_ACCOUNT_NOTICE } from '@/lib/account/account-deletion-notes'
 import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { deleteAccount } from '@/app/dashboard/influencer/settings/actions'
 import PasswordInput from '@/components/auth/PasswordInput'
 import { Button, Field, Input, Modal, Notice } from '@/components/ui'
-import type { DeletionPreview } from '@/lib/account-deletion-preview'
+import type { DeletionPreview } from '@/lib/account/account-deletion-preview'
 
 interface DeleteAccountModalProps {
   isOpen: boolean

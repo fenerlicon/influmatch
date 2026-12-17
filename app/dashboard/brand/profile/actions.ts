@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { awardBadgesForUser } from '@/utils/badgeAwarding'
-import { saveBrandProfile as saveBrandProfileAs, type UpdateBrandProfilePayload } from '@/lib/profile-update'
+import { saveBrandProfile as saveBrandProfileAs, type UpdateBrandProfilePayload } from '@/lib/profile/profile-update'
 
 export type UpdateBrandProfileResult = { success: true } | { success: false; error: string }
 
@@ -31,7 +31,7 @@ async function saveBrandProfile(payload: UpdateBrandProfilePayload): Promise<{ s
     throw new Error('Oturum bulunamadı. Lütfen yeniden giriş yapın.')
   }
 
-  // Doğrulama ve kayıt ortak kodda (lib/profile-update.ts); mobil uç da aynısını kullanır.
+  // Doğrulama ve kayıt ortak kodda (lib/profile/profile-update.ts); mobil uç da aynısını kullanır.
   await saveBrandProfileAs(supabase, user.id, payload)
 
   // Award badges after profile update

@@ -14,7 +14,7 @@ import {
   type AdvertAnswerInput,
   type AdvertProject,
   type AdvertQuestion,
-} from '@/lib/adverts-shared'
+} from '@/lib/adverts/adverts-shared'
 import { advertCategoryLabel } from '@/utils/categories'
 import { cn } from '@/utils/cn'
 
@@ -34,7 +34,7 @@ const emptyForm = { coverLetter: '', deliverableIdea: '', budget: '', payment: '
 
 const optionsOf = (q: AdvertQuestion) => (q.options ?? []).filter((o) => o?.trim())
 
-/** Tek bir sorunun yanıt alanı (metin / tek seçim / çoklu seçim). Kurallar sunucuda (lib/adverts.ts validateAnswers). */
+/** Tek bir sorunun yanıt alanı (metin / tek seçim / çoklu seçim). Kurallar sunucuda (lib/adverts/adverts.ts validateAnswers). */
 function QuestionInput({ q, index, value, onChange }: { q: AdvertQuestion; index: number; value: string | string[] | undefined; onChange: (v: string | string[]) => void }) {
   const required = isQuestionRequired(q)
   const label = `${index + 1}. ${q.question}${required ? '' : ' (isteğe bağlı)'}`

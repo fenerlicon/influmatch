@@ -2,9 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createTaskProofUploadUrlAs, submitTaskAs, type SubmitTaskInput } from '@/lib/tasks'
+import { createTaskProofUploadUrlAs, submitTaskAs, type SubmitTaskInput } from '@/lib/tasks/tasks'
 
-// Görevler (kullanıcı). Kurallar sunucuda (lib/tasks.ts); mobil aynı fonksiyonları /api/mobile/tasks üzerinden çağırır.
+// Görevler (kullanıcı). Kurallar sunucuda (lib/tasks/tasks.ts); mobil aynı fonksiyonları /api/mobile/tasks üzerinden çağırır.
 async function currentUserId() {
   const supabase = createSupabaseServerClient()
   const {

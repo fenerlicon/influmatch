@@ -1,12 +1,12 @@
 import { redirect } from 'next/navigation'
 import InfluencerAdverts from '@/components/adverts/InfluencerAdverts'
 import { Notice } from '@/components/ui'
-import { parseAnswers, type AdvertApplication, type AdvertProject } from '@/lib/adverts-shared'
+import { parseAnswers, type AdvertApplication, type AdvertProject } from '@/lib/adverts/adverts-shared'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { getAdvertOwnerCards } from '@/lib/profile-reads'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { listAdvertAlertsAs, listSavedAdvertIdsAs } from '@/lib/advert-alerts'
-import { collaborationStagesBySource } from '@/lib/collaborations'
+import { getAdvertOwnerCards } from '@/lib/profile/profile-reads'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { listAdvertAlertsAs, listSavedAdvertIdsAs } from '@/lib/adverts/advert-alerts'
+import { collaborationStagesBySource } from '@/lib/collaborations/collaborations'
 
 export const revalidate = 0
 

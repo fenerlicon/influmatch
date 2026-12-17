@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { parseWorkspaceInput, runWorkspaceAction } from '@/lib/collaboration-workspace'
-import { refreshDeliverableMetricsAs } from '@/lib/post-metrics'
-import { createDeliverableUploadAs, deliverableFileUrlAs } from '@/lib/deliverable-files'
-import { markShippedAs, saveShippingAs } from '@/lib/collaboration-shipping'
+import { parseWorkspaceInput, runWorkspaceAction } from '@/lib/collaborations/collaboration-workspace'
+import { refreshDeliverableMetricsAs } from '@/lib/collaborations/post-metrics'
+import { createDeliverableUploadAs, deliverableFileUrlAs } from '@/lib/collaborations/deliverable-files'
+import { markShippedAs, saveShippingAs } from '@/lib/collaborations/collaboration-shipping'
 
 // Takip alanı işlemleri. Yetki kontrolü ortak kodda: kullanıcı kaydın tarafı değilse veya işlem rolüne/duruma uymuyorsa reddedilir.
 export async function workspaceAction(
@@ -46,7 +46,7 @@ export async function refreshMetricsAction(
   return result
 }
 
-// Taslak dosyası (R2, teslim kilidi; lib/deliverable-files.ts): yükleme adresi yalnızca influencer'a, anlaşma onaylıyken.
+// Taslak dosyası (R2, teslim kilidi; lib/collaborations/deliverable-files.ts): yükleme adresi yalnızca influencer'a, anlaşma onaylıyken.
 export async function deliverableUploadAction(collaborationId: string, deliverableId: string, extension: string, size: number) {
   const supabase = createSupabaseServerClient()
   const {

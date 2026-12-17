@@ -1,7 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
-import { createPublicDeletionRequest } from '@/lib/public-deletion-request'
+import { createPublicDeletionRequest } from '@/lib/account/public-deletion-request'
 
 /** Giriş yapmadan hesap silme talebi (14.8-S14). */
 export async function requestAccountDeletion(email: string, note: string) {

@@ -123,7 +123,7 @@ function TaskCard({ task, inviteLink, onDone }) {
     );
 }
 
-// Görevler (2026-10-18): kurallar sunucuda (/api/mobile/tasks, lib/tasks.ts); web /dashboard/tasks ile aynı.
+// Görevler (2026-10-18): kurallar sunucuda (/api/mobile/tasks, lib/tasks/tasks.ts); web /dashboard/tasks ile aynı.
 export default function TasksScreen({ navigation }) {
     const [overview, setOverview] = useState(null);
     const [error, setError] = useState(null);

@@ -7,9 +7,9 @@ import { toast } from 'sonner'
 import { Briefcase, MessageSquare } from 'lucide-react'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
 import { collaborationAction } from '@/app/dashboard/collaborations/actions'
-import { AUTO_COMPLETE_DAYS, COLLABORATION_STATUS_LABELS, type CollaborationAction } from '@/lib/collaboration-shared'
-import type { CollaborationListItem } from '@/lib/collaborations'
-import { ACTIVE_COLLAB_STATUSES, COLLABORATION_TONES, collaborationNextStep, formatShortDate } from '@/lib/works'
+import { AUTO_COMPLETE_DAYS, COLLABORATION_STATUS_LABELS, type CollaborationAction } from '@/lib/collaborations/collaboration-shared'
+import type { CollaborationListItem } from '@/lib/collaborations/collaborations'
+import { ACTIVE_COLLAB_STATUSES, COLLABORATION_TONES, collaborationNextStep, formatShortDate } from '@/lib/offers/works'
 import { Avatar, Button, ButtonLink, Card, Chip, EmptyState, Field, Input, ListRow, Modal, Textarea } from '@/components/ui'
 
 /** İşler sayfasındaki iş birliği aşamaları (teklif aşaması OffersManager / BrandOffersList'te). */

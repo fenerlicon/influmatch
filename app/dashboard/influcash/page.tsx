@@ -1,8 +1,8 @@
 import { notFound, redirect } from 'next/navigation'
 import InflucashView from '@/components/influcash/InflucashView'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { fetchAccountRole } from '@/lib/viewer-role'
-import { getInflucashOverview } from '@/lib/influcash'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
+import { getInflucashOverview } from '@/lib/influcash/influcash'
 
 export const revalidate = 0
 

@@ -1,5 +1,5 @@
 import { Lock } from 'lucide-react'
-import { RATE_CARD_ITEMS, formatTry, type RateCard } from '@/lib/rate-card-shared'
+import { RATE_CARD_ITEMS, formatTry, type RateCard } from '@/lib/profile/rate-card-shared'
 import { Card, Chip } from '@/components/ui'
 
 interface Props {

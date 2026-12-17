@@ -1,6 +1,6 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { saveAdvertAs } from '@/lib/adverts'
-import { listOpenAdvertsWithOwners } from '@/lib/profile-reads'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { saveAdvertAs } from '@/lib/adverts/adverts'
+import { listOpenAdvertsWithOwners } from '@/lib/profile/profile-reads'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   return mobileJson(result, 'error' in result ? 500 : 200)
 }
 
-/** İlan oluşturur ya da günceller (gövdede id varsa). Kurallar lib/adverts.ts. */
+/** İlan oluşturur ya da günceller (gövdede id varsa). Kurallar lib/adverts/adverts.ts. */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
   if (!ctx) return mobileJson({ error: 'Oturum gerekli.' }, 401)

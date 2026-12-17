@@ -1,6 +1,6 @@
 'use server'
 
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 export type AnalyticsEventType = 'view_advert' | 'click_profile' | 'view_profile'

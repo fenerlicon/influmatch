@@ -1,13 +1,13 @@
 'use client'
 
 // Marka: "Ödemeyi yaptım ama onaylanmadı" başvurusu (2026-11-24). Influencer "Ödeme yapıldı" işaretinden sonraki 24 saatte
-// teyit etmediyse marka dekontu yükler; başvuru destek ekibine gider (lib/collaboration-disputes.ts claimPayment).
+// teyit etmediyse marka dekontu yükler; başvuru destek ekibine gider (lib/collaborations/collaboration-disputes.ts claimPayment).
 
 import { useState } from 'react'
 import { Button, Field, Input, Notice, Textarea } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
 import { claimProofUploadAction } from '@/app/dashboard/collaborations/trust-actions'
-import { DISPUTE_PROOF_BUCKET, DISPUTE_PROOF_MAX_BYTES, proofExtension } from '@/lib/collaboration-trust-shared'
+import { DISPUTE_PROOF_BUCKET, DISPUTE_PROOF_MAX_BYTES, proofExtension } from '@/lib/collaborations/collaboration-trust-shared'
 
 export default function PaymentClaimForm({
   collaborationId,

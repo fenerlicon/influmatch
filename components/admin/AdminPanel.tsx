@@ -4,13 +4,13 @@ import { useEffect, useMemo, useState, useTransition, type ReactNode } from 'rea
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import { toast } from 'sonner'
 import { Check, RefreshCcw, Search, Trash2, Users, X } from 'lucide-react'
-import {
-  adminUpdateInstagramData, deleteUser, forceVerifyEmail, getAdminUserCard, manuallyAwardSpecificBadge, rejectUser, resendVerificationEmail,
-  resetVerifiedBadges, setBlueTickOverride, toggleBlueTick, toggleUserSpotlight, verifyTaxId, verifyUser,
-} from '@/app/admin/actions'
+import { adminUpdateInstagramData } from '@/app/admin/_actions/instagram'
+import { deleteUser, getAdminUserCard, rejectUser, toggleUserSpotlight, verifyUser } from '@/app/admin/_actions/users'
+import { forceVerifyEmail, resendVerificationEmail, verifyTaxId } from '@/app/admin/_actions/verification'
+import { manuallyAwardSpecificBadge, resetVerifiedBadges, setBlueTickOverride, toggleBlueTick } from '@/app/admin/_actions/badges'
 import { influencerBadges, brandBadges } from '@/app/badges/data'
 import { getLastSeenMap } from '@/app/admin/presence/actions'
-import { isOnline } from '@/lib/presence'
+import { isOnline } from '@/lib/messaging/presence'
 import {
   Avatar, Button, Card, Chip, ConfirmDialog, EmptyState, Field, Input, Modal, PageHeader, Select, StatCard, Tabs, Notice,
 } from '@/components/ui'

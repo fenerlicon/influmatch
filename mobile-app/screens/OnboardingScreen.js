@@ -70,7 +70,7 @@ export default function OnboardingScreen({ navigation }) {
         setToast(prev => ({ ...prev, visible: false }));
     };
 
-    // Google ile gelen yeni hesap: Kullanım Koşulları onayı ve davet kodu burada (web ile aynı; lib/oauth-signup.ts).
+    // Google ile gelen yeni hesap: Kullanım Koşulları onayı ve davet kodu burada (web ile aynı; lib/account/oauth-signup.ts).
     const [needsConsent, setNeedsConsent] = useState(false);
     const [legalConsent, setLegalConsent] = useState(false);
     const [inviteCode, setInviteCode] = useState('');
@@ -181,7 +181,7 @@ export default function OnboardingScreen({ navigation }) {
         }
     }
 
-    // Submit: kayıt web ile aynı sunucu kodundan geçer (/api/mobile/onboarding → lib/onboarding.ts).
+    // Submit: kayıt web ile aynı sunucu kodundan geçer (/api/mobile/onboarding → lib/account/onboarding.ts).
     async function handleSubmit() {
         if (!formData.fullName.trim()) {
             showToast(role === 'brand' ? 'Lütfen marka adını girin.' : 'Lütfen adınızı ve soyadınızı girin.', 'info');

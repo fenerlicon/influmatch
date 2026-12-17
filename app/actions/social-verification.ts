@@ -7,7 +7,7 @@ import {
   refreshInstagramAccount,
   refreshTikTokAccount,
   type SocialResult,
-} from '@/lib/social-stats'
+} from '@/lib/profile/social-stats'
 
 // Bu dosyadaki fonksiyonlar istemciden çağrılabilen server action'lardır.
 // Her biri önce oturumdaki kullanıcının, işlem yaptığı userId ile aynı kişi olduğunu doğrular;

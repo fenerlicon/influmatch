@@ -1,6 +1,6 @@
 'use server'
 
-import { setShowcaseVisibilityAs } from '@/lib/showcase'
+import { setShowcaseVisibilityAs } from '@/lib/discovery/showcase'
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
@@ -15,7 +15,7 @@ export async function toggleShowcaseVisibility(nextValue: boolean) {
     throw new Error('Oturum bulunamadı. Lütfen tekrar giriş yapın.')
   }
 
-  // Kurallar ortak kodda (lib/showcase.ts); mobil uç da aynısını kullanır.
+  // Kurallar ortak kodda (lib/discovery/showcase.ts); mobil uç da aynısını kullanır.
   await setShowcaseVisibilityAs(supabase, user, nextValue)
 
   revalidatePath('/dashboard/influencer')

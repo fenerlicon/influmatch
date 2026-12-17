@@ -1,6 +1,6 @@
 'use client'
 
-// 18 yaş onayı (panel kapısı /onboarding/age; kural lib/age-shared.ts, sunucu lib/age.ts). Doğum bilgisi saklanmaz;
+// 18 yaş onayı (panel kapısı /onboarding/age; kural lib/account/age-shared.ts, sunucu lib/account/age.ts). Doğum bilgisi saklanmaz;
 // sınır yılda (bu yıl - 18) ay ve gün de sorulur (avukat T3.d).
 
 import { useMemo, useState } from 'react'
@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { Button, Card, CardBody, Field, Notice, Select } from '@/components/ui'
 import { confirmAgeAction } from '@/app/onboarding/actions'
-import { AGE_CONFIRM_LABEL, AGE_NOTE, birthYearOptions, checkAge, daysInMonth, needsBirthDay } from '@/lib/age-shared'
+import { AGE_CONFIRM_LABEL, AGE_NOTE, birthYearOptions, checkAge, daysInMonth, needsBirthDay } from '@/lib/account/age-shared'
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 

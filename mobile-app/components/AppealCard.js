@@ -13,7 +13,7 @@ const formatDate = (value) => (value ? new Date(value).toLocaleDateString('tr-TR
 
 /**
  * Ret nedeni + itiraz (2026-10-26). Web components/appeals/AppealBox.tsx ile aynı: karar başına bir itiraz,
- * isteğe bağlı tek ek (PDF ya da görsel). Kurallar sunucuda (/api/mobile/appeals, lib/moderation.ts).
+ * isteğe bağlı tek ek (PDF ya da görsel). Kurallar sunucuda (/api/mobile/appeals, lib/moderation/moderation.ts).
  */
 export default function AppealCard({ decision, showReason = true, onDone }) {
     const [appeal, setAppeal] = useState(decision?.appeal || null);

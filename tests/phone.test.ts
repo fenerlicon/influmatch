@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatPhone, normalizePhone } from '@/lib/phone-shared'
+import { formatPhone, normalizePhone } from '@/lib/account/phone-shared'
 
 describe('telefon numarası', () => {
   it('Türkiye yazımları E.164 olur', () => {

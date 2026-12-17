@@ -1,9 +1,9 @@
-// KVKK rıza sürümleri; web lib/consent-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler).
+// KVKK rıza sürümleri; web lib/account/consent-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler).
 // Kayıt formundaki onay, metadata legal_consent_version ile veritabanına (consent_records) sunucu saatiyle yazılır.
 
 export const LEGAL_CONSENT_VERSION = '2026-12-07';
 
-// Kayıt ekranı metinleri (avukat T3.e; web lib/consent-shared.ts ile aynı).
+// Kayıt ekranı metinleri (avukat T3.e; web lib/account/consent-shared.ts ile aynı).
 export const TERMS_LINK_TEXT = 'Influmatch Kullanıcı Sözleşmesi';
 export const TERMS_LABEL_AFTER = '’ni okudum ve kabul ediyorum.';
 export const PRIVACY_NOTICE_BEFORE = 'Kişisel verilerinizin nasıl işlendiğini ';

@@ -142,7 +142,7 @@ node scripts/storage-copy.mjs --dry-run      # önce sayım
 ## 6. Veritabanındaki eski depolama adresleri
 
 Bazı kolonlar dosyanın **tam adresini** (`https://<ESKI_REF>.supabase.co/storage/v1/object/public/...`) saklıyor. Kod adresi
-`NEXT_PUBLIC_SUPABASE_URL` ile karşılaştırdığı için (`lib/chat-image.ts`, `lib/avatar-url.ts`, `lib/attachment-url.ts`,
+`NEXT_PUBLIC_SUPABASE_URL` ile karşılaştırdığı için (`lib/messaging/chat-image.ts`, `lib/profile/avatar-url.ts`, `lib/platform/attachment-url.ts`,
 `components/ui/Avatar.tsx`) taşımadan sonra eski adresler tanınmaz. Yeni projede, veri yüklemesinden sonra SQL Editor'de
 (`<ESKI_REF>` / `<YENI_REF>` yerine gerçek kimlikler; tetikleyiciler kapalıyken):
 

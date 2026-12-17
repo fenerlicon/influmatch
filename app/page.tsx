@@ -1,70 +1,72 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SITE_DESCRIPTION, faqJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/platform/seo'
 import { redirect } from 'next/navigation'
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
 import ProductStageHeader from '@/components/landing/ProductStageHeader'
+import PremiumFooter from '@/components/landing/PremiumFooter'
 import BackToTop from '@/components/landing/BackToTop'
 import RevealOnScroll from '@/components/landing/RevealOnScroll'
 import '@/components/landing/landing.css'
 
-// Ana sayfa (2026-10-19): OpenDesign "Influmatch Ana Sayfa Yönleri" → Yön B · Ürün sahnesi. Örnek arayüz parçaları
-// gerçek akışların sadeleştirilmiş görünümüdür; rakam yerine gizli değer çubuğu kullanılır (uydurma sayı yok).
+// Ana sayfa (2026-12-17): OpenDesign "Influmatch Premium Yönleri" → Yön C · Ürün sahnesi (premium), kopyası design/premium/.
+// Örnek arayüz parçaları gerçek akışların sadeleştirilmiş görünümüdür; rakam yerine gizli değer çubuğu (uydurma sayı yok).
+// Influmatch Sponsorluk ücretli, yönetilen hizmet; "komisyonsuz" yalnızca platformdaki kendi kendine eşleştirme için yazılır.
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: '/' },
+}
 
 interface HomeProps {
   searchParams: { [key: string]: string | string[] | undefined }
 }
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  )
-}
-
-function TickIcon() {
-  return (
-    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="M4 9.5 7.5 13 14 5.5" />
-    </svg>
-  )
-}
-
-function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="m4.5 7 4.5 4.5L13.5 7" />
-    </svg>
-  )
-}
-
-function VerifiedMark() {
-  return (
-    <span className="vb">
-      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <path d="M2.5 6.2 5 8.5l4.5-5" />
-      </svg>
-      Doğrulandı
-    </span>
-  )
-}
-
-const Redact = ({ size, ink }: { size?: 'lg'; ink?: boolean }) => (
-  <span className={['redact', size, ink && 'ink'].filter(Boolean).join(' ')} aria-label="örnek değer" />
-)
-
+// S.S.S. (2026-12-17 güncellemesi): platform ile Influmatch Sponsorluk ayrımı, komisyon, UGC, görünürlük.
+// Rakam, fiyat ve garanti yazılmaz (kural 7); fiyatlar Spotlight sayfasında.
 const FAQS = [
-  { q: 'Kayıt olmak ücretli mi?', a: 'Hayır, kayıt ücretsizdir. Spotlight isteğe bağlı, ücretli bir görünürlük paketidir.' },
+  {
+    q: 'Influmatch nedir?',
+    a: 'Influmatch, markaları doğrulanmış influencer ve UGC içerik üreticileriyle buluşturan bir iş birliği platformudur. Markalar profilleri keşfeder, teklif gönderir ya da ilan açar; iş birliği anlaşmadan yayına kadar tek yerden takip edilir ve sonuç yayın linkinden raporlanır. Program sponsorluğu ve yönetilen kampanyalar için ayrıca Influmatch Sponsorluk hizmeti vardır.',
+  },
+  {
+    q: 'Influmatch sosyal medya şifremi istiyor mu?',
+    a: 'Hayır. Influmatch sosyal medya şifrenizi hiçbir zaman istemez; hesap doğrulaması biyografinize eklediğiniz kodla yapılır.',
+  },
+  { q: 'Kayıt olmak ücretli mi?', a: 'Hayır, kayıt ve temel kullanım ücretsizdir. Spotlight isteğe bağlı, ücretli bir görünürlük paketidir; paketler Spotlight sayfasında.' },
+  {
+    q: 'Influmatch iş birliklerinden komisyon alıyor mu?',
+    a: 'Platformda kendi kurduğunuz iş birliklerinden komisyon alınmaz. Ödeme taraflar arasında yapılır, platform üzerinden geçmez.',
+  },
   {
     q: 'Doğrulama nasıl yapılıyor?',
-    a: 'İçerik üreticileri panelde verilen kodu Instagram ya da TikTok biyografilerine ekler. Markalar vergi levhası, kurumsal kimlik ve şirket alan adlı kurumsal e-postayla doğrulanır.',
+    a: 'İçerik üreticileri panelde verilen kodu sosyal medya biyografilerine ekler. Markalar vergi levhası, kurumsal kimlik ve şirket alan adlı kurumsal e-postayla doğrulanır.',
   },
-  { q: 'Marka ile içerik üreticisi arasında aracı var mı?', a: 'Yok. Taraflar birbirini doğrudan bulur, teklifleşir ve platform içinden mesajlaşır.' },
+  {
+    q: 'Influencer ile UGC üreticisi arasındaki fark ne?',
+    a: 'Influencer içeriği kendi hesabında paylaşır. UGC üreticisi ise markanın kendi hesaplarında ya da reklamlarında kullanacağı içeriği üretir. Kayıt olurken hesap türünü seçersiniz.',
+  },
+  {
+    q: 'Profilim kimlere görünür?',
+    a: 'Profiller yalnızca giriş yapmış kullanıcılara görünür; Keşfet’te yalnızca doğrulanmış profiller listelenir.',
+  },
+  { q: 'Marka ile içerik üreticisi arasında aracı var mı?', a: 'Platformda yok. Taraflar birbirini doğrudan bulur, teklifleşir ve platform içinden mesajlaşır.' },
+  {
+    q: 'Influmatch Sponsorluk nedir?',
+    a: 'Program ve yayın sponsorluğu ile yönetilen UGC / influencer kampanyaları için süreci Influmatch ekibinin yürüttüğü ayrı bir hizmettir. Görüşme talebini Sponsorluk sayfasından takviminize uygun bir saat seçerek bırakabilirsiniz.',
+  },
+  {
+    q: 'Sponsorluk hizmetinin ücreti nasıl belirleniyor?',
+    a: 'Influmatch Sponsorluk ücretli bir hizmettir; kapsam ve bedel görüşmede belirlenir ve ayrı bir hizmet sözleşmesiyle yürür. Yönetilen işlerde yer alan içerik üreticilerinden ücret alınmaz.',
+  },
   {
     q: 'Sonuç raporundaki veriler nereden geliyor?',
     a: 'İş birliğine kaydedilen yayın linkinden: beğeni, yorum ve izlenme. 1000 izlenme başı maliyet bu verilerden ve anlaşılan ücretten hesaplanır.',
   },
-  { q: 'Hangi platformlar destekleniyor?', a: 'Instagram ve TikTok.' },
 ]
+
+const Redact = () => <span className="redact" aria-label="örnek değer" />
 
 export default function Home({ searchParams }: HomeProps) {
   // Supabase e-posta doğrulama bağlantısından gelen hata parametreleri giriş sayfasına yönlendirilir.
@@ -79,6 +81,10 @@ export default function Home({ searchParams }: HomeProps) {
 
   return (
     <div className="lp">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdGraph(webPageJsonLd('/', 'Influmatch | Influencer Bulma ve UGC İş Birliği Platformu', SITE_DESCRIPTION), faqJsonLd(FAQS)) }}
+      />
       <ProductStageHeader />
       <RevealOnScroll />
       <BackToTop />
@@ -87,85 +93,80 @@ export default function Home({ searchParams }: HomeProps) {
         <section className="hero">
           <div className="wrap">
             <div>
-              <span className="eyebrow">Instagram &amp; TikTok iş birlikleri</span>
               <h1>
                 İş birliğinin tamamı, <em>tek ekranda.</em>
               </h1>
-              <p className="lede">
-                Doğrulanmış influencer ve UGC üreticilerini bul, teklifini gönder, içeriği takip et, sonucu gör. Marka ile içerik
-                üreticisi arasında aracı yok.
-              </p>
+              <p className="lede">Doğrulanmış influencer ve UGC üreticilerini bul, teklifini gönder, içeriği ve sonucu tek yerden takip et.</p>
               <div className="cta-row">
                 <Link className="btn btn-primary" href="/signup">
-                  Ücretsiz hesap oluştur
-                  <ArrowIcon />
+                  Ücretsiz başla
+                  <ArrowRight aria-hidden />
                 </Link>
                 <a className="btn btn-ghost" href="#urun">
                   Ürünü gez
                 </a>
               </div>
-              <p className="note">Kayıt ücretsiz.</p>
+              <p className="note">Kayıt ücretsiz. Anlaşmalardan komisyon alınmaz.</p>
+              <Link className="aside" href="/sponsorluk">
+                <span className="eyebrow gold">Influmatch Sponsorluk</span>
+                <span className="t">
+                  <b>Kampanyanı bize bırak.</b> Program sponsorluğundan UGC ve influencer işlerine kadar süreci senin yerine biz yürütelim.
+                </span>
+                <span className="go">
+                  Sponsorluğu incele
+                  <ArrowRight aria-hidden />
+                </span>
+              </Link>
             </div>
 
-            <div className="scene" role="img" aria-label="Influmatch arayüzünden örnek görünüm: İşler listesi, yeni teklif kartı, sohbet ve iş akışı aşamaları">
-              <span className="label" aria-hidden="true">
+            <div className="scene" role="img" aria-label="Influmatch arayüzünden örnek görünüm: İşler listesi ve yeni teklif kartı">
+              <span className="label eyebrow" aria-hidden="true">
                 Örnek arayüz
               </span>
-              <div className="win s-jobs rv" aria-hidden="true">
-                <div className="win-bar">
-                  <span className="t">İşler</span>
+              <div className="win w-jobs" aria-hidden="true">
+                <div className="bar">
+                  <b>İşler</b>
                   <div className="tabs">
                     <span className="on">Aktif</span>
                     <span>Teklifler</span>
                     <span>Tamamlanan</span>
                   </div>
                 </div>
-                <div className="row">
+                <div className="row-j">
                   <span className="av" />
                   <div>
                     <div className="tt">Bahar koleksiyonu · Reels</div>
                     <div className="ss">Örnek marka · Instagram</div>
                   </div>
-                  <span className="chip prep">
-                    <i className="d" />
+                  <span className="stat">
+                    <i />
                     İçerik hazırlanıyor
                   </span>
                 </div>
-                <div className="row">
+                <div className="row-j">
                   <span className="av" />
                   <div>
                     <div className="tt">Ürün inceleme videosu</div>
                     <div className="ss">Örnek marka · TikTok</div>
                   </div>
-                  <span className="chip live">
-                    <i className="d" />
+                  <span className="stat live">
+                    <i />
                     Yayında
                   </span>
                 </div>
-                <div className="row">
-                  <span className="av" />
-                  <div>
-                    <div className="tt">Kahvaltı menüsü · Story</div>
-                    <div className="ss">Örnek marka · Instagram</div>
-                  </div>
-                  <span className="chip">
-                    <i className="d" />
-                    Görüşülüyor
-                  </span>
-                </div>
-                <div className="row">
+                <div className="row-j">
                   <span className="av" />
                   <div>
                     <div className="tt">Cilt bakımı UGC seti</div>
                     <div className="ss">Örnek marka · UGC</div>
                   </div>
-                  <span className="chip ok">
-                    <i className="d" />
+                  <span className="stat ok">
+                    <i />
                     Tamamlandı
                   </span>
                 </div>
               </div>
-              <div className="win s-offer rv d1" aria-hidden="true">
+              <div className="win w-offer" aria-hidden="true">
                 <div className="k">Yeni teklif</div>
                 <h3>Yaz kampanyası için kısa video</h3>
                 <div className="kv">
@@ -185,324 +186,84 @@ export default function Home({ searchParams }: HomeProps) {
                   <span className="mbtn">Soru sor</span>
                 </div>
               </div>
-              <div className="win s-chat rv d2" aria-hidden="true">
-                <div className="k">Mesajlar</div>
-                <div className="bub in">Taslağı yükledim, göz atabilir misin?</div>
-                <div className="bub out">Harika olmuş. Ürünü ilk saniyede gösterelim.</div>
-                <div className="seen">Görüldü</div>
-                <div className="typing">
-                  <span className="dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  yazıyor…
-                </div>
-              </div>
-              <div className="win s-flow rv d3" aria-hidden="true">
-                <div className="k">İş akışı</div>
-                <p className="cur">Şu an: İçerik hazırlanıyor</p>
-                <div className="stages">
-                  <span className="stg done">Görüşülüyor</span>
-                  <span className="stg now">İçerik</span>
-                  <span className="stg">Yayında</span>
-                  <span className="stg">Bitti</span>
-                </div>
-              </div>
             </div>
-          </div>
-        </section>
-
-        <section className="sec" id="nasil">
-          <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">Nasıl çalışır</span>
-              <h2>
-                Doğrula, bul, anlaş, <em>ölç.</em>
-              </h2>
-            </div>
-            <ol className="steps">
-              <li className="rv">
-                <div className="n">1</div>
-                <h3>Hesabını doğrula</h3>
-                <p>İçerik üreticisi biyografi koduyla, marka vergi levhası, kurumsal kimlik ve kurumsal e-postayla.</p>
-              </li>
-              <li className="rv d1">
-                <div className="n">2</div>
-                <h3>Keşfet ya da ilan aç</h3>
-                <p>Kategori, şehir, takipçi aralığı, etkileşim ve bütçeye göre süz.</p>
-              </li>
-              <li className="rv d2">
-                <div className="n">3</div>
-                <h3>Teklif gönder, anlaş</h3>
-                <p>Doğrudan teklif, ilan başvurusu ya da kampanyayla toplu davet.</p>
-              </li>
-              <li className="rv d3">
-                <div className="n">4</div>
-                <h3>Yayını takip et</h3>
-                <p>Aşamaları izle, yayın linkini kaydet, sonuç raporunu gör.</p>
-              </li>
-            </ol>
           </div>
         </section>
 
         <section className="sec" id="urun">
           <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">Ürünün içinden</span>
-              <h2>
-                Her adımın <em>kendi ekranı</em> var.
-              </h2>
-              <p>Aşağıdaki parçalar Influmatch&apos;teki gerçek akışların sadeleştirilmiş görünümleridir.</p>
-            </div>
-
-            <div className="feat">
-              <div className="copy rv">
-                <span className="eyebrow">Keşfet</span>
-                <h3>
-                  Aradığın profili <em>filtrelerle</em> bul.
-                </h3>
-                <p>Kategori, şehir, takipçi aralığı, etkileşim ve bütçe. Listede yalnızca doğrulanmış profiller yer alır.</p>
+            <div className="head">
+              <div>
+                <span className="eyebrow">Ürünün içinden</span>
+                <h2>
+                  Her adımın <em>kendi ekranı</em> var.
+                </h2>
               </div>
-              <div className="stage-ui rv d1" aria-hidden="true">
-                <div className="win">
-                  <div className="filters">
-                    <span className="chip sel">Kategori: Güzellik</span>
-                    <span className="chip sel">Şehir: İstanbul</span>
-                    <span className="chip">Takipçi aralığı</span>
-                    <span className="chip">Etkileşim</span>
-                    <span className="chip">Bütçe</span>
+              <p>Keşiften sonuca üç ekran. Aşağıdaki parçalar Influmatch&apos;teki gerçek akışların sadeleştirilmiş görünümleridir.</p>
+            </div>
+            <div className="feats">
+              <div className="feat rv">
+                <div className="mini" aria-hidden="true">
+                  <div className="chips">
+                    <span className="chipx sel">Güzellik</span>
+                    <span className="chipx sel">İstanbul</span>
+                    <span className="chipx">Takipçi</span>
+                    <span className="chipx">Bütçe</span>
                   </div>
-                  <div className="grid-res">
-                    {[0, 1, 2].map((i) => (
-                      <div className="res" key={i}>
-                        <div className="img">
-                          <span>Profil görseli</span>
-                        </div>
-                        <div className="m">
-                          <b>Örnek profil</b>
-                          <VerifiedMark />
-                        </div>
-                      </div>
-                    ))}
+                  <div className="thumbs">
+                    <span />
+                    <span />
+                    <span />
                   </div>
                 </div>
+                <h3>Keşfet</h3>
+                <p>Kategori, şehir, takipçi aralığı, etkileşim ve bütçe. Listede yalnızca doğrulanmış profiller.</p>
               </div>
-            </div>
-
-            <div className="feat flip">
-              <div className="copy rv">
-                <span className="eyebrow">Teklif, ilan, kampanya</span>
-                <h3>
-                  Tek profile teklif, <em>çok profile</em> davet.
-                </h3>
-                <ul className="ticks">
-                  <li>
-                    <TickIcon />
-                    Doğrudan teklif gönder.
-                  </li>
-                  <li>
-                    <TickIcon />
-                    İlan aç, gelen başvuruları değerlendir.
-                  </li>
-                  <li>
-                    <TickIcon />
-                    Kampanyada bir brief&apos;i seçtiğin profillere toplu gönder.
-                  </li>
-                </ul>
-              </div>
-              <div className="stage-ui rv d1" aria-hidden="true">
-                <div className="win">
-                  <div className="seg">
-                    <span>Doğrudan teklif</span>
-                    <span>İlan</span>
-                    <span className="on">Kampanya</span>
+              <div className="feat rv d1">
+                <div className="mini" aria-hidden="true">
+                  <div className="cap">Şu an: Yayında</div>
+                  <div className="stages">
+                    <span className="d" />
+                    <span className="d" />
+                    <span className="n" />
+                    <span />
                   </div>
-                  <div className="brief">
-                    <div className="eyebrow">Brief</div>
-                    <h4>Yeni sezon ürün tanıtımı</h4>
-                    <div className="kv">
-                      <span>Platform</span>
-                      <span>Instagram, TikTok</span>
-                    </div>
-                    <div className="kv">
-                      <span>Bütçe / profil</span>
+                  <div className="kv push">
+                    <span>Revize</span>
+                    <span>1 / 2</span>
+                  </div>
+                  <div className="kv">
+                    <span>Ödeme teyidi</span>
+                    <span>Bekleniyor</span>
+                  </div>
+                </div>
+                <h3>Anlaş ve takip et</h3>
+                <p>Anlaşma özeti, teslimatlar, revize sayacı, yayın linki ve ödeme teyidi aynı yerde.</p>
+              </div>
+              <div className="feat rv d2">
+                <div className="mini" aria-hidden="true">
+                  <div className="cap">Sonuç raporu · yayın linkinden</div>
+                  <div className="bars">
+                    <div>
+                      Beğeni
                       <Redact />
                     </div>
-                    <div className="pick">
-                      {[0, 1, 2, 3].map((i) => (
-                        <span key={i}>
-                          <i className="av" />
-                          Örnek profil
-                        </span>
-                      ))}
+                    <div>
+                      İzlenme
+                      <Redact />
                     </div>
-                    <span className="mbtn solid">Toplu davet gönder</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="feat">
-              <div className="copy rv">
-                <span className="eyebrow">İş birliği akışı</span>
-                <h3>
-                  Anlaşmadan ödemeye, <em>hiçbir şey</em> kaybolmaz.
-                </h3>
-                <p>
-                  Görüşülüyor, İçerik hazırlanıyor, Yayında, Tamamlandı. Her aşamada anlaşma özeti, teslimatlar, revize sayacı, yayın
-                  linki ve ödeme teyidi aynı yerde.
-                </p>
-              </div>
-              <div className="stage-ui rv d1" aria-hidden="true">
-                <div className="win deal">
-                  <div className="h">
-                    <b>Bahar koleksiyonu · Reels</b>
-                    <span className="chip live">
-                      <i className="d" />
-                      Yayında
-                    </span>
-                  </div>
-                  <div className="stages">
-                    <span className="stg done">Görüşülüyor</span>
-                    <span className="stg done">İçerik hazırlanıyor</span>
-                    <span className="stg now">Yayında</span>
-                    <span className="stg">Tamamlandı</span>
-                  </div>
-                  <div className="cols">
-                    <div className="box">
-                      <div className="k">Anlaşma özeti</div>
-                      <div className="kv">
-                        <span>Platform</span>
-                        <span>Instagram</span>
-                      </div>
-                      <div className="kv">
-                        <span>Ücret</span>
-                        <Redact />
-                      </div>
+                    <div>
+                      Yorum
+                      <Redact />
                     </div>
-                    <div className="box">
-                      <div className="k">Teslimatlar</div>
-                      <div className="chk on">
-                        <i />
-                        Reels videosu
-                      </div>
-                      <div className="chk on">
-                        <i />
-                        Kapak görseli
-                      </div>
-                      <div className="chk">
-                        <i />
-                        Story paylaşımı
-                      </div>
-                    </div>
-                    <div className="box">
-                      <div className="k">Revize sayacı</div>
-                      <div style={{ fontSize: 13 }}>1 / 2 revize kullanıldı</div>
-                      <div className="rev">
-                        <i className="u" />
-                        <i />
-                      </div>
-                    </div>
-                    <div className="box">
-                      <div className="k">Yayın ve ödeme</div>
-                      <div className="kv">
-                        <span>Yayın linki</span>
-                        <span>instagram.com/reel/…</span>
-                      </div>
-                      <div className="kv" style={{ border: 0 }}>
-                        <span>Ödeme teyidi</span>
-                        <span>Bekleniyor</span>
-                      </div>
+                    <div>
+                      1000 izlenme başı
+                      <Redact />
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="feat flip">
-              <div className="copy rv">
-                <span className="eyebrow">Sonuç raporu</span>
-                <h3>
-                  Yayın linkinden, <em>net</em> sonuç.
-                </h3>
-                <p>Beğeni, yorum ve izlenme yayın linkinden gelir. Harcamanın karşılığını 1000 izlenme başı maliyetle görürsün.</p>
-              </div>
-              <div className="stage-ui rv d1" aria-hidden="true">
-                <div className="win">
-                  <div className="win-bar">
-                    <span className="t">Sonuç raporu</span>
-                    <span className="chip ok" style={{ marginLeft: 'auto' }}>
-                      <i className="d" />
-                      Tamamlandı
-                    </span>
-                  </div>
-                  <div className="metrics">
-                    <div className="metric">
-                      <div className="k">Beğeni</div>
-                      <div className="v">
-                        <Redact size="lg" />
-                      </div>
-                    </div>
-                    <div className="metric">
-                      <div className="k">Yorum</div>
-                      <div className="v">
-                        <Redact size="lg" />
-                      </div>
-                    </div>
-                    <div className="metric">
-                      <div className="k">İzlenme</div>
-                      <div className="v">
-                        <Redact size="lg" />
-                      </div>
-                    </div>
-                    <div className="metric">
-                      <div className="k">Kaynak</div>
-                      <div className="v" style={{ fontSize: 13 }}>
-                        Yayın linki
-                      </div>
-                    </div>
-                    <div className="metric wide">
-                      <div className="k">1000 izlenme başı maliyet</div>
-                      <Redact size="lg" ink />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="feat">
-              <div className="copy rv">
-                <span className="eyebrow">Mesajlaşma</span>
-                <h3>
-                  Karşı tarafa <em>doğrudan</em> ulaş.
-                </h3>
-                <p>
-                  Teklif ya da ilan başvurusundan sonra sohbet açılır. Brief, taslak ve yayın tarihi aracı olmadan, işin hemen yanında
-                  konuşulur.
-                </p>
-              </div>
-              <div className="stage-ui rv d1" aria-hidden="true">
-                <div className="win">
-                  <div className="chat-h">
-                    <span className="av" style={{ width: 28, height: 28 }} />
-                    Örnek profil
-                    <span className="st">Bahar koleksiyonu · Reels</span>
-                  </div>
-                  <div className="chat">
-                    <div className="bub in">Revizeyi yükledim, müzik değişti.</div>
-                    <div className="bub out">Teşekkürler, bu hali çok iyi. Yayın tarihini onaylıyorum.</div>
-                    <div className="seen">Görüldü</div>
-                    <div className="typing">
-                      <span className="dots">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      yazıyor…
-                    </div>
-                  </div>
-                </div>
+                <h3>Ölç</h3>
+                <p>Beğeni, yorum ve izlenme yayın linkinden; harcamanın karşılığı 1000 izlenme başı maliyetle.</p>
               </div>
             </div>
           </div>
@@ -510,93 +271,105 @@ export default function Home({ searchParams }: HomeProps) {
 
         <section className="sec" id="dogrulama">
           <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">Doğrulama ve güven</span>
-              <h2>
-                Herkes <em>doğrulanmış.</em> İki taraf da.
-              </h2>
-              <p>Keşfet&apos;te yalnızca doğrulanmış profiller görünür; markalar da şirket bilgileriyle doğrulanır.</p>
-            </div>
-            <div className="vgrid">
-              <div className="win vcard rv">
-                <span className="eyebrow">Influencer ve UGC üreticisi</span>
-                <h3>Biyografine bir kod ekle.</h3>
-                <p>Panelde sana özel bir kod oluşur. Instagram ya da TikTok biyografine eklediğinde hesabın doğrulanır.</p>
-                <div className="code">
-                  <span style={{ fontSize: 13, color: 'var(--muted)' }}>Doğrulama kodun (örnek)</span>
-                  <b>IM-7K2Q</b>
-                </div>
-                <div className="bio" aria-hidden="true">
-                  Biyografi: İçerik üreticisi · İstanbul <mark>IM-7K2Q</mark>
-                </div>
-              </div>
-              <div className="win vcard rv d1">
-                <span className="eyebrow">Marka</span>
-                <h3>Şirketin, belgeleriyle.</h3>
-                <p>Marka hesapları üç adımda doğrulanır.</p>
-                <div className="chk on">
-                  <i />
-                  Vergi levhası
-                </div>
-                <div className="chk on">
-                  <i />
-                  Kurumsal kimlik
-                </div>
-                <div className="chk on">
-                  <i />
-                  Şirket alan adlı kurumsal e-posta (ad@sirketiniz.com)
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="spot" id="spotlight">
-          <div className="wrap">
-            <div className="spot-card rv">
+            <div className="head">
               <div>
-                <span className="eyebrow">Ücretli görünürlük paketi</span>
+                <span className="eyebrow">Doğrulama ve güven</span>
                 <h2>
-                  <em>Spotlight</em>
+                  Herkes doğrulanmış. <em>İki taraf da.</em>
                 </h2>
               </div>
-              <ul>
-                <li>
-                  <b>Keşifte öncelik</b>
-                  <span>Aramalarda daha üstte görün.</span>
-                </li>
-                <li>
-                  <b>Eşleşme önerileri</b>
-                  <span>Sana uygun profiller ya da markalar önerilir.</span>
-                </li>
-                <li>
-                  <b>Sonuç raporları</b>
-                  <span>İş birliklerinin sonuçlarını ayrıntılı izle.</span>
-                </li>
-              </ul>
-              <div>
-                <div className="p">Influencer ve marka paketleri</div>
-                <small>Aylık ya da yıllık; ayrıntılar paket sayfasında.</small>
-                <Link className="btn btn-ghost" href="/spotlight">
-                  Spotlight&apos;ı incele
-                </Link>
+              <p>Keşfet&apos;te yalnızca doğrulanmış profiller görünür; markalar da şirket bilgileriyle doğrulanır.</p>
+            </div>
+            <div className="verify">
+              <div className="rv">
+                <span className="eyebrow">Influencer ve UGC üreticisi</span>
+                <h3>Biyografine bir kod ekle.</h3>
+                <p>Panelde sana özel bir kod oluşur; biyografine eklediğinde hesabın doğrulanır.</p>
+                <div className="code">
+                  Örnek kod <b>IM-7K2Q</b>
+                </div>
+              </div>
+              <div className="rv d1">
+                <span className="eyebrow">Marka</span>
+                <h3>Şirketin, belgeleriyle.</h3>
+                <p>Vergi levhası, kurumsal kimlik ve şirket alan adlı kurumsal e-posta (ad@sirketiniz.com).</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="sec" id="sss">
+        <section className="spon" id="sponsorluk">
           <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">S.S.S.</span>
-              <h2>Sık sorulanlar</h2>
+            <div>
+              <span className="eyebrow gold">Influmatch Sponsorluk</span>
+              <h2>
+                Büyük işleri <em>biz yürütürüz.</em>
+              </h2>
+              <p className="lede">Program ve yayın sponsorluğu, yönetilen UGC ve influencer kampanyaları. Tek muhatap, ayrı hizmet sözleşmesi.</p>
+              <div className="cta-row">
+                <Link className="btn btn-primary" href="/sponsorluk#gorusme">
+                  Görüşme talep et
+                  <ArrowUpRight aria-hidden />
+                </Link>
+                <Link className="btn btn-ghost" href="/sponsorluk">
+                  Nasıl çalışır
+                </Link>
+              </div>
+              <p className="small">
+                Ücretli bir hizmettir; kapsam ve bedel görüşmede belirlenir. Platformdaki kendi kendine eşleştirme ücretsiz ve komisyonsuz kalır.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt className="eyebrow">Markalar</dt>
+                <dd>
+                  <b>Programınızı bulalım.</b>
+                  <span>YouTube programı, podcast ya da yayıncıyla sponsorluk; veya kampanyanızın tamamı.</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Programlar</dt>
+                <dd>
+                  <b>Sponsorunuzu bulalım.</b>
+                  <span>Reklam alanınıza uygun markalar; görüşmeden yayına takip.</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Üreticiler</dt>
+                <dd>
+                  <b>Ücret alınmaz.</b>
+                  <span>İçerik üreticisinden Influmatch Sponsorluk için ücret alınmaz.</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="sec" id="sss" style={{ borderTop: 0 }}>
+          <div className="wrap">
+            <div className="spot-row rv" id="spotlight">
+              <div>
+                <span className="eyebrow">Ücretli görünürlük paketi</span>
+                <h3>Spotlight</h3>
+                <p>Keşifte öncelik, eşleşme önerileri, sonuç raporları. Aylık ya da yıllık.</p>
+              </div>
+              <Link className="btn btn-ghost" href="/spotlight">
+                Spotlight&apos;ı incele
+              </Link>
+            </div>
+
+            <div className="head" style={{ marginTop: 'clamp(88px, 11vw, 152px)' }}>
+              <div>
+                <span className="eyebrow">S.S.S.</span>
+                <h2>Sık sorulanlar</h2>
+              </div>
             </div>
             <div className="faq">
               {FAQS.map((item) => (
                 <details key={item.q}>
                   <summary>
                     {item.q}
-                    <ChevronIcon />
+                    <Plus aria-hidden />
                   </summary>
                   <p>{item.a}</p>
                 </details>
@@ -610,26 +383,20 @@ export default function Home({ searchParams }: HomeProps) {
             <h2>
               İlk iş birliğini <em>bugün</em> kur.
             </h2>
-            <p>Marka ya da içerik üreticisi olarak ücretsiz kaydol, hesabını doğrula, ilk teklifini gönder ya da al.</p>
-            <Link className="btn btn-primary" href="/signup">
-              Ücretsiz başla
-              <ArrowIcon />
-            </Link>
+            <div className="cta-row">
+              <Link className="btn btn-primary" href="/signup">
+                Ücretsiz başla
+                <ArrowRight aria-hidden />
+              </Link>
+              <Link className="btn btn-ghost" href="/login">
+                Giriş yap
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="ftr">
-        <div className="wrap">
-          <span>© {new Date().getFullYear()} Influmatch</span>
-          <nav aria-label="Alt bilgi">
-            <Link href="/spotlight">Spotlight</Link>
-            <Link href="/legal">Yasal</Link>
-            <Link href="/legal?tab=privacy">Gizlilik</Link>
-            <Link href="/feedback">Geri bildirim</Link>
-          </nav>
-        </div>
-      </footer>
+      <PremiumFooter />
     </div>
   )
 }

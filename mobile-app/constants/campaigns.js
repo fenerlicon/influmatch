@@ -1,4 +1,4 @@
-// Kampanya sabitleri (3.19); web lib/campaigns-shared.ts ile aynı tutulmalı. Doğrulama sunucuda.
+// Kampanya sabitleri (3.19); web lib/campaigns/campaigns-shared.ts ile aynı tutulmalı. Doğrulama sunucuda.
 
 export const CAMPAIGN_STATUS_LABELS = { draft: 'Taslak', active: 'Aktif', completed: 'Tamamlandı', archived: 'Arşiv' };
 export const CAMPAIGN_STATUS_TONES = { draft: 'neutral', active: 'gold', completed: 'success', archived: 'neutral' };

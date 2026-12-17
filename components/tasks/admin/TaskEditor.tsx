@@ -13,7 +13,7 @@ import {
   TASK_AUDIENCE_LABELS,
   type TaskKind,
   type TaskRow,
-} from '@/lib/tasks-shared'
+} from '@/lib/tasks/tasks-shared'
 import { Button, Field, Input, Modal, Select, Switch, Textarea } from '@/components/ui'
 
 export type EditableTask = TaskRow

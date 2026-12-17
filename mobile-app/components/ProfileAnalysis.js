@@ -4,7 +4,7 @@ import { Lock, TrendingUp } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { Card, Section, Text, Notice, Segment, colors, ICON_STROKE } from './ui';
 
-// Profil analizi (10.3-S25): web profil istatistik kartındaki kural tabanlı analizle aynı (lib/profile-analysis.ts).
+// Profil analizi (10.3-S25): web profil istatistik kartındaki kural tabanlı analizle aynı (lib/profile/profile-analysis.ts).
 // Veri ve seviye kontrolü sunucuda (/api/mobile/analysis): "Genel Özet" herkese, "Kampanya ROI" yalnızca marka izleyiciye
 // listelenir ve yalnızca Marka Pro'da içerik döner; değilse kilit kartı (fiyat yok).
 const LOCK_TEXT = 'Kampanya ROI analizi Spotlight Pro marka paketine dahildir.';

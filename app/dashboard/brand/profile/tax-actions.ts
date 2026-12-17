@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { createTaxUploadUrlAs, ownTaxDocumentUrlAs, submitTaxCertificateAs, type TaxSubmitResult, type TaxUploadUrlResult } from '@/lib/brand-verification'
+import { createTaxUploadUrlAs, ownTaxDocumentUrlAs, submitTaxCertificateAs, type TaxSubmitResult, type TaxUploadUrlResult } from '@/lib/verification/brand-verification'
 
 /**
  * Vergi levhası için imzalı yükleme adresi ister (günlük sınır ve ön koşullar burada kontrol edilir).
@@ -24,7 +24,7 @@ export async function requestTaxUploadUrl(extension: string): Promise<TaxUploadU
 
 /**
  * Marka, vergi levhasını imzalı adresle tax-documents/{userId}/... yoluna yükledikten sonra bu işlemi çağırır.
- * Kurallar lib/brand-verification.ts içinde (mobil ile ortak).
+ * Kurallar lib/verification/brand-verification.ts içinde (mobil ile ortak).
  */
 export async function submitTaxCertificate(filePath: string): Promise<TaxSubmitResult> {
   const supabase = createSupabaseServerClient()

@@ -13,7 +13,7 @@ interface ListItem {
   name: string
 }
 
-// Listeler doğrulanmış markalara açık; ücretsiz marka sınırları açılınca yalnızca Spotlight markalara (lib/favorites.ts, SYSTEM_MAP 3.17).
+// Listeler doğrulanmış markalara açık; ücretsiz marka sınırları açılınca yalnızca Spotlight markalara (lib/discovery/favorites.ts, SYSTEM_MAP 3.17).
 export default function ListsManager({ initialLists }: { initialLists: ListItem[] }) {
   const router = useRouter()
   const [lists, setLists] = useState(initialLists)

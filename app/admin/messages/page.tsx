@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import MessageReportsPanel from '@/components/admin/MessageReportsPanel'
 
@@ -7,26 +7,7 @@ import MessageReportsPanel from '@/components/admin/MessageReportsPanel'
 export const revalidate = 0
 
 export default async function AdminMessagesPage() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    redirect('/login')
-  }
-
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    redirect('/dashboard')
-  }
+  await requireAdminPage('reports')
 
   // Fetch message reports with related data
   // Kullanıcı e-postaları istemci rollerine kapalı; admin ekranı service role ile okur.

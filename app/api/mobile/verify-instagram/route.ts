@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { getBearerUser } from '@/lib/mobile-auth'
-import { issueVerificationCode, refreshInstagramAccount } from '@/lib/social-stats'
+import { getBearerUser } from '@/lib/account/mobile-auth'
+import { issueVerificationCode, refreshInstagramAccount } from '@/lib/profile/social-stats'
 
 export async function POST(request: Request) {
     try {

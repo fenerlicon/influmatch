@@ -14,7 +14,7 @@ import {
   appealFileExtension,
   type AppealStatus,
   type DecisionView,
-} from '@/lib/moderation-shared'
+} from '@/lib/moderation/moderation-shared'
 
 const STATUS_TONE: Record<AppealStatus, ChipTone> = { open: 'warning', accepted: 'success', rejected: 'danger' }
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/webp'

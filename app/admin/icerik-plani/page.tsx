@@ -1,6 +1,6 @@
 import ContentPlanBoard from '@/components/content-plan/ContentPlanBoard'
 import { Notice } from '@/components/ui'
-import { loadContentPlan } from '@/lib/content-plan'
+import { loadContentPlan } from '@/lib/content-plan/content-plan'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 export const revalidate = 0

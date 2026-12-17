@@ -1,6 +1,6 @@
 'use client'
 
-import { START_CONVERSATION_NOTE } from '@/lib/collaboration-workspace-shared'
+import { START_CONVERSATION_NOTE } from '@/lib/collaborations/collaboration-workspace-shared'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'

@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { applyToAdvertAs, cancelApplicationAs, type ApplyInput } from '@/lib/adverts'
-import { createAdvertAlertAs, deleteAdvertAlertAs, setAdvertSavedAs, type AdvertAlertInput } from '@/lib/advert-alerts'
+import { applyToAdvertAs, cancelApplicationAs, type ApplyInput } from '@/lib/adverts/adverts'
+import { createAdvertAlertAs, deleteAdvertAlertAs, setAdvertSavedAs, type AdvertAlertInput } from '@/lib/adverts/advert-alerts'
 
-// Başvuru kuralları lib/adverts.ts'te, kaydetme ve alarmlar lib/advert-alerts.ts'te (mobil uçlar da aynı kodu kullanır).
+// Başvuru kuralları lib/adverts/adverts.ts'te, kaydetme ve alarmlar lib/adverts/advert-alerts.ts'te (mobil uçlar da aynı kodu kullanır).
 
 export async function applyToAdvert(payload: ApplyInput) {
   const supabase = createSupabaseServerClient()

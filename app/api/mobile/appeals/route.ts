@@ -1,11 +1,11 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { MODERATION_SUBJECT_TYPES, createAppealUploadUrlAs, loadUserDecisions, submitAppealAs, type ModerationSubjectType } from '@/lib/moderation'
+import { MODERATION_SUBJECT_TYPES, createAppealUploadUrlAs, loadUserDecisions, submitAppealAs, type ModerationSubjectType } from '@/lib/moderation/moderation'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Kullanıcının kendi ret kararları + itiraz durumu (2026-10-26): { available, decisions }. Kurallar web ile aynı (lib/moderation.ts).
+ * Kullanıcının kendi ret kararları + itiraz durumu (2026-10-26): { available, decisions }. Kurallar web ile aynı (lib/moderation/moderation.ts).
  * ?type=account|tax_document|task_submission (isteğe bağlı), ?ids=<kayıt kimlikleri, virgülle> (isteğe bağlı).
  * Reddedilmiş hesap da oturum token'ıyla çağırabilir (ret ekranındaki itiraz).
  */

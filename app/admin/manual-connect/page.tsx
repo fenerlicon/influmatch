@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { Link2 } from 'lucide-react'
-import { adminManualConnectInstagram } from '@/app/admin/actions'
+import { adminManualConnectInstagram } from '@/app/admin/_actions/instagram'
 import { Button, Card, CardBody, Field, Input, Notice, PageHeader } from '@/components/ui'
 
 type Outcome = { ok: true; message: string; posts: string[] } | { ok: false; message: string }

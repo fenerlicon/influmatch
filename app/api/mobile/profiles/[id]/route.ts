@@ -1,11 +1,11 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { availabilityOf, getProfileForViewer } from '@/lib/profile-reads'
-import { getPortfolioForProfile } from '@/lib/portfolio-results'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { availabilityOf, getProfileForViewer } from '@/lib/profile/profile-reads'
+import { getPortfolioForProfile } from '@/lib/collaborations/portfolio-results'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Profil detayı (mobil InfluencerDetail). Web profil sayfasıyla aynı kural (lib/profile-reads.ts):
+ * Profil detayı (mobil InfluencerDetail). Web profil sayfasıyla aynı kural (lib/profile/profile-reads.ts):
  * { status: 'ok', profile, socialAccounts } | { status: 'brand_unverified', verificationStatus }
  * | { status: 'wheel_blocked', profilesPerSpin, windowHours, expiresAt } | 404.
  * availability: geçerli müsaitlik (3.19; bitiş tarihi geçmiş "dolu" = "iş alıyorum").

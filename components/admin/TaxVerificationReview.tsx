@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react'
 import { CheckCircle2, ExternalLink, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
-import { rejectTaxVerification } from '@/app/admin/actions'
+import { rejectTaxVerification } from '@/app/admin/_actions/verification'
 import { getTaxDocumentUrl } from '@/app/admin/tax-document-actions'
-import type { AdminTaxVerification } from '@/lib/tax-verification'
+import type { AdminTaxVerification } from '@/lib/verification/tax-verification'
 import { Button, Chip, type ChipTone } from '@/components/ui'
 import { RejectReasonFields, isReasonReady, type RejectReasonValue } from '@/components/admin/RejectReasonDialog'
 

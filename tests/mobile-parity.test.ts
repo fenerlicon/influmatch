@@ -1,29 +1,29 @@
 // Mobil uygulamadaki sabit kopyaları (mobile-app/constants/*) web'deki asıl kaynakla aynı mı?
 // Dosya başlıkları "aynı tutulmalı" diyor; bu test unutulan güncellemeyi yakalar.
 import { describe, expect, it } from 'vitest'
-import * as webPlans from '@/lib/spotlight-plans'
+import * as webPlans from '@/lib/spotlight/spotlight-plans'
 import * as mobilePlans from '@/mobile-app/constants/spotlightPlans.js'
-import * as webAlerts from '@/lib/advert-alerts-shared'
+import * as webAlerts from '@/lib/adverts/advert-alerts-shared'
 import * as mobileAlerts from '@/mobile-app/constants/advertAlerts.js'
-import * as webWorkspace from '@/lib/collaboration-workspace-shared'
+import * as webWorkspace from '@/lib/collaborations/collaboration-workspace-shared'
 import * as mobileWorkspace from '@/mobile-app/constants/collaborationWorkspace.js'
-import * as webAvailability from '@/lib/availability-shared'
+import * as webAvailability from '@/lib/profile/availability-shared'
 import * as mobileAvailability from '@/mobile-app/constants/availability.js'
-import * as webCampaigns from '@/lib/campaigns-shared'
+import * as webCampaigns from '@/lib/campaigns/campaigns-shared'
 import * as mobileCampaigns from '@/mobile-app/constants/campaigns.js'
-import * as webModeration from '@/lib/moderation-shared'
+import * as webModeration from '@/lib/moderation/moderation-shared'
 import * as mobileModeration from '@/mobile-app/constants/moderation.js'
-import * as webConsent from '@/lib/consent-shared'
+import * as webConsent from '@/lib/account/consent-shared'
 import * as mobileConsent from '@/mobile-app/constants/consent.js'
-import * as webTrust from '@/lib/collaboration-trust-shared'
+import * as webTrust from '@/lib/collaborations/collaboration-trust-shared'
 import * as mobileTrust from '@/mobile-app/constants/trust.js'
-import * as webInflucash from '@/lib/influcash-shared'
+import * as webInflucash from '@/lib/influcash/influcash-shared'
 import * as mobileInflucash from '@/mobile-app/constants/influcash.js'
-import * as webDeliverableFiles from '@/lib/deliverable-files-shared'
+import * as webDeliverableFiles from '@/lib/collaborations/deliverable-files-shared'
 import * as mobileDeliverableFiles from '@/mobile-app/constants/deliverableFiles.js'
-import * as webShipping from '@/lib/collaboration-shipping-shared'
+import * as webShipping from '@/lib/collaborations/collaboration-shipping-shared'
 import * as mobileShipping from '@/mobile-app/constants/shipping.js'
-import * as webPhone from '@/lib/phone-shared'
+import * as webPhone from '@/lib/account/phone-shared'
 import * as mobilePhone from '@/mobile-app/constants/phone.js'
 import { INFLUENCER_CATEGORIES } from '@/utils/categories'
 import { INFLUENCER_CATEGORIES as MOBILE_INFLUENCER_CATEGORIES } from '@/mobile-app/constants/categories.js'
@@ -170,13 +170,13 @@ describe('web ↔ mobil sabitleri', () => {
 
 describe('avukat ekran metinleri (2026-12-07)', () => {
   it('vergi levhası notları aynı', async () => {
-    const web = await import('@/lib/tax-upload-notes')
+    const web = await import('@/lib/verification/tax-upload-notes')
     const mobile = await import('@/mobile-app/constants/taxUploadNotes.js')
     expect(mobile.TAX_UPLOAD_NOTE).toBe(web.TAX_UPLOAD_NOTE)
     expect(mobile.TAX_UPLOAD_MASK_HINT).toBe(web.TAX_UPLOAD_MASK_HINT)
   })
   it('hesap silme notu aynı', async () => {
-    const web = await import('@/lib/account-deletion-notes')
+    const web = await import('@/lib/account/account-deletion-notes')
     const mobile = await import('@/mobile-app/constants/accountDeletion.js')
     expect(mobile.DELETE_ACCOUNT_NOTICE).toBe(web.DELETE_ACCOUNT_NOTICE)
   })

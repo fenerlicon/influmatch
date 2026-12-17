@@ -24,7 +24,7 @@ import {
   updateSubscription,
   type SubscriptionRow,
 } from '@/lib/payments/subscriptions'
-import { loadPromoPeriod } from '@/lib/tasks-promo'
+import { loadPromoPeriod } from '@/lib/tasks/tasks-promo'
 
 function trDate(iso: string | null | undefined) {
   if (!iso) return ''

@@ -1,6 +1,6 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { campaignCsvFilename, campaignDashboardCsv, campaignFeaturesFor, getCampaignDashboardAs } from '@/lib/campaigns'
-import { buildCampaignResults } from '@/lib/post-metrics'
+import { campaignCsvFilename, campaignDashboardCsv, campaignFeaturesFor, getCampaignDashboardAs } from '@/lib/campaigns/campaigns'
+import { buildCampaignResults } from '@/lib/collaborations/post-metrics'
 
 export const dynamic = 'force-dynamic'
 

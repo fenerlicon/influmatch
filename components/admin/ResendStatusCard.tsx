@@ -1,5 +1,5 @@
 import { CheckCircle2, Info, Mail } from 'lucide-react'
-import { domainStatusLabel, type ResendStatus } from '@/lib/resend-status-shared'
+import { domainStatusLabel, type ResendStatus } from '@/lib/notifications/resend-status-shared'
 import { Card, CardBody, CardHeader, Chip, Notice, type ChipTone } from '@/components/ui'
 import { cn } from '@/utils/cn'
 

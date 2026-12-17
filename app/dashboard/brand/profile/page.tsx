@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import BrandProfileForm from '@/components/brand/BrandProfileForm'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { loadLatestDecision } from '@/lib/moderation'
+import { loadLatestDecision } from '@/lib/moderation/moderation'
 
 export default async function BrandProfileSettingsPage() {
   const supabase = createSupabaseServerClient()

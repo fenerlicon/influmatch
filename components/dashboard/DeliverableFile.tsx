@@ -1,6 +1,6 @@
 'use client'
 
-// Teslimat taslak dosyası (R2, teslim kilidi; lib/deliverable-files.ts, 2026-11-24).
+// Teslimat taslak dosyası (R2, teslim kilidi; lib/collaborations/deliverable-files.ts, 2026-11-24).
 // - DeliverableFileUpload: influencer dosyayı doğrudan R2'ye yükler (imzalı PUT, ilerleme çubuğu); bitince referansı forma verir.
 // - DeliverableFilePreview: iki taraf da uygulama içinde önizler (10 dakikalık bağlantı); indirme influencer'a her zaman,
 //   markaya "Ödeme alındı"dan sonra açık. Önizleme oynatıcısında indirme menüsü kapalı (ekran kaydı engellenemez).
@@ -15,7 +15,7 @@ import {
   deliverableFileExtension,
   deliverableFileKind,
   deliverableFileMaxBytes,
-} from '@/lib/deliverable-files-shared'
+} from '@/lib/collaborations/deliverable-files-shared'
 
 function putWithProgress(url: string, file: File, contentType: string, onProgress: (pct: number) => void): Promise<boolean> {
   return new Promise((resolve) => {

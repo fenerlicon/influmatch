@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Link2, Unlink } from 'lucide-react'
 import { getAttachables, linkToCampaign } from '@/app/dashboard/brand/campaigns/actions'
 import { Button, Card, CardBody, CardHeader, Chip, Select } from '@/components/ui'
-import { CAMPAIGN_OFFER_STATUS_LABELS, type CampaignOfferStatus } from '@/lib/campaigns-shared'
+import { CAMPAIGN_OFFER_STATUS_LABELS, type CampaignOfferStatus } from '@/lib/campaigns/campaigns-shared'
 
 interface Props {
   campaignId: string

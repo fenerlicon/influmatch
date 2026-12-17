@@ -99,7 +99,7 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
     sayfalarında "Google ile devam et / kaydol" (`components/auth/GoogleSignInButton.tsx`, Supabase OAuth PKCE → `/auth/callback`), mobilde
     `mobile-app/lib/googleAuth.js` (uygulama içi tarayıcı, `influmatch://auth/callback`; `app.json` `scheme`, `expo-web-browser` + `expo-linking`).
     Kayıtta yalnızca influencer / UGC için (markalar kurumsal e-postayla); yeni Google hesabı influencer rolüyle açılır. Kullanım Koşulları onayı ve davet kodu
-    onboarding'de istenir, onaysız profil kaydedilmez (`lib/oauth-signup.ts`, `saveOnboarding`); onay `consent_records`'a, davet `user_invites`'a sunucuda yazılır.
+    onboarding'de istenir, onaysız profil kaydedilmez (`lib/account/oauth-signup.ts`, `saveOnboarding`); onay `consent_records`'a, davet `user_invites`'a sunucuda yazılır.
     E-postayla kayıtlı hesap aynı Gmail ile Google'a basarsa Supabase kimliği bağlar, mevcut hesaba girer. **Bayrak kapalı:** web
     `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`, mobil `GOOGLE_AUTH_ENABLED` (lib/googleAuth.js); önce Google Cloud OAuth istemcisi + Supabase Google sağlayıcısı
     + yönlendirme adresleri (`docs/SETUP.md` "Google ile giriş"). Not: iOS mağaza yayınında Google ile giriş varsa Apple ile giriş de istenir (App Store 4.8).
@@ -124,11 +124,11 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
   - ✅ ~~**1.6-N1**~~ (2026-11-24, kullanıcı kararı: zorunlu telefon, yalnızca platform görür; isteğe bağlı pazarlama izni) Influencer, UGC ve marka için
     telefon numarası onboarding'de zorunlu (web + mobil); numarası olmayan mevcut hesap panele girerken bir kez `/onboarding/phone`'a (mobilde `PhoneGate`)
     gider. Ayarlar'dan değiştirilir (web `PhoneSettings`, mobil Ayarlar). Tablo `user_contacts` istemcilere tamamen kapalı (canlıda, `20261124000020`);
-    yazım / okuma `lib/user-contact.ts` (service role), biçim `lib/phone-shared.ts` (E.164; mobil kopya `constants/phone.js`). Admin kullanıcı ayrıntısında
+    yazım / okuma `lib/account/user-contact.ts` (service role), biçim `lib/account/phone-shared.ts` (E.164; mobil kopya `constants/phone.js`). Admin kullanıcı ayrıntısında
     "Telefonu göster" (her görüntüleme `privacy_audit_log` `contact_view`). Pazarlama izni ayrı kutu, varsayılan kapalı; geçmişi `consent_records`
     `marketing_sms`. "Verilerimi indir"de var, hesap silmede cascade. SMS doğrulaması yok (`phone_verified_at` hazır, sağlayıcı seçilince). Pazarlama
     iletisinden önce İYS kaydı ve avukat metni gerekir (docs/KVKK.md bölüm 5 madde 2b).
-  - ✅ ~~**1.6-S3 [DÜŞÜK]**~~ (onboarding ve profil kayıtlarında ham DB hata metni yerine genel mesaj; avatar/logo adresi sunucuda `lib/avatar-url.ts` ile yalnızca kullanıcının `avatars/{id}/` klasörü veya mevcut değer olarak kabul ediliyor) RLS hata metni kullanıcıya gösteriliyor; `avatar_url` istemciden gelen herhangi bir string.
+  - ✅ ~~**1.6-S3 [DÜŞÜK]**~~ (onboarding ve profil kayıtlarında ham DB hata metni yerine genel mesaj; avatar/logo adresi sunucuda `lib/profile/avatar-url.ts` ile yalnızca kullanıcının `avatars/{id}/` klasörü veya mevcut değer olarak kabul ediliyor) RLS hata metni kullanıcıya gösteriliyor; `avatar_url` istemciden gelen herhangi bir string.
 
 ### 1.7 Onboarding sosyal doğrulama adımı
 - **Dosyalar:** `app/onboarding/verify/page.tsx`, `components/onboarding/SocialVerificationStep.tsx`
@@ -141,12 +141,12 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
 - **İş (sırasıyla):** oturum → `users` satırı (yoksa oluşturur) → reddedilmişse RejectedScreen →
   username/full_name yoksa onboarding (2026-11-29'dan beri retten sonra) → DB rolü influencer ve doğrulanmış hesap yoksa `/onboarding/verify` → bannerlar.
 - **Sorunlar:**
-  - ✅ ~~**1.8-S1 [KRİTİK]**~~ (rol artık `lib/viewer-role.ts` ile DB'den; marka/influencer layout'ları eklendi) Rol kaynağı tutarsız. Sidebar, header ve `/dashboard` yönlendirmesi `user_metadata.role`
+  - ✅ ~~**1.8-S1 [KRİTİK]**~~ (rol artık `lib/account/viewer-role.ts` ile DB'den; marka/influencer layout'ları eklendi) Rol kaynağı tutarsız. Sidebar, header ve `/dashboard` yönlendirmesi `user_metadata.role`
     okuyor; kullanıcı bunu `auth.updateUser({data:{role:'brand'}})` ile değiştirebilir. Ayrıca
     `/dashboard/brand/*` ve `/dashboard/influencer/*` altında rol koruması yok: doğrulanmış bir influencer marka
     keşif ekranını ve AI önerilerini açabilir. Etkilenen yerler: `app/dashboard/page.tsx:15`, `layout.tsx:24`,
     `brand/discover/page.tsx`, `brand/ai/page.tsx`, `app/profile/actions.ts:26`, Spotlight plan sayfaları, `feedback/thank-you`.
-  - ✅ ~~**1.8-S2 [YÜKSEK]**~~ (silmede giriş kaydı önce kilitleniyor; auth silinemezse kilitli kalıyor, `lib/account-deletion.ts`) Silinen hesap geri dönebiliyor: profil satırı yoksa layout yeni satır açıyor; `deleteAccount`
+  - ✅ ~~**1.8-S2 [YÜKSEK]**~~ (silmede giriş kaydı önce kilitleniyor; auth silinemezse kilitli kalıyor, `lib/account/account-deletion.ts`) Silinen hesap geri dönebiliyor: profil satırı yoksa layout yeni satır açıyor; `deleteAccount`
     auth silme hatasını yutuyor (bkz. 1.9-S1).
   - ✅ ~~**1.8-S3 [ORTA]**~~ (sorgu/insert hatasında "Tekrar dene" ekranı; çakışmada satır yeniden okunuyor) Insert hatası her zaman `/onboarding`'e yönlendiriyor → olası döngü.
   - ✅ ~~**1.8-S4 [ORTA]**~~ (kilit marka layout'unda merkezi; doğrulanmamış marka yalnızca ana sayfa, profil, ayarlar, rozetler) Marka kilidi merkezi değil; her sayfa `BrandLockScreen`'i kendisi çiziyor, unutan sayfa kilitsiz kalıyor.
@@ -154,7 +154,7 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
     Artık web `RejectedScreen` ve mobil `Rejected` ekranı nedeni ve itiraz formunu gösteriyor (6.10). Mobilde reddedilmiş hesap bildirime dokununca da başka ekrana gitmez.
   - **1.8-N1** (2026-11-29, kullanıcı kararı) **Eksik profilin otomatik reddi:** kayıttan 14 gün sonra hâlâ "onay bekliyor" olan ve
     profil fotoğrafı / logo ya da sosyal medya hesabı (bağlantı veya bağlı hesap) eksik influencer / UGC / marka hesabı saatlik görevde
-    reddedilir (`lib/incomplete-profiles.ts`, tur başına 20). Vergi levhası aranmaz; profili tam olup admin onayı bekleyenlere dokunulmaz.
+    reddedilir (`lib/account/incomplete-profiles.ts`, tur başına 20). Vergi levhası aranmaz; profili tam olup admin onayı bekleyenlere dokunulmaz.
     Ret admin reddiyle aynı yoldan: karar kaydı (`missing_info`, sistem kararı `decided_by` boş) + "Hesabınız onaylanmadı" bildirimi +
     itiraz hakkı; itiraz kabul edilirse hesap tekrar "onay bekliyor" olur. Bekleyen eksik profilde bantta eksikler ve son tarih yazar.
     `@testermobilapp` hariç (kural 10). İlk çalıştırma ön izlemesi: 14 günü geçen 3 bekleyen hesaptan 1'i (14 Kasım kayıtlı marka) reddedilecek.
@@ -164,7 +164,7 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
 - **Dosyalar:** `app/dashboard/{influencer,brand}/settings/page.tsx` (birebir kopya),
   `app/dashboard/influencer/settings/actions.ts`, `components/settings/*`
 - **Sorunlar:**
-  - ✅ ~~**1.9-S1 [YÜKSEK]**~~ (`lib/account-deletion.ts`: kilit → profil → dosyalar → auth; DB kuralı mesajı kullanıcıya gösteriliyor) `deleteAccount` auth kullanıcısını silemezse yalnızca loglayıp başarı dönüyor; kullanıcı tekrar giriş yapabilir.
+  - ✅ ~~**1.9-S1 [YÜKSEK]**~~ (`lib/account/account-deletion.ts`: kilit → profil → dosyalar → auth; DB kuralı mesajı kullanıcıya gösteriliyor) `deleteAccount` auth kullanıcısını silemezse yalnızca loglayıp başarı dönüyor; kullanıcı tekrar giriş yapabilir.
   - ✅ ~~**1.9-S2 [ORTA]**~~ (avatars ve tax-documents altındaki `{uid}/` dosyaları ve eski kök avatar siliniyor) Hesap silinince storage dosyaları (avatars, feedback-images, tax-documents) silinmiyor (KVKK).
   - ✅ ~~**1.9-S3 [DÜŞÜK]**~~ (hesap silmede şifre tekrar soruluyor; doğrulama oturum saklamayan ayrı istemciyle) Silme modalı "abonelikleriniz iptal edilecek" diyor, Spotlight iptal edilmiyor; şifre tekrar sorulmuyor.
   - ✅ ~~**1.9-S4 [DÜŞÜK]**~~ (hata türüne göre mesaj) `changePassword` her hatayı "en az 6 karakter" olarak raporluyor.
@@ -175,12 +175,12 @@ doğrulama) → dashboard layout kapıları → admin `verifyUser` ile `verifica
   `app/dashboard/influencer/settings/support/actions.ts`
 - **Sorunlar:**
   - ✅ ~~**1.10-S1 [ORTA]**~~ (admin ekranları 10 dk imzalı bağlantı kullanıyor; kova gizli, herkese okuma kuralının silinmesi elle çalıştırılacak) Ekler herkese açık `feedback-images` bucket'ına gidiyor ve public URL alıyor (gizlilik).
-  - ✅ ~~**1.10-S2 [DÜŞÜK]**~~ (kullanıcı ve admin aynı sabit kodu görüyor: talep kimliğinin ilk 8 karakteri, `lib/support-ticket.ts`) "Talep numarası" kullanıcının talep sayısı + 1; saklanmıyor, yarış durumuna açık.
+  - ✅ ~~**1.10-S2 [DÜŞÜK]**~~ (kullanıcı ve admin aynı sabit kodu görüyor: talep kimliğinin ilk 8 karakteri, `lib/moderation/support-ticket.ts`) "Talep numarası" kullanıcının talep sayısı + 1; saklanmıyor, yarış durumuna açık.
   - ✅ ~~**1.10-S3 [DÜŞÜK]**~~ (yeni talep anında listeye ekleniyor; seçim değişince kanal yeniden açılmıyor) Yeni talep realtime gelene kadar listede görünmüyor; seçim değişince realtime yeniden aboneleniyor.
 
 ### 1.11 Geri bildirim
 - **Dosyalar:** `app/feedback/page.tsx`, `app/feedback/actions.ts`, `app/feedback/thank-you/page.tsx`
-- **Sorunlar:** ✅ ~~**1.11-S1 [ORTA]**~~ (geri bildirim görseli ve destek eki yalnızca feedback-images kovasındaki `feedback-<uuid>` / `support-ticket-<uuid>` adresiyse kaydediliyor, `lib/attachment-url.ts`; destek talebinde ham DB hata metni artık gösterilmiyor) `imageUrl` istemciden gelen herhangi bir URL; `next/image` her host'u optimize ediyor (bkz. 8.5-S1).
+- **Sorunlar:** ✅ ~~**1.11-S1 [ORTA]**~~ (geri bildirim görseli ve destek eki yalnızca feedback-images kovasındaki `feedback-<uuid>` / `support-ticket-<uuid>` adresiyse kaydediliyor, `lib/platform/attachment-url.ts`; destek talebinde ham DB hata metni artık gösterilmiyor) `imageUrl` istemciden gelen herhangi bir URL; `next/image` her host'u optimize ediyor (bkz. 8.5-S1).
 
 ### 1.12 Yasal sayfalar
 - **Dosya:** `app/legal/page.tsx` (KVKK, şartlar, çerezler — inline JSX)
@@ -197,7 +197,7 @@ Rotalar: `/dashboard/influencer` (+ `/profile`, `/discover`, `/advert`, `/stats`
 
 ### 2.1 Sosyal hesap doğrulama (bio kodu)
 - **Dosyalar:** `components/dashboard/{InstagramConnect,TikTokConnect}.tsx`, `app/actions/social-verification.ts`,
-  `lib/social-stats.ts`, `utils/{instagram,tiktok}-service.ts`, `app/api/mobile/verify-{instagram,tiktok}`
+  `lib/profile/social-stats.ts`, `utils/{instagram,tiktok}-service.ts`, `app/api/mobile/verify-{instagram,tiktok}`
 - **İş:** `IM-xxxxxx` kodu bio'ya konur → Apify kazıması kodu arar → `social_accounts.is_verified=true`, istatistikler,
   `social_account_history`, profil senkronu, `syncBlueTick`. Tüm yazımlar service role ile.
 - **Sorunlar:**
@@ -213,7 +213,7 @@ Rotalar: `/dashboard/influencer` (+ `/profile`, `/discover`, `/advert`, `/stats`
   - ✅ ~~**2.1-S8 [DÜŞÜK]**~~ (2026-10-09: mobil `select('*')` okumaları açık kolon listesine çevrildi; kolon yetkisi `2026-10-09_mobil_sikilastirma.sql` ile kapanıyor) (2026-10-08: kolon yetkisiyle kapatılamıyor; yayındaki mobil sürüm `social_accounts`'u `select('*')` ile okuyor, kolon kapatılırsa mobil bozulur. Mobil sürümle birlikte. canlıda kontrol edildi: jeton kolonu yok; okunabilen doğrulama kodu başkasının biyografisine yazılamayacağı için işe yaramaz. Düşük) `social_accounts` SELECT herkese açık (`USING(true)`, tüm kolonlar); `verification_code` okunabilir.
 
 ### 2.2 Otomatik istatistik yenileme
-- **Dosyalar:** `app/dashboard/influencer/page.tsx:104-109` (`refreshIfStale`, beklenmeden), `lib/social-stats.ts`,
+- **Dosyalar:** `app/dashboard/influencer/page.tsx:104-109` (`refreshIfStale`, beklenmeden), `lib/profile/social-stats.ts`,
   `app/api/cron/refresh-stats/route.ts` (Vercel cron, her gün 09:00 UTC)
 - **Sorunlar:**
   - ✅ ~~**2.2-S1 [KRİTİK]**~~ (dashboard yenilemesi aynı kilidi kullanıyor, eşzamanlı ikinci koşu başlamıyor) Dashboard her render'da kilitsiz "ateşle-unut" yenileme başlatıyor; kazıma sürerken her sayfa yenilemesi yeni ücretli koşu demek.
@@ -223,7 +223,7 @@ Rotalar: `/dashboard/influencer` (+ `/profile`, `/discover`, `/advert`, `/stats`
 
 ### 2.3 OAuth ile hesap bağlama (Meta / TikTok)
 - **Dosyalar:** `app/api/auth/{instagram,tiktok}/{login,callback}/route.ts`, `utils/meta-service.ts`, `utils/tiktok-service.ts`,
-  `lib/oauth-state.ts` (CSRF state — sağlam), tetikleyici `components/influencer/ProfileForm.tsx`
+  `lib/account/oauth-state.ts` (CSRF state — sağlam), tetikleyici `components/influencer/ProfileForm.tsx`
 - **Karar (2026-10-10):** OAuth mobil uygulamanın mağaza yayınından **sonra** açılacak; 2.3-S2/S3/S4 ve 3.13'teki kod/OAuth ayrımı o zaman.
 - **Sorunlar:**
   - ✅ ~~**2.3-S1 [YÜKSEK]**~~ (ProfileForm da "Çok Yakında"; login rotaları `SOCIAL_OAUTH_ENABLED=true` olmadan başlamıyor) Dashboard bu bağlantıları "Çok Yakında" diye kapalı gösteriyor ama ProfileForm canlı link veriyor.
@@ -233,7 +233,7 @@ Rotalar: `/dashboard/influencer` (+ `/profile`, `/discover`, `/advert`, `/stats`
   - **2.3-S4 [DÜŞÜK]** Token'lar saklanmıyor (OAuth kazımaya göre bir şey katmıyor); `video.list` kapsamı kullanılmıyor.
 
 ### 2.4 Mavi tik (`verified-account`)
-- **Dosyalar:** `lib/blue-tick-rules.ts`, `lib/blue-tick.ts` (`syncBlueTick`, `sweepBlueTicks`),
+- **Dosyalar:** `lib/badges/blue-tick-rules.ts`, `lib/badges/blue-tick.ts` (`syncBlueTick`, `sweepBlueTicks`),
   `components/dashboard/BlueTickProgressCard.tsx`, migration `20261006000002_blue_tick_rules.sql`
 - **Kural:** aktif Spotlight + doğrulanmış hesap + 30 günden taze istatistik + 10k+ takipçi + güven skoru ≥ 80.
   Admin istisnası `users.blue_tick_override`. Rozet her zaman ilk sırada gösterilir.
@@ -274,7 +274,7 @@ Rotalar: `/dashboard/influencer` (+ `/profile`, `/discover`, `/advert`, `/stats`
 - **Dosyalar:** `components/profile/InfluencerStats.tsx`, `app/actions/ai-analysis.ts`
 - **Sorunlar:**
   - ✅ ~~**2.9-S1 [ORTA]**~~ (2026-10-10, kullanıcı kararı "dürüst metin": sahte 800 ms bekleme ve rastgele seçim kaldırıldı, aynı istatistik aynı yorumu verir; arayüzde "AI/yapay zeka" ifadeleri "akıllı eşleştirme / profil analizi" oldu (marka AI sayfası, Spotlight sayfaları, ana sayfa SSS ve özellikler)) "AI analiz" yerel kural motoru + rastgele karıştırma + sahte 800 ms gecikme; LLM yok. Pazarlama dili yanıltıcı.
-  - ✅ ~~**2.9-S2 [ORTA]**~~ (seviye tek yerden: `lib/subscription-tier.ts` (süre ve onay kontrollü, Pro planı tanıyor; eski `pro`/`elite` eşlemesi kaldırıldı). Markaların ücretsiz BRAND_PRO alması ürün kararı olarak 3.13'te) Her marka ücretsiz BRAND_PRO seviyesini alıyor; seviye eşlemesi dosyalar arasında farklı (`ipro`/`mpro`, eski `pro`/`elite`).
+  - ✅ ~~**2.9-S2 [ORTA]**~~ (seviye tek yerden: `lib/spotlight/subscription-tier.ts` (süre ve onay kontrollü, Pro planı tanıyor; eski `pro`/`elite` eşlemesi kaldırıldı). Markaların ücretsiz BRAND_PRO alması ürün kararı olarak 3.13'te) Her marka ücretsiz BRAND_PRO seviyesini alıyor; seviye eşlemesi dosyalar arasında farklı (`ipro`/`mpro`, eski `pro`/`elite`).
   - ✅ ~~**2.9-S3 [DÜŞÜK]**~~ (`statsPayload.changes` hiçbir ekranda okunmuyor, yazılmaması bir şeyi bozmuyor; `match_score` / `profile_coach` "Çok yakında" ürün kararı. TikTok metni düzeltilmişti) ("TikTok Resmi Entegrasyonu Aktif" → "Herkese açık TikTok profilinden alındı") `match_score` / `profile_coach` "Çok yakında" ile kapalı; `statsPayload.changes` hiç yazılmıyor; "TikTok Resmi Entegrasyonu Aktif" yazısı yanlış.
 
 ### 2.10 İstatistik geçmişi
@@ -311,7 +311,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Dosyalar:** `app/dashboard/brand/page.tsx`, `BrandPipelineCard`, `ProfileCompletionCard`, `InfluencerGridCard`,
   `InflistManager`, `BrandOffersList`, `BrandVerificationCard`
 - **Sorunlar:**
-  - ✅ ~~**3.1-S1 [ORTA]**~~ (öneriler yalnızca Spotlight markası için hesaplanıyor; diğerlerine boş iskelet, `lib/spotlight-access.ts`) Spotlight olmayan markaya AI önerileri hesaplanıp gönderiliyor, yalnızca CSS ile bulanıklaştırılıyor (premium veri DOM'da).
+  - ✅ ~~**3.1-S1 [ORTA]**~~ (öneriler yalnızca Spotlight markası için hesaplanıyor; diğerlerine boş iskelet, `lib/spotlight/spotlight-access.ts`) Spotlight olmayan markaya AI önerileri hesaplanıp gönderiliyor, yalnızca CSS ile bulanıklaştırılıyor (premium veri DOM'da).
   - ✅ ~~**3.1-S2 [DÜŞÜK]**~~ (users realtime yayınında değil, olay hiç gelmiyordu; sekmeye dönünce durum yeniden okunuyor) `BrandVerificationCard` kolon kısıtlı `users` tablosunu realtime dinliyor; olay sessizce gelmeyebilir (doğrulanmadı).
 
 ### 3.2 Keşfet (influencer ızgarası)
@@ -319,7 +319,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Sorunlar:**
   - ✅ ~~**3.2-S1 [ORTA]**~~ (favoriler ve liste sayfaları aktif Spotlight planını geçiriyor) Favoriler ve Inflist sayfaları `spotlightPlan` geçmiyor → Pro markalarda bile PRO filtreleri kilitli.
   - ✅ ~~**3.2-S2 [ORTA]**~~ (kullanıcı kararı: kota şimdilik yok; keşfet ızgarası 24'er profil, "Daha fazla göster") (ertelendi: <100 influencer; 3.13-N4 "ücretsiz markaya kota" tasarımıyla birlikte yapılacak) Her şey tek seferde yükleniyor (sayfalama yok); "1,2K" gibi metin istatistikler istemcide ayrıştırılıyor.
-  - ✅ ~~**3.2-N1 [ÖZELLİK]**~~ (2026-10-14, kullanıcı onayı: ortak kural `lib/discover-filters.ts` — şehir (`users.city`, il listesi `utils/turkishCities.ts`
+  - ✅ ~~**3.2-N1 [ÖZELLİK]**~~ (2026-10-14, kullanıcı onayı: ortak kural `lib/discovery/discover-filters.ts` — şehir (`users.city`, il listesi `utils/turkishCities.ts`
     yazımıyla; canlıda değerler temiz), platform, üretici türü, takipçi aralığı, etkileşim oranı aralığı (aralıklar aynı hesapta sağlanmalı; platform
     seçiliyse o platformun hesabı), sıralama (takipçi çok/az, etkileşim; Spotlight profiller önde) ve Spotlight Pro filtreleri ("Verisi olanlar",
     "Mavi tikli"). Mobil liste sunucuda süzülür: `listDiscoverProfiles` (`/api/mobile/discover?city=&platform=&creatorType=&minFollowers=&maxFollowers=&minEngagement=&maxEngagement=&sort=&withData=1&blueTick=1`);
@@ -330,13 +330,13 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     filtresi yoktu; mobil Keşfet'te platform, üretici türü ve sıralama yoktu.
 
 ### 3.3 Favoriler
-- **Dosyalar:** `app/dashboard/brand/favorites/page.tsx`, `app/actions/favorites.ts`, ortak `lib/favorites.ts`, mobil `/api/mobile/favorites` (3.17-N5)
+- **Dosyalar:** `app/dashboard/brand/favorites/page.tsx`, `app/actions/favorites.ts`, ortak `lib/discovery/favorites.ts`, mobil `/api/mobile/favorites` (3.17-N5)
 - **Sorunlar:** ✅ ~~**3.3-S1 [ORTA]**~~ (toggle tüm eşleşen satırlara bakıyor; tekil indeks `20261007000010` canlıda uygulandı) `favorites` tablosundaki UNIQUE kısıtı bir migration'da düşürülmüş; tekrar varsa `.single()` hata verip
   silmek yerine bir kopya daha ekliyor.
 
 ### 3.4 Inflist (adlandırılmış listeler)
 - **Karar (7 Ekim):** listeler favoriler sayfasında (`/dashboard/brand/favorites`) favorilerle birlikte yönetilir; marka panelindeki ayrı bölüm kaldırıldı.
-- **Dosyalar:** `components/discover/ListsManager.tsx`, `components/discover/AddToListModal.tsx`, `inflist/[id]/page.tsx`, `app/actions/favoriteLists.ts`, ortak `lib/favorites.ts` (Spotlight kilidi, 3.17-N5)
+- **Dosyalar:** `components/discover/ListsManager.tsx`, `components/discover/AddToListModal.tsx`, `inflist/[id]/page.tsx`, `app/actions/favoriteLists.ts`, ortak `lib/discovery/favorites.ts` (Spotlight kilidi, 3.17-N5)
 - **Sorunlar:**
   - ✅ ~~**3.4-S1 [ORTA]**~~ (karar: listeler şimdilik ücretsiz, kilit kaldırıldı; ileride Spotlight, bkz. 3.13-N5) Spotlight kısıtı yalnızca istemcide (aksiyonlar ve detay sayfası kontrol etmiyor).
   - ✅ ~~**3.4-S3 [ORTA]**~~ (2026-10-09, yeni bulgu) Listeye ekleme penceresinde çöp kutusu silinecek listeyi seçiyor ama onay penceresi hiç çizilmediği için liste silinemiyordu. Onay penceresi bağlandı.
@@ -347,11 +347,11 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Dosyalar:** `app/dashboard/brand/ai/page.tsx`, `utils/fetchInfluencers.ts` (`getAIRecommendations`), `utils/matching.ts`
 - **Sorunlar:**
   - ✅ ~~**3.5-S1 [ORTA]**~~ (Spotlight yoksa sayfa plan ekranına yönlendiriyor; sezgisel skor/LLM yok notu sürüyor) Sayfada Spotlight kontrolü yok (yalnızca link Spotlight'a gösteriliyor); LLM yok, sezgisel skor.
-  - ✅ ~~**3.5-S2 [DÜŞÜK]**~~ (2026-10-10: metin düzeltmesi + `lib/category-map.ts` marka sektörü → birincil ve ilgili influencer kategorileri; öneri sorgusu eşlenen kategorilerle, onaylı/vitrinde/doğrulanmış sosyal hesaplı profillerle ve en fazla 200 adayla çalışıyor (teknoloji markası için aday 1 → 42); puan: birincil 40, ilgili 25; eski mobil etiketleri ("Moda") anahtara çevriliyor; `getEnrichedInfluencers` kimlikleri 100'lük parçalarla sorguluyor; listeler değişmedi) "%95+ uyumlu" sabit iddia; marka ve influencer kategorileri farklı listelerden geldiği için eşleşme genelde boş havuza düşüyor; sınırsız `.in('id', ids)`.
+  - ✅ ~~**3.5-S2 [DÜŞÜK]**~~ (2026-10-10: metin düzeltmesi + `lib/discovery/category-map.ts` marka sektörü → birincil ve ilgili influencer kategorileri; öneri sorgusu eşlenen kategorilerle, onaylı/vitrinde/doğrulanmış sosyal hesaplı profillerle ve en fazla 200 adayla çalışıyor (teknoloji markası için aday 1 → 42); puan: birincil 40, ilgili 25; eski mobil etiketleri ("Moda") anahtara çevriliyor; `getEnrichedInfluencers` kimlikleri 100'lük parçalarla sorguluyor; listeler değişmedi) "%95+ uyumlu" sabit iddia; marka ve influencer kategorileri farklı listelerden geldiği için eşleşme genelde boş havuza düşüyor; sınırsız `.in('id', ids)`.
 
 ### 3.6 Teklifler (marka → influencer)
 - **Dosyalar:** `components/profile/OfferModal.tsx` → `app/profile/actions.ts` (`createOffer`), `brand/offers/page.tsx`,
-  `components/dashboard/BrandOffersList.tsx`, `brand/offers/dismiss/actions.ts`; geri çekme / düzenleme (2026-10-14): `lib/offers.ts`
+  `components/dashboard/BrandOffersList.tsx`, `brand/offers/dismiss/actions.ts`; geri çekme / düzenleme (2026-10-14): `lib/offers/offers.ts`
   (`withdrawOfferAs`, `editOfferAs`), `brand/offers/actions.ts`, `/api/mobile/offers/[id]` (PATCH / POST), mobil `JobsScreen`; migration `20261014000020_offer_withdraw_edit.sql`
 - **Sorunlar:**
   - ✅ ~~**3.6-S1 [ORTA]**~~ (rol DB'den, `fetchAccountRole`) `createOffer` rol kontrolünü `user_metadata.role` ile yapıyor (DB politikası asıl korumayı sağlıyor),
@@ -362,11 +362,11 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
   - ✅ ~~**3.6-S3 [ORTA]**~~ (sayımlar paralel ve yalnızca `count` dönüyor; okundu bilgisi 5.3-S1 ile metadata'dan) Okunmamış sayıları N+1 sorgu; okundu bilgisi hiç temizlenmiyor (bkz. 5.3).
   - ✅ ~~**3.6-S4 [DÜŞÜK]**~~ (`rooms` kanalı `brand_id` ile filtreli; `undismissInfluencer` ve `'hold'` daha önce kaldırılmıştı) `rooms` INSERT realtime kanalı filtresiz; `undismissInfluencer` için arayüz yok; `'hold'` tipi eksik.
   - ✅ ~~**3.6-N1 [ÖZELLİK]**~~ (2026-10-14, kullanıcı onayı: teklif geri çekme. Yeni durum `withdrawn` (+ `withdrawn_at`), `offers_status_check` genişletildi.
-    `withdrawOfferAs` (`lib/offers.ts`): yalnızca marka, yalnızca kendi gönderdiği ve hâlâ bekleyen (süresi dolmamış) teklif; kabul / red / süresi dolmuş
+    `withdrawOfferAs` (`lib/offers/offers.ts`): yalnızca marka, yalnızca kendi gönderdiği ve hâlâ bekleyen (süresi dolmamış) teklif; kabul / red / süresi dolmuş
     geri çekilemez. Yazım service role ile, rol + sahiplik kontrolünden sonra ve yalnızca `status = pending` + 7 günü geçmemiş satıra. Influencer'a site içi +
     push bildirim (`offer_withdrawn`, e-posta yok). Influencer listesinde "Tümü"/işlem listesinden çıkar, "Düşen" filtresinde "Marka geri çekti" (web) /
     "Süresi dolan / geri çekilen teklifleri göster" (mobil); yanıt sunucuda reddedilir. **Kota:** geri çekilen teklif ücretsiz marka günlük/aylık hakkından
-    düşmez (sayım `lib/brand-limits.ts` ve `enforce_brand_offer_limits` tetikleyicisinde `created_at` ile, durumdan bağımsız). Web: İşler > teklif
+    düşmez (sayım `lib/discovery/brand-limits.ts` ve `enforce_brand_offer_limits` tetikleyicisinde `created_at` ile, durumdan bağımsız). Web: İşler > teklif
     ayrıntısında "Geri çek" (onay penceresi); mobil: İşler ekranı teklif ayrıntısı, `POST /api/mobile/offers/[id]` `{action:'withdraw'}`) Marka gönderdiği teklifi geri alamıyordu.
   - ✅ ~~**3.6-N2 [ÖZELLİK]**~~ (2026-10-14, kullanıcı onayı: teklif düzenleme. `editOfferAs`: bekleyen teklifte kampanya adı, tür, bütçe, nakit/barter, mesaj;
     doğrulama `validateOfferFields` (yeni teklifle aynı). **7 günlük süre yeniden başlamaz** (`created_at` değişmez), kotaya yeni teklif sayılmaz, `edited_at`
@@ -381,7 +381,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     düzenleme service role ile. Rollback'li denemeyle doğrulandı (influencer `withdrawn`/`expired` yapamaz, bütçe/tarih yazamaz; marka durum ve mesaj
     değiştiremez; service role geri çeker; geri çekilen teklif kabul edilemez; normal kabul çalışır).
   - ✅ ~~**3.6-S8 [DÜŞÜK]**~~ (2026-10-14, kullanıcı kararı; `20261014000050`, canlıda) "Markayla görüş" ile açılmış teklif odası teklif geri çekilince açık
-    kalıyordu. Artık geri çekmede (`withdrawOfferAs` → `lib/room-close.ts`, service role) oda kapanır (`rooms.closed_at` / `closed_reason = offer_withdrawn`)
+    kalıyordu. Artık geri çekmede (`withdrawOfferAs` → `lib/messaging/room-close.ts`, service role) oda kapanır (`rooms.closed_at` / `closed_reason = offer_withdrawn`)
     ve odaya "Marka teklifini geri çekti." sistem mesajı (`messages.is_system`) yazılır; geçmiş görünür, iki taraf da yazamaz. Web sohbet (aynı kişiyle
     birleşik görünüm) yeni mesajı en son yazışılan **açık** odaya gönderir; bütün odalar kapalıysa yazma alanı kapalı + açıklama; sistem mesajı ortada.
     Mobil Mesajlar ekranında aynı. `sendMessageAs` kapalı odayı reddeder. DB yedeği: istemci oturumu kapalı odaya mesaj ekleyemez, sistem mesajı yazamaz,
@@ -391,7 +391,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     bilerek değişmedi, açık kalır.
 
 ### 3.7 İlanlar (advert projects / kampanyalar)
-- **Dosyalar:** `brand/advert/page.tsx`, `influencer/advert/page.tsx`, `components/adverts/*` (yeni görünüm, 2026-10-14), `lib/adverts-shared.ts`,
+- **Dosyalar:** `brand/advert/page.tsx`, `influencer/advert/page.tsx`, `components/adverts/*` (yeni görünüm, 2026-10-14), `lib/adverts/adverts-shared.ts`,
   `components/dashboard/AdvertPerformanceChart.tsx`, `brand/advert/actions.ts`, `app/actions/analytics.ts`
 - **Sorunlar:**
   - ✅ ~~**3.7-S1 [YÜKSEK]**~~ (mevcut kapak korunuyor) İlan düzenleme bozuk: düzenlemede `heroImage` boşaltılıyor, kaydetme "Kapak fotoğrafı zorunlu" diye reddediyor.
@@ -449,14 +449,14 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 
 ### 3.10 Vergi levhası doğrulama
 - **Dosyalar:** `components/brand/TaxCertificateUpload.tsx`, `brand/profile/tax-actions.ts` (`submitTaxCertificate`),
-  `lib/tax-verification.ts`, `lib/tax-certificate-match.ts`, `lib/tax-id.ts`, `components/admin/TaxVerificationReview.tsx`
+  `lib/verification/tax-verification.ts`, `lib/verification/tax-certificate-match.ts`, `lib/verification/tax-id.ts`, `components/admin/TaxVerificationReview.tsx`
 - **İş:** PDF yerelde `unpdf` ile okunur (dış servis yok), profil ile karşılaştırılır (VKN/TCKN, unvan, vergi dairesi, il, yıl, üretici).
   `TAX_AUTO_APPROVE=true` değilse her kayıt admin onayına düşer. Görsel/taramalar her zaman incelemeye gider.
 - **Tablolar:** `tax_verifications`, özel `tax-documents` bucket'ı.
-- **Sorunlar:** ✅ ~~**3.10-S1 [DÜŞÜK]**~~ (2026-10-10: yükleme yalnızca sunucunun verdiği imzalı adresle — web `requestTaxUploadUrl`, mobil `/api/mobile/brand-verification` `action: 'upload-url'`, ortak `createTaxUploadUrlAs` (`lib/brand-verification.ts`). Adres verilmeden önce ön koşullar ve günlük sınır kontrol edilir; sınır artık son 24 saatte kovaya yüklenen dosyaları da sayar. Depolama INSERT politikası `WITH CHECK (false)` ile kapatılıyor: `20261010000003_tax_upload_signed_only.sql` = `supabase/manual/2026-10-10_vergi_yukleme.sql`, PR #53 yayına (READY) girdikten sonra 2026-10-10'da canlıya uygulandı ve `pg_policies` ile doğrulandı. Belge dış servise gitmez. Sahipsiz dosya temizliği 8.9-N1 ile) Günlük 5 sınırı `tax_verifications` satırlarını sayıyor; aksiyon çağrılmadan bucket'a doğrudan yükleme sınırsız (yalnızca kendi klasörü, 5 MB).
+- **Sorunlar:** ✅ ~~**3.10-S1 [DÜŞÜK]**~~ (2026-10-10: yükleme yalnızca sunucunun verdiği imzalı adresle — web `requestTaxUploadUrl`, mobil `/api/mobile/brand-verification` `action: 'upload-url'`, ortak `createTaxUploadUrlAs` (`lib/verification/brand-verification.ts`). Adres verilmeden önce ön koşullar ve günlük sınır kontrol edilir; sınır artık son 24 saatte kovaya yüklenen dosyaları da sayar. Depolama INSERT politikası `WITH CHECK (false)` ile kapatılıyor: `20261010000003_tax_upload_signed_only.sql` = `supabase/manual/2026-10-10_vergi_yukleme.sql`, PR #53 yayına (READY) girdikten sonra 2026-10-10'da canlıya uygulandı ve `pg_policies` ile doğrulandı. Belge dış servise gitmez. Sahipsiz dosya temizliği 8.9-N1 ile) Günlük 5 sınırı `tax_verifications` satırlarını sayıyor; aksiyon çağrılmadan bucket'a doğrudan yükleme sınırsız (yalnızca kendi klasörü, 5 MB).
 
 ### 3.11 Kurumsal e-posta ve Resmi İşletme (sarı tik)
-- **Dosyalar:** `lib/corporate-email.ts`, `lib/corporate-email-verification.ts`, `lib/official-business.ts`,
+- **Dosyalar:** `lib/verification/corporate-email.ts`, `lib/verification/corporate-email-verification.ts`, `lib/badges/official-business.ts`,
   `brand/profile/corporate-email-actions.ts`, `components/brand/CorporateEmailVerification.tsx`,
   migration `20261007000001_corporate_email.sql`
 - **İş:** Kayıtta web sitesi + sitenin alan adında kurumsal e-posta zorunlu (Gmail vb. reddedilir). 6 haneli kod ile doğrulanır.
@@ -486,7 +486,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     gidip yalnızca CSS ile bulanıklaştırılıyor, bkz. 3.1-S1).
   - ✅ ~~**3.13-N5**~~ (2026-10-10 kararı: ücretsiz markada favori ve liste yok, yalnızca Spotlight; aynı kapalı bayrakla, bkz. 3.17-N5) Listeler (Inflist) şimdilik tüm doğrulanmış markalara ücretsiz; ileride Spotlight'a dahil edilecek
     (o zaman `createList` / `toggleInList` sunucuda da kontrol etmeli).
-  - ✅ ~~**3.13-N6**~~ (2026-10-10: `lib/social-stats.ts` yeni doğrulamada gönderi/video sayısı 0 ve son gönderi/video yoksa
+  - ✅ ~~**3.13-N6**~~ (2026-10-10: `lib/profile/social-stats.ts` yeni doğrulamada gönderi/video sayısı 0 ve son gönderi/video yoksa
     "Gönderisi olmayan Instagram hesapları doğrulanamıyor..." / "Videosu olmayan TikTok hesapları..." mesajıyla reddediyor (kod `no_posts`);
     web ve mobil aynı kod. Doğrulanmış hesapların yenilemesi etkilenmiyor) İleride gönderisi olmayan Instagram/TikTok hesapları doğrulamada kabul edilmeyecek (bugün 2.1-S2 düzeltmesiyle
     kabul ediliyor). Kural eklenince `media_count = 0` veya son gönderi yoksa net mesajla reddet; mevcut gönderisiz doğrulanmış
@@ -494,11 +494,11 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 
 
 ### 3.14 İş birlikleri ve fiyat kartı (yol haritası özellik 1, 2026-10-10)
-- **Dosyalar:** `lib/collaborations.ts`, `lib/collaboration-shared.ts`, `lib/rate-card.ts`, `lib/rate-card-shared.ts`,
+- **Dosyalar:** `lib/collaborations/collaborations.ts`, `lib/collaborations/collaboration-shared.ts`, `lib/profile/rate-card.ts`, `lib/profile/rate-card-shared.ts`,
   `app/dashboard/collaborations/{page,actions}.ts(x)`, `components/dashboard/CollaborationsManager.tsx`,
   `components/influencer/RateCardForm.tsx`, `components/profile/RateCardView.tsx`, `/api/mobile/{collaborations,rate-card}`,
   mobil `screens/CollaborationsScreen.js`, `constants/rateCard.js`; migration `20261010000001_collaborations_rate_cards.sql`.
-- **İş birliği:** teklif kabul edilince (`lib/offers.ts`) ve marka başvuruyu kabul edince (`lib/adverts.ts`; başvurunun sohbet odası da açılır)
+- **İş birliği:** teklif kabul edilince (`lib/offers/offers.ts`) ve marka başvuruyu kabul edince (`lib/adverts/adverts.ts`; başvurunun sohbet odası da açılır)
   `collaborations` kaydı açılır. Aşamalar: `agreed` → `in_progress` (iki taraf) → `published` (influencer yayın linki: yalnızca http(s)
   instagram.com / tiktok.com / youtube.com) → `completed` (marka onayı) / `cancelled` (tamamlanmadan önce iki taraf, isteğe bağlı gerekçe).
   Marka 7 gün yanıt vermezse saatlik görev tamamlar (`auto_completed`). Kabul edilmiş başvurunun durumu, iş birliği sürerken geri alınamaz
@@ -524,11 +524,11 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     **Kalan:** teslim kilidi (taslak dosyası yükleme, ödeme teyidine kadar kilitli dosya) Cloudflare R2 ile Kasım'da (3.18-N4).
 
 ### 3.15 Teklif süresi, teklif şablonu, kaydedilen ilanlar ve ilan alarmı (yol haritası adım 2, 2026-10-10)
-- **Dosyalar:** `lib/offer-shared.ts`, `lib/offers.ts` (`expireStaleOffers`, `validateOfferFields`), `lib/offer-templates.ts`,
-  `lib/advert-alerts.ts`, `lib/advert-alerts-shared.ts`, `components/profile/OfferModal.tsx`, `components/dashboard/{InfluencerAdvertTabs,AdvertAlertsManager,AdvertProjectsList}.tsx`,
+- **Dosyalar:** `lib/offers/offer-shared.ts`, `lib/offers/offers.ts` (`expireStaleOffers`, `validateOfferFields`), `lib/offers/offer-templates.ts`,
+  `lib/adverts/advert-alerts.ts`, `lib/adverts/advert-alerts-shared.ts`, `components/profile/OfferModal.tsx`, `components/dashboard/{InfluencerAdvertTabs,AdvertAlertsManager,AdvertProjectsList}.tsx`,
   `/api/mobile/{offer-templates,saved-adverts,advert-alerts}`, mobil `OffersScreen`, `InfluencerDetailScreen` (teklif formu), `ProposalsScreen`,
   `constants/advertAlerts.js`; migration `20261010000010_offer_expiry_templates_advert_alerts.sql` (canlıda). 2026-10-15: anlık gönderim + gönderim kaydı
-  (`dispatchInstantAdvertAlerts`, `lib/background.ts`, `advert_alert_deliveries`), migration `20261015000020` (canlıda).
+  (`dispatchInstantAdvertAlerts`, `lib/platform/background.ts`, `advert_alert_deliveries`), migration `20261015000020` (canlıda).
 - **Maddeler:**
   - ✅ ~~**3.15-N1**~~ (2026-10-10, cevapsız teklif: `offers.status` CHECK'ine `expired` eklendi; saatlik görev 7 günü geçen `pending` teklifleri
     `expired` yapıyor (turda en fazla 50, süre bütçesiyle) ve markaya site içi + e-posta ("Teklif bildirimleri" tercihi) + push bildirim gönderiyor
@@ -538,7 +538,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     ("Süresi dolan" filtresi / mobilde "göster" düğmesi)) Yanıtlanmayan teklif sonsuza kadar bekliyordu.
   - ✅ ~~**3.15-N2**~~ (2026-10-10, teklif şablonu: `offer_templates` (marka başına en fazla 20, ad markada tekil). Teklif penceresinde
     "Şablondan doldur", "Son teklifimi kopyala", "Bu formu şablon olarak kaydet", şablon silme; mobil teklif formunda aynı (dokun = doldur,
-    basılı tut = sil). Tablo istemcilere yalnızca sahibine SELECT; yazımlar `lib/offer-templates.ts` ile rol kontrolünden sonra service role)
+    basılı tut = sil). Tablo istemcilere yalnızca sahibine SELECT; yazımlar `lib/offers/offer-templates.ts` ile rol kontrolünden sonra service role)
     Marka her teklifi baştan yazıyordu.
   - ✅ ~~**3.15-N3**~~ (2026-10-10, kaydedilen ilanlar + ilan alarmı: `saved_adverts` (en fazla 200) ve `advert_alerts` (en fazla 5; kategori/anahtar
     kelime, platform, en az bütçe; boş alan = fark etmez). Web ilanlar sayfasında "Kaydedilenler" ve "Alarmlar" sekmeleri, kartta kaydet düğmesi;
@@ -547,10 +547,10 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     SELECT, `advert_alert_runs` istemcilere tamamen kapalı) Influencer ilanı kaydedemiyor, yeni uygun ilandan haberdar olamıyordu.
 - **Sorunlar / notlar:**
   - ✅ ~~**3.15-S1 [DÜŞÜK]**~~ (2026-10-15, kullanıcı onayı: anlık ilan alarmı Influencer Spotlight Basic/Pro'da — gerçek kapı, bayrağa bağlı değil.
-    Yeni ilan yayınlanınca (`saveAdvertAs`, web + mobil) `dispatchInstantAdvertAlerts` yanıt beklemeden arka planda çalışır (`lib/background.ts`, Vercel
+    Yeni ilan yayınlanınca (`saveAdvertAs`, web + mobil) `dispatchInstantAdvertAlerts` yanıt beklemeden arka planda çalışır (`lib/platform/background.ts`, Vercel
     `waitUntil`; bağlam yoksa beklenir), 8 sn bütçeyle yalnızca alarmı uyan onaylı + aktif Spotlight influencer'lara gönderir; kalanları saatlik görev
     tamamlar. Ücretsiz hesap saatlik. Alarmlar sekmesinde (web + mobil) "Anlık" / "Saatte bir". "Anlık ilan alarmı" Influencer Basic ve Pro listesine
-    (web `lib/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS, influencer Spotlight sayfası) eklendi) İlan alarmı saatlik çalışıyor (anlık değil). ROADMAP "anlık ilan alarmı"nı Spotlight Basic'e koyuyor;
+    (web `lib/spotlight/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS, influencer Spotlight sayfası) eklendi) İlan alarmı saatlik çalışıyor (anlık değil). ROADMAP "anlık ilan alarmı"nı Spotlight Basic'e koyuyor;
     bugün alarmlar herkese açık ve saatlik. Spotlight ayrımı (anlık = yayın anında eşleştirme) satış başlayınca kararla eklenir.
   - ✅ ~~**3.15-S2 [DÜŞÜK]**~~ (2026-10-15: ilan kategorisi listeden (3.7-S5); alarma kategori seçimi eklendi (`advert_alerts.category_key`, web + mobil),
     eşleşme yapısal: aynı kategori ya da "Genel" ilan. Anahtar kelime ayrı alan olarak kaldı (kategori adı + başlıkta arar)) Web ilan formunda kategori serbest metin ("Çanta -Cüzdan", "Bakım"); alarm bu yüzden anahtar kelimeyle
@@ -562,7 +562,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     "işlendi" işaretlenir; çift bildirim yerine eksik bildirim tercih edildi). Bugünkü kullanıcı sayısında sorun değil.
 
 ### 3.16 İlk adımlar kontrol listesi (2026-10-10 kararı)
-- **Dosyalar:** `lib/first-steps.ts` (sunucu hesabı), `lib/first-steps-shared.ts` (tipler, çerez adı, "4 adımdan X'i tamam" metni),
+- **Dosyalar:** `lib/account/first-steps.ts` (sunucu hesabı), `lib/account/first-steps-shared.ts` (tipler, çerez adı, "4 adımdan X'i tamam" metni),
   `components/dashboard/FirstStepsCard.tsx`, `app/dashboard/{influencer,brand}/page.tsx`, `GET /api/mobile/first-steps`,
   mobil `components/FirstStepsCard.js` (`DashboardScreen`, `BrandDashboardScreen`).
 - **Adımlar:** influencer/UGC — doğrulanmış Instagram/TikTok hesabı, profil doluluğu %100 (`utils/profileCompletion.ts`, paneldeki kartla aynı eşik),
@@ -572,12 +572,12 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - Durum her istekte sayım sorgularıyla hesaplanır (tablo yok). Hepsi bitince kart görünmez. "Gizle": web'de `im_first_steps_hidden` çerezi
   (değeri kullanıcı kimliği, 1 yıl), mobilde AsyncStorage `first_steps_hidden:<uid>`; gizliyken sunucu hesaplamaz.
 - **Sorunlar / notlar:**
-  - ✅ ~~**3.16-N1 [ÖZELLİK]**~~ (2026-10-10: "İlk adımlar" kartı web + mobil panellerde; ortak `lib/first-steps.ts`, `/api/mobile/first-steps`) Yeni kullanıcı için ilk adımlar kontrol listesi.
+  - ✅ ~~**3.16-N1 [ÖZELLİK]**~~ (2026-10-10: "İlk adımlar" kartı web + mobil panellerde; ortak `lib/account/first-steps.ts`, `/api/mobile/first-steps`) Yeni kullanıcı için ilk adımlar kontrol listesi.
 
 ### 3.17 Ücretsiz marka sınırları ve keşif çarkı (yol haritası adım 3, 2026-10-10; KAPALI BAYRAKLA)
 - **Karar:** 2026-10-10 (3. tur). Altyapı hazır, **bayrak kapalı** (`free_brand_limits_enabled = false`); satış başlayınca (POS) admin
   `/admin/limits` sayfasından açar. Kapalıyken hiçbir davranış değişmez (sunucu kodu ayar okuyup çıkar; DB tetikleyicileri ilk satırda döner).
-- **Dosyalar:** `lib/platform-settings{,-shared}.ts`, `lib/brand-limits.ts`, `lib/discovery-wheel.ts`, `lib/offers.ts`, `lib/adverts.ts`,
+- **Dosyalar:** `lib/platform-settings{,-shared}.ts`, `lib/discovery/brand-limits.ts`, `lib/discovery/discovery-wheel.ts`, `lib/offers/offers.ts`, `lib/adverts/adverts.ts`,
   `app/admin/limits/{page,actions}.ts(x)`, `components/admin/PlatformSettingsPanel.tsx`, `app/dashboard/brand/discover/{page,actions}.ts(x)`,
   `components/dashboard/DiscoveryWheelCard.tsx`, `app/profile/[username]/page.tsx`, `components/profile/OfferModal.tsx`,
   `/api/mobile/discovery-wheel` (GET/POST, `?profileId=`), `/api/mobile/offer-templates` (`quotaText`), mobil `components/DiscoveryWheelCard.js`,
@@ -589,7 +589,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Maddeler:**
   - ✅ ~~**3.17-N1 [ÖZELLİK]**~~ (2026-10-10: admin ayar sayfası `/admin/limits`, panelde "Marka Sınırları"; bayrağı değiştirirken onay sorulur; rol kontrolü sunucuda) Sınır değerleri ve bayrak tek yerden, admin panelinden.
   - ✅ ~~**3.17-N2 [ÖZELLİK]**~~ (2026-10-10, keşif çarkı: ücretsiz marka web keşfinde ve mobil Keşfet/ana sayfada yalnızca güncel çevirmedeki profilleri görür.
-    "Çarkı çevir" pencere başına bir kez; sunucu sektöre uyan (`lib/category-map.ts`) onaylı, vitrinde, doğrulanmış sosyal hesaplı profilleri seçer,
+    "Çarkı çevir" pencere başına bir kez; sunucu sektöre uyan (`lib/discovery/category-map.ts`) onaylı, vitrinde, doğrulanmış sosyal hesaplı profilleri seçer,
     yetmezse diğer doğrulanmış profiller; önceki çevirmelerde gösterilenler havuz bitene kadar gelmez. `discovery_spins` (marka yalnızca kendi
     satırını okur, yazım service role). Çevirmeden önce / süre bitince açıklama kartı (fiyat yok, "Spotlight markalar tüm profilleri görür").
     Profil sayfası (web + mobil detay): ücretsiz marka yalnızca çarktaki ya da teklif / iş birliği / sohbet / ilan başvurusu ilişkisi olan profili açar,
@@ -603,10 +603,10 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     (gerçek hesap yoktu) kaldırıldı.
   - ✅ ~~**3.17-N6 [ÖZELLİK]**~~ (2026-11-24 kararı: ilan başına başvuru ücretsiz 10, Basic 50, Pro sınırsız; **aynı bayrak**) `platform_settings`
     `free_applications_per_advert` / `basic_applications_per_advert` (admin `/admin/limits` "İlan başına başvuru"), `advertApplicationLimitReached`
-    (`lib/brand-limits.ts`), `applyToAdvertAs` sınır dolunca "Bu ilan başvuru sınırına ulaştı" der (web + mobil aynı kod). Marka İlanlar ekranında sınır dolunca
+    (`lib/discovery/brand-limits.ts`), `applyToAdvertAs` sınır dolunca "Bu ilan başvuru sınırına ulaştı" der (web + mobil aynı kod). Marka İlanlar ekranında sınır dolunca
     uyarı + paket bağlantısı. Bayrak kapalıyken sınır yok. DB tetikleyicisi yok (yalnızca sunucu kuralı; başvuru yalnızca bu koddan yazılıyor).
   - ✅ ~~**3.17-N5 [ÖZELLİK]**~~ (2026-10-10 kararı: ücretsiz markada favori ve liste (Inflist) yok, yalnızca Spotlight Basic/Pro; **aynı bayrak**
-    `free_brand_limits_enabled`. Ortak kod `lib/favorites.ts` (`areFavoritesLocked`, `toggleFavoriteAs`, `createListAs`, `deleteListAs`, `toggleInListAs`,
+    `free_brand_limits_enabled`. Ortak kod `lib/discovery/favorites.ts` (`areFavoritesLocked`, `toggleFavoriteAs`, `createListAs`, `deleteListAs`, `toggleInListAs`,
     `listFavoriteIdsAs`); web `app/actions/favorites.ts` + `favoriteLists.ts` bunu çağırır, mobil favori artık doğrudan tabloya değil
     `/api/mobile/favorites` (GET `{locked, ids}`, POST `{influencerId}`) üzerinden yazar. Bayrak açık + ücretsiz markada: favoriler sayfası açıklama
     kartı (`FavoritesLockedCard`, fiyat yok, Spotlight sayfasına bağlantı), liste detay sayfası favorilere yönlendirir, marka ana sayfasında "son eklenenler"
@@ -619,7 +619,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
   - ✅ ~~**3.17-S2 [ORTA]**~~ (yeni bulgu; 2026-10-10 kullanıcı onayladı; PR #58 birleşti, `20261010000051` daraltması yayından sonra canlıya uygulandı ve doğrulandı) `users` ve
     `social_accounts` tabloları her oturumlu kullanıcıya okunur (RLS `true`; `social_accounts` politikası `public` rolündeydi, giriş yapmadan da okunuyordu);
     teknik bilgisi olan ücretsiz marka Supabase istemcisiyle tüm profilleri sorgulayıp çarkı aşabilir, herkes tüm profilleri toplayabilir.
-    **Yapılan (`claude/profile-reads-server`):** başka kullanıcıların profil verisi yalnızca sunucudan, `lib/profile-reads.ts` (service role,
+    **Yapılan (`claude/profile-reads-server`):** başka kullanıcıların profil verisi yalnızca sunucudan, `lib/profile/profile-reads.ts` (service role,
     kurallar uygulanarak): keşif listesi (`listDiscoverProfiles`: onaysız marka kilitli, ücretsiz markada yalnızca çark), profil detayı
     (`getProfileForViewer`: web `/profile/[username]` ve mobil `/api/mobile/profiles/[id]`; onay + çark/ilişki kuralı), çark kartları, ilan sahibi
     kartları (`getAdvertOwnerCards`, yalnızca ilanı olan hesaplar), kullanıcı adı kontrolü (`isUsernameTaken`). Web keşif/favori/öneri yardımcıları
@@ -637,7 +637,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     (2026-10-15: anlık ilan alarmı Spotlight Basic/Pro'ya bağlandı, 3.15-S1; fiyat kartı kısmı açık.)
 
 ### 3.18 İş birliği takip alanı, anlaşma özeti ve ödeme teyidi (yol haritası özellik 2, 2026-10-10)
-- **Dosyalar:** `lib/collaboration-workspace.ts` (okuma + bütün yazımlar), `lib/collaboration-workspace-shared.ts`, `lib/collaborations.ts`
+- **Dosyalar:** `lib/collaborations/collaboration-workspace.ts` (okuma + bütün yazımlar), `lib/collaborations/collaboration-workspace-shared.ts`, `lib/collaborations/collaborations.ts`
   (liste özeti, teslimatlı iş birliğinde tek yayın linki kapalı), `app/dashboard/collaborations/[id]/{page,actions}.ts(x)`,
   `components/dashboard/CollaborationWorkspace.tsx`, `CollaborationsManager.tsx` ("Ayrıntılar ve teslimatlar"), `app/profile/[username]/page.tsx`
   (marka güvenilirliği), `GET/POST /api/mobile/collaborations/[id]`, `/api/mobile/offers` (`sender_reliability`), mobil
@@ -664,12 +664,12 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     geri alınabilir). Marka profilinde ve influencer'ın gördüğü iş birliği/teklif detayında "X iş birliği, Y ödeme teyitli" (sunucuda sayılır). Tamamlanmadan
     14 gün sonra teyit yoksa influencer'a "Ödeme alamadım": tek seferlik, `support_tickets`'a "Ödeme Sorunu / Acil" kaydı (admin `/admin/support` listesinde
     görür; metinde iş birliği, marka, anlaşma ve markanın işareti), markaya bildirim. Otomatik yaptırım yok) Ödeme teyidi ve marka güvenilirliği.
-  - ✅ ~~**3.18-N5**~~ (2026-10-10) Bildirimler (`lib/notify.ts`): anlaşma özeti hazırlandı / değişti / onaylandı, taslak gönderildi, revize istendi, taslak onaylandı,
+  - ✅ ~~**3.18-N5**~~ (2026-10-10) Bildirimler (`lib/notifications/notify.ts`): anlaşma özeti hazırlandı / değişti / onaylandı, taslak gönderildi, revize istendi, taslak onaylandı,
     teslimat yayınlandı, ödeme işaretlendi, ödeme alınamadı. E-posta: özet hazırlandı/değişti, taslak, revize, ödeme alınamadı ("Teklif bildirimleri" tercihi);
     diğerleri site içi + push. İş birliği bildirimleri artık detay sayfasına (`/dashboard/collaborations/<id>`) gider, mobilde detay ekranı açılır.
 - **Sorunlar / notlar:**
   - ✅ ~~**3.18-N4**~~ (2026-11-24, `claude/inspiring-euler-de8z2n`: influencer taslağı link yerine video / görsel dosyası olarak da gönderebilir
-    (MP4/MOV/WEBM en fazla 200 MB, JPEG/PNG/WEBP en fazla 15 MB). Dosya imzalı PUT ile doğrudan Cloudflare R2'ye gider (`lib/deliverable-files.ts`,
+    (MP4/MOV/WEBM en fazla 200 MB, JPEG/PNG/WEBP en fazla 15 MB). Dosya imzalı PUT ile doğrudan Cloudflare R2'ye gider (`lib/collaborations/deliverable-files.ts`,
     anahtar `deliverables/{iş birliği}/{influencer}/…`; teslimatta `draft_url = r2://…`, taslak kaydında `file_key`, `file_locked = true`). Marka uygulama içinde
     önizler (10 dk bağlantı, oynatıcıda indirme menüsü kapalı); orijinal dosyayı indirme influencer "Ödeme alındı" işaretleyince açılır, influencer kendi
     dosyasını her zaman indirir. Web `components/dashboard/DeliverableFile.tsx`, mobil `mobile-app/components/DeliverableFile.js` + `/api/mobile/collaborations/[id]/files`.
@@ -677,7 +677,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     marka ödeme teyidine kadar orijinal dosyayı indiremez) Cloudflare R2 ile Kasım'da. Veri modeli hazır: `collaboration_submissions.file_key`, `file_locked`.
   - ✅ ~~**3.18-N8**~~ (2026-11-24, kullanıcı kararı: barter adresi) Barter anlaşmada influencer teslimat adresini girer (alıcı, telefon, açık adres, ilçe,
     il, posta kodu, not); önceki iş birliğindeki adresi öneri olarak gelir. Marka adresi **yalnızca anlaşma özeti iki tarafça onaylandıktan sonra** görür;
-    onaydan sonra eklenirse markaya bildirim. Tablo `collaboration_shipping` istemcilere kapalı (canlıda, `20261124000030`), kod `lib/collaboration-shipping.ts`;
+    onaydan sonra eklenirse markaya bildirim. Tablo `collaboration_shipping` istemcilere kapalı (canlıda, `20261124000030`), kod `lib/collaborations/collaboration-shipping.ts`;
     web `ShippingCard`, mobil `ShippingSection` + `/api/mobile/collaborations/[id]/shipping`. "Verilerimi indir"de var, silmede cascade.
     Ayrıca: sonuç raporu "Şimdi güncelle" zaten 6 saatte bir (`MANUAL_REFRESH_HOURS = 6`, 3.20), değişmedi.
   - ✅ ~~**3.18-N7**~~ (2026-11-24, kullanıcı kararı: ödeme teyidi 24 saat) Marka "Ödeme yapıldı" deyince influencer'ın 24 saati var
@@ -697,7 +697,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     kısmen güncellenebilir, aynı form tekrar kaydedilince düzelir). Gerekirse service role RPC'sine taşınır.
   - ✅ ~~**3.18-S4 [DÜŞÜK]**~~ (2026-10-15: web İşler teklif ayrıntısında (influencer) "X iş birliği, Y ödeme teyitli" (`brandReliability`, mobil teklif detayıyla aynı)) (yeni bulgu) Web teklif listesinde (influencer) marka güvenilirliği satırı yok; marka profili ve iş birliği detayında var, mobilde teklif detayında var.
   - ✅ ~~**3.18-S5 [ORTA]**~~ (2026-10-14, kullanıcı onayı: "Ödeme alamadım" iş birliği tamamlandıktan **ya da** bütün teslimatlar onaylandıktan
-    (onaylandı / yayınlandı; son onay zamanı) 14 gün sonra açılır, hangisi önceyse; iptal edilende açılmaz. Sunucu kontrolü `lib/collaboration-workspace.ts`
+    (onaylandı / yayınlandı; son onay zamanı) 14 gün sonra açılır, hangisi önceyse; iptal edilende açılmaz. Sunucu kontrolü `lib/collaborations/collaboration-workspace.ts`
     (`nonpaymentAvailableAt`, izinler ve `reportNonpayment` aynı kural), destek kaydına "Teslimatların hepsi onaylandı" tarihi eklendi; web ve mobil
     açıklama metni iki yolu söylüyor) Marka teslimatı onaylayıp içeriği yayınlamazsa yayın linki girilemez, iş birliği "devam ediyor"da kalır ve
     tamamlanmadığı için "Ödeme alamadım" düğmesi (tamamlanma + 14 gün) hiç çıkmaz. Çözüm önerisi: tüm teslimatlar onaylandıktan 14 gün sonra da düğme açılsın.
@@ -706,9 +706,9 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     3.18-S2/S3 tek işlemde çalışır; o zamana kadar kod aynı işi eski sıralı yolla yapar (fonksiyon yok hatasında yedek yol). Sıralama önemli değil.
 
 ### 3.19 Kampanyalar (marka) ve müsaitlik (influencer) (yol haritası özellik 4; 2026-10-14 kullanıcı onayıyla Aralık'tan öne çekildi)
-- **Dosyalar:** `lib/campaigns.ts` (bütün kurallar), `lib/campaigns-shared.ts`, `lib/availability.ts`, `lib/availability-shared.ts`, `lib/offers.ts`
-  (`createOfferAs` `campaignId`, kota hatasında `code: 'quota'`), `lib/profile-reads.ts` (kart alanlarında müsaitlik), `lib/discover-filters.ts`
-  (`availableOnly`, dolu profiller sonda), `lib/collaboration-workspace.ts` (`campaignBrief`), web `app/dashboard/brand/campaigns/{page,new,[id],[id]/edit,[id]/invite,[id]/export}`,
+- **Dosyalar:** `lib/campaigns/campaigns.ts` (bütün kurallar), `lib/campaigns/campaigns-shared.ts`, `lib/profile/availability.ts`, `lib/profile/availability-shared.ts`, `lib/offers/offers.ts`
+  (`createOfferAs` `campaignId`, kota hatasında `code: 'quota'`), `lib/profile/profile-reads.ts` (kart alanlarında müsaitlik), `lib/discovery/discover-filters.ts`
+  (`availableOnly`, dolu profiller sonda), `lib/collaborations/collaboration-workspace.ts` (`campaignBrief`), web `app/dashboard/brand/campaigns/{page,new,[id],[id]/edit,[id]/invite,[id]/export}`,
   `app/dashboard/brand/campaigns/actions.ts`, `app/actions/campaign-brief.ts`, `components/campaigns/*`, `components/settings/AvailabilitySettings.tsx`,
   `components/profile/OfferModal.tsx` (kampanya seçimi + dolu uyarısı), `components/dashboard/{OffersManager,CollaborationWorkspace}.tsx` (brief),
   mobil `/api/mobile/{campaigns,campaigns/[id],availability}`, `screens/brand/{CampaignsScreen,CampaignDetailScreen}.js`, `components/{CampaignBrief,CampaignFormSheet}.js`,
@@ -718,12 +718,12 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
   isteğe bağlı), başlangıç / bitiş, varsayılan teslimatlar (iş birliği anlaşmasıyla aynı türler + adet), durum taslak / aktif / tamamlandı / arşiv).
   `offers.campaign_id`, `advert_projects.campaign_id`; `enforce_campaign_owner` tetikleyicisi kampanyanın teklifin gönderenine / ilanın sahibine ait olmasını şart koşar
   (istemci ve service role yazımları). `users.availability_status` (`open`/`busy`), `availability_note` (≤140), `availability_until`, `availability_updated_at`.
-- **Güvenlik:** `campaigns` RLS: yalnızca sahibi marka (ve admin) SELECT; istemciye INSERT/UPDATE/DELETE yok, bütün yazımlar `lib/campaigns.ts`'te rol + onay + sahiplik
+- **Güvenlik:** `campaigns` RLS: yalnızca sahibi marka (ve admin) SELECT; istemciye INSERT/UPDATE/DELETE yok, bütün yazımlar `lib/campaigns/campaigns.ts`'te rol + onay + sahiplik
   kontrolünden sonra service role ile. Davet edilen influencer brief'i **yalnızca sunucu kodundan** görür (dar RLS politikası açılmadı): teklif ekranında
   `getOfferCampaignBrief` / mobil `GET /api/mobile/offers` (teklif RLS'li okunur; yalnızca alıcı / gönderen), iş birliği detayında `campaignBriefForCollaboration`
   (taraf olduğu RLS'li okumayla doğrulandıktan sonra). Böylece hedef, toplam bütçe ve diğer davetliler istemciye hiç gitmez. Müsaitlik kolonları
   `users_before_update_guard` beyaz listesinde değil: istemci yazamaz (sessizce düşer), yazım `setAvailabilityAs` (yalnızca influencer, kendi satırı, service role);
-  sahibine kolon SELECT yetkisi var, başkaları `lib/profile-reads.ts` kart alanlarıyla görür.
+  sahibine kolon SELECT yetkisi var, başkaları `lib/profile/profile-reads.ts` kart alanlarıyla görür.
   Canlıda rollback'li denemeyle doğrulandı: sahibi kendi kampanyasını görür; başka marka 0 satır; davet edilen ve edilmeyen influencer 0 satır; anon reddedilir;
   istemci INSERT/UPDATE/DELETE reddedilir; başka markanın kampanyasıyla teklif (istemci ve service role) ve ilan bağlama `campaign_owner_mismatch` ile reddedilir,
   kendi ilanını bağlama çalışır; influencer teklifin `campaign_id`'sini değiştiremez; istemcinin müsaitlik yazımı uygulanmaz, kendi satırını okur.
@@ -731,7 +731,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
   - ✅ ~~**3.19-N1 [ÖZELLİK]**~~ (2026-10-14, kampanya: web `/dashboard/brand/campaigns` (menüde "Kampanyalar"), sihirbaz brief → hedef → önerilen profiller → davet;
     düzenleme, durum, arşiv; mobil Kampanyalar ekranı (marka ana sayfasından) ve basit oluşturma / düzenleme sayfası) Marka kampanya kapsayıcısı.
   - ✅ ~~**3.19-N2 [ÖZELLİK]**~~ (2026-10-14, öneriler + toplu davet: öneriler `listDiscoverProfiles` ile (onay, keşif çarkı, doğrulanmış hesap kuralı aynen) hedefe göre
-    süzülür; sıra müsait olanlar önce, kategori uyumu (hedef kategori yoksa marka sektörü, `lib/category-map.ts`), fiyat kartı başlangıç fiyatı toplam bütçeye sığanlar,
+    süzülür; sıra müsait olanlar önce, kategori uyumu (hedef kategori yoksa marka sektörü, `lib/discovery/category-map.ts`), fiyat kartı başlangıç fiyatı toplam bütçeye sığanlar,
     takipçi. Toplu davet = seçilen her profile ayrı teklif (`createOfferAs`: kota, doğrulama, 7 günlük süre, bildirim / e-posta / push, çark; her davet teklif hakkından düşer),
     tek seferde en fazla 25, sırayla; teklif hakkı dolunca durur ve gönderilemeyen / denenmeyen profilleri bildirir; bu kampanyada bekleyen ya da kabul edilmiş teklifi
     olan atlanır. İlk davetle taslak kampanya "aktif" olur. Teklif alanları (tür, nakit / barter, kişi başı bütçe, mesaj) bir kez doğrulanır; teklif şablonundan
@@ -759,17 +759,17 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     tarih seçici eklenebilir.
   - **3.19-S3 [DÜŞÜK]** (yeni bulgu) Toplu davet sırayla gönderilir (25 teklif, her biri bildirim + e-posta + push); sayfa ve mobil uçta `maxDuration = 60`. Resend
     ücretsiz plan kotası (8.4-S1) büyük davetlerde hızla dolabilir (%80'de bildirim e-postaları zaten durur).
-  - **3.19-N8 [KARAR]** Spotlight paket listesi (`lib/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`): "Kampanya sihirbazı ve toplu davet" Marka Pro'ya
+  - **3.19-N8 [KARAR]** Spotlight paket listesi (`lib/spotlight/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`): "Kampanya sihirbazı ve toplu davet" Marka Pro'ya
     eklenmedi; kapı yalnızca bayrak açıkken çalıştığı için bugün herkese açık. **Karar (2026-10-14):** satış başladığında, `free_brand_limits_enabled`
     açıldığı anda Marka Pro listesine (web + mobil + SSS) eklenir; o zamana kadar açık kalır (ROADMAP "satış başlarken yapılacaklar").
   - ✅ ~~**3.19-N9 [KARAR]**~~ (2026-10-14, kullanıcı kararı: silme yok, yalnızca arşiv; kod değişikliği yok) Kampanya silme yok (arşiv var); bağlı teklif / ilan silinince bağ `ON DELETE SET NULL`.
 
 ### 3.20 Sonuç raporu (yol haritası özellik 3'ün rapor kısmı; 2026-10-14, R2 gerektirmez)
-- **Dosyalar:** `lib/post-metrics.ts` (takip, Apify ölçümü, saatlik iş, elle güncelleme, okuma, kampanya sonuçları), `lib/post-metrics-shared.ts`
-  (etiketler, etkileşim hesabı, tipler), `lib/collaboration-workspace.ts` (yayında takip satırı açılır; `DeliverableView.metrics`), `app/api/cron/hourly/route.ts`
+- **Dosyalar:** `lib/collaborations/post-metrics.ts` (takip, Apify ölçümü, saatlik iş, elle güncelleme, okuma, kampanya sonuçları), `lib/collaborations/post-metrics-shared.ts`
+  (etiketler, etkileşim hesabı, tipler), `lib/collaborations/collaboration-workspace.ts` (yayında takip satırı açılır; `DeliverableView.metrics`), `app/api/cron/hourly/route.ts`
   (`processDueMetrics`), web `components/dashboard/DeliverableMetricsPanel.tsx`, `app/dashboard/collaborations/[id]/actions.ts` (`refreshMetricsAction`),
   `app/dashboard/brand/campaigns/[id]/{page,report/page,export/route}.ts(x)`, `components/campaigns/{CampaignResultsTable,CampaignResultsLockedCard,PrintButton}.tsx`,
-  `lib/campaigns.ts` (`campaignFeaturesFor().results`, CSV ölçüm sütunları), mobil `/api/mobile/collaborations/[id]/metrics`, `/api/mobile/campaigns/[id]` (`results`),
+  `lib/campaigns/campaigns.ts` (`campaignFeaturesFor().results`, CSV ölçüm sütunları), mobil `/api/mobile/collaborations/[id]/metrics`, `/api/mobile/campaigns/[id]` (`results`),
   `mobile-app/components/{DeliverableMetrics,CampaignResults}.js`, `constants/postMetrics.js`; migration `20261014000070_deliverable_metrics.sql` (canlıda).
 - **Veri:** `deliverable_metric_tracking` (teslimat başına: platform, gönderi linki, durum ölçülüyor / tamamlandı / ulaşılamıyor / ölçülmüyor, sıradaki ölçüm 1 / 7 / 30. gün
   ve zamanı, yayın anındaki takipçi (UGC videoda boş), art arda hata sayısı, son elle güncelleme), `deliverable_metric_snapshots` (beğeni, yorum, izlenme, paylaşım,
@@ -809,7 +809,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     seçilirse `fetchPostMetrics`'e eklenir.
   - ✅ ~~**3.20-N6 [ÖZELLİK]**~~ (2026-10-14, 4.3-S7 kararı, `claude/portfolio-results`) **Portföyde iş birliği sonuçları:** influencer/UGC profilinde (web
     `/profile/[username]`, mobil profil detayında "Sonuçlar" sekmesi) tamamlanan iş birlikleri: marka, teslimat türleri, yayın tarihi, iş birliği toplamı ve gönderi
-    başına son ölçüm (izlenme, beğeni, yorum, etkileşim; etiketler sonuç raporuyla aynı). Kod `lib/portfolio-results.ts` (+ `-shared`), web
+    başına son ölçüm (izlenme, beğeni, yorum, etkileşim; etiketler sonuç raporuyla aynı). Kod `lib/collaborations/portfolio-results.ts` (+ `-shared`), web
     `components/profile/PortfolioResults.tsx`, `app/actions/portfolio.ts`, mobil `components/PortfolioResults.js`, `constants/portfolio.js`, `/api/mobile/portfolio`,
     `/api/mobile/profiles/[id]` (`portfolio`). **Kapı:** başkalarına yalnızca profil sahibi Influencer Pro ise (onaylı + aktif Spotlight + `ipro`,
     `resolveSubscriptionTier` = SPOTLIGHT_PLUS; sunucuda, bayrağa bağlı değil). Sahibi kendi sonuçlarını her zaman görür (influencer Ayarlar sayfası, kendi profili,
@@ -818,16 +818,16 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     (`brand_portfolio_settings.show_name`, **varsayılan kapalı**; web marka Ayarlar + mobil Ayarlar "İş birliği sonuçlarımda markamın adı görünsün"); yoksa "Bir marka" +
     sektör. Gönderi bağlantısı markayı gösterdiği için izin yoksa başkalarına bağlantı da gönderilmez (bkz. 3.20-N8). Ücret, anlaşma, başlık, not hiç gönderilmez.
     Migration `20261014000090` canlıda; iki tablo da istemcilere tamamen kapalı (RLS açık, politika yok, anon/authenticated SELECT/INSERT/UPDATE reddi rollback'li denemeyle doğrulandı).
-  - **3.20-N7 [ÖZELLİK, GÖNDERİM BEKLİYOR]** (2026-10-14) **Haftalık özette detaylı istatistik:** `lib/weekly-summary.ts` `buildWeeklyCreatorSummary(userId)` (son 7 gün:
+  - **3.20-N7 [ÖZELLİK, GÖNDERİM BEKLİYOR]** (2026-10-14) **Haftalık özette detaylı istatistik:** `lib/notifications/weekly-summary.ts` `buildWeeklyCreatorSummary(userId)` (son 7 gün:
     gelen / kabul edilen / bekleyen teklif; Influencer Pro'da ayrıca profil görüntülenme + görüntüleyen marka sayısı ve hafta içinde ölçülen gönderilerin son ölçümü)
     ve `renderWeeklyCreatorEmail` (konu, düz metin, kaçışlı HTML). Admin önizlemesi `/admin/weekly-preview?user=` (menü: "Haftalık Özet Önizleme"; "Pro görünümünü dene").
     **Gönderim ve cron yok:** Resend ücretli plana geçilince eklenecek (e-posta tercihi + %80 kota kuralı uygulanmalı); o zaman Influencer Pro listesine yazılır.
   - ✅ ~~**3.20-N8 [KARAR]**~~ (2026-10-15, kullanıcı varsayılanı kabul etti: marka izni yoksa bağlantı gizli kalır) (yeni, 2026-10-14) Portföyde marka izin vermediyse gönderi bağlantısı da gizleniyor (bağlantı markayı açık eder; daha güvenli seçenek).
-    Kullanıcı isterse bağlantı her zaman gösterilebilir (`lib/portfolio-results.ts` `showLinks`).
+    Kullanıcı isterse bağlantı her zaman gösterilebilir (`lib/collaborations/portfolio-results.ts` `showLinks`).
   - **3.20-S6 [DÜŞÜK]** (yeni bulgu) Canlıda tamamlanmış iş birliği yok (2026-10-14); portföy ve haftalık özet gerçek veriyle denenmedi. Toplu testte bir iş birliği
     tamamlanıp ölçüldükten sonra Pro / Pro olmayan profil, gizleme ve marka adı izni kontrol edilmeli.
   - **3.20-N5 [KARAR]** Spotlight paket listesi: "Kampanya sonuç raporu" Marka Pro'ya eklenmedi (dosya başka dalda düzenleniyor). 3.19-N8 ile aynı: bayrak açıldığında
-    Marka Pro listesine (web `lib/spotlight-plans.ts` + mobil `constants/spotlightPlans.js` + SSS) eklenir. Önerilen satır: "Kampanya sonuç raporu (izlenme, etkileşim,
+    Marka Pro listesine (web `lib/spotlight/spotlight-plans.ts` + mobil `constants/spotlightPlans.js` + SSS) eklenir. Önerilen satır: "Kampanya sonuç raporu (izlenme, etkileşim,
     maliyet; yazdırılabilir)".
 
 ---
@@ -836,9 +836,9 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 
 - **Veri:** `platform_tasks` (görev tanımı), `task_submissions` (gönderim; görev + kullanıcı + tur başına tek canlı/onaylı kayıt),
   `task_rewards` (bekleyen ödül), `invite_codes`, `user_invites`, özel kova `task-proofs`, ayar `promo_period_enabled`
-  (`supabase/migrations/20261018000010_tasks_module.sql`). Tablolar istemci rollerine tamamen kapalı; okuma/yazma yalnızca `lib/tasks.ts` (service role).
+  (`supabase/migrations/20261018000010_tasks_module.sql`). Tablolar istemci rollerine tamamen kapalı; okuma/yazma yalnızca `lib/tasks/tasks.ts` (service role).
 - **Davet:** kayıtta `user_metadata.invite_code` (web `/signup?davet=KOD` + isteğe bağlı alan, mobil kayıt formu) → `record_user_invite` tetikleyicisi
-  (`on_auth_user_invite`, kaydı asla engellemez). Davet, davetlinin hesabı `verification_status = 'verified'` olunca doğrulanmış sayılır (`lib/invites.ts`).
+  (`on_auth_user_invite`, kaydı asla engellemez). Davet, davetlinin hesabı `verification_status = 'verified'` olunca doğrulanmış sayılır (`lib/tasks/invites.ts`).
 - **Akış:** web `/dashboard/tasks` (menüde "Görevler", iki rol), mobil `Tasks` ekranı (Profil → Görevler), `/api/mobile/tasks`. Tanıtım videosu: link →
   `hold_days` sonra saatlik görev Apify ile ölçer (`processDueTaskMeasurements`; eşik takipçinin `view_ratio`'su, en az `min_views`; altı reddedilir,
   3 kez ulaşılamazsa reddedilir; reklam etiketi kontrolü admin'e not). Story: ekran görüntüsü (imzalı yükleme) → inceleme. Otomatik görevler: koşullar
@@ -846,13 +846,13 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Ödüller:** onayda `task_rewards` (indirimde `IM-XXXXXXXX` kodu). Satış başlayınca admin "Ödülleri hesaplara işle": Spotlight süresi
   (planın yükseği, mevcut bitişten itibaren; süresiz plana dokunulmaz), kodlar kullanılabilir. Kodun POS'ta kullanımı ve ilk ay %50 ile birleşmeme kuralı POS işiyle.
 - **0₺ dönemi:** `/admin/tasks` anahtarı; açıkken mavi tikte ek şart (onaylı tanıtım videosu + ≥1 tamamlanan iş birliği), güven skorunda Spotlight puanı yok
-  (`lib/blue-tick-rules.ts`, `lib/tasks-promo.ts`; anahtar değişince mavi tik taraması hemen çalışır).
-  - ✅ ~~**3.21-N1**~~ (2026-10-19) Liyakatli listeleme: bayrak açıkken keşifte Spotlight önceliği yok. Puan `lib/merit-ranking.ts`
+  (`lib/badges/blue-tick-rules.ts`, `lib/tasks/tasks-promo.ts`; anahtar değişince mavi tik taraması hemen çalışır).
+  - ✅ ~~**3.21-N1**~~ (2026-10-19) Liyakatli listeleme: bayrak açıkken keşifte Spotlight önceliği yok. Puan `lib/discovery/merit-ranking.ts`
     (güven skoru Spotlight puanı hariç + tamamlanan iş birliği başına 5, en fazla 50); web ızgarası (`components/discover/DiscoverGrid.tsx`,
-    sunucu puanı `utils/fetchInfluencers.ts`), mobil keşif (`lib/profile-reads.ts listDiscoverProfiles`), sıralama `lib/discover-filters.ts` (`merit`),
+    sunucu puanı `utils/fetchInfluencers.ts`), mobil keşif (`lib/profile/profile-reads.ts listDiscoverProfiles`), sıralama `lib/discovery/discover-filters.ts` (`merit`),
     öneriler/uyum skorunda Spotlight +10 sayılmaz. "Dolu" profiller yine sonda; bayrak kapalıyken davranış aynı. Ana sayfadaki "Öne çıkan profiller" Spotlight'a göre kalır.
   - **3.21-N2** "Profil %100" koşulu `utils/profileCompletion.ts` ölçüsüyle (en az 2 sosyal bağlantı dahil) + fiyat kartı + ≥1 tamamlanan iş; portföy R2 ile.
-  - ✅ ~~**3.21-N3**~~ (2026-10-26 kararı ve kodu, `claude/decisions-oct26` dcea343: hesabı 0₺ kampanyası başlamadan önce doğrulanan (`verification_status = 'verified'`) her influencer, UGC ve marka hesabı kalıcı **Kurucu Üye** (`founder-member`) rozeti alır, geri alınmaz. Son tarih `platform_settings.founder_badge_cutoff` (null = belirlenmemiş, o ana kadar doğrulanan herkes alır); admin `/admin/tasks` "Kurucu Üye rozeti" kartında tarih (Türkiye saati) + "Şimdi dağıt". Hesap onayında (`awardBadgesForUser` → `lib/founder-badge.ts awardFounderBadgeIfEligible`) ve saatlik görevde (`sweepFounderBadges`, tur başına 100) verilir; kullanıcıya bir kez site içi + push (`badge_change`, e-posta yok). Eski "ilk 1000 influencer" kuralı kaldırıldı. Katalogda iki rolde aynı rozet, tarafsız açıklama, altın çerçeve (web + mobil). Kural `lib/founder-badge-shared.ts` + `tests/founder-badge.test.ts`. Şema değişikliği yok; isteğe bağlı SQL `supabase/manual/2026-10-26_kurucu_uye.sql` (MCP bu oturumda izin vermedi)) Kurucu Üye rozeti (0₺ öncesi gelenlere) karar aşamasında; kod yok.
+  - ✅ ~~**3.21-N3**~~ (2026-10-26 kararı ve kodu, `claude/decisions-oct26` dcea343: hesabı 0₺ kampanyası başlamadan önce doğrulanan (`verification_status = 'verified'`) her influencer, UGC ve marka hesabı kalıcı **Kurucu Üye** (`founder-member`) rozeti alır, geri alınmaz. Son tarih `platform_settings.founder_badge_cutoff` (null = belirlenmemiş, o ana kadar doğrulanan herkes alır); admin `/admin/tasks` "Kurucu Üye rozeti" kartında tarih (Türkiye saati) + "Şimdi dağıt". Hesap onayında (`awardBadgesForUser` → `lib/badges/founder-badge.ts awardFounderBadgeIfEligible`) ve saatlik görevde (`sweepFounderBadges`, tur başına 100) verilir; kullanıcıya bir kez site içi + push (`badge_change`, e-posta yok). Eski "ilk 1000 influencer" kuralı kaldırıldı. Katalogda iki rolde aynı rozet, tarafsız açıklama, altın çerçeve (web + mobil). Kural `lib/badges/founder-badge-shared.ts` + `tests/founder-badge.test.ts`. Şema değişikliği yok; isteğe bağlı SQL `supabase/manual/2026-10-26_kurucu_uye.sql` (MCP bu oturumda izin vermedi)) Kurucu Üye rozeti (0₺ öncesi gelenlere) karar aşamasında; kod yok.
   - **3.21-N4** (yeni bulgu, karar) Eski kuralla ("ilk 1000 influencer", doğrulama şartı yok) verilmiş `founder-member` rozetleri kod tarafından geri alınmaz; hesabı doğrulanmamış sahipler `supabase/manual/2026-10-26_kurucu_uye.sql` 3. sorgusuyla listelenir. Silinsin mi kullanıcı karar verir (silme komutu dosyada yorum satırı).
   - **3.21-S2 [DÜŞÜK]** (yeni bulgu) `users` tablosunda doğrulama zamanı yok; rozet "son tarihten önce verildi mi"ye göre verilir. Admin onayı rozeti anında verir, ama Spotlight etkinleştirmesiyle otomatik doğrulanan hesap saatlik taramayı bekler: son saatte doğrulanan bu hesap tarih geçtikten sonra taranırsa rozeti alamaz. Önlem: kampanya başlamadan hemen önce "Şimdi dağıt" (admin kartında yazıyor). Gerekirse ileride `users.verified_at` kolonu.
   - **3.21-S1 [DÜŞÜK]** Story kanıtı yalnızca ekran görüntüsü; gerçekten paylaşıldığı admin gözüyle kontrol edilir.
@@ -861,19 +861,19 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 ### 3.22 2026-10-19 düzeltmeleri (`claude/fixes-oct19`)
 
 - ✅ İlan kaldırma duyurusu: admin silerken neden zorunlu (`deleteAdvertAdmin`); markaya bildirim (`advert_removed`) + panele girişte pencere
-  (`lib/admin-notices-shared.ts`: bağlantıda `duyuru=` işareti; web `components/shell/AdminNoticeDialog.tsx`, mobil `components/AdminNoticeSheet.js`). Başvuranlara bildirim.
+  (`lib/moderation/admin-notices-shared.ts`: bağlantıda `duyuru=` işareti; web `components/shell/AdminNoticeDialog.tsx`, mobil `components/AdminNoticeSheet.js`). Başvuranlara bildirim.
 - ✅ Admin "Şu an çevrimiçi" kartı filtre (sekmeden bağımsız, son görülmeye göre).
-- ✅ Hoş geldin mesajı bir kez (`lib/welcome-message.ts`: önceki mesaj varsa gönderilmez; çift arasında çok oda varken yeni oda açmıyor).
+- ✅ Hoş geldin mesajı bir kez (`lib/account/welcome-message.ts`: önceki mesaj varsa gönderilmez; çift arasında çok oda varken yeni oda açmıyor).
 - ✅ Social Art ibareleri (S.S.S., alt bilgi) ve ana sayfadaki "Öne çıkan profiller" kaldırıldı.
 - ✅ Mesaj hızı: kontroller paralel, alıcı bildirimi arka planda (`runInBackground`), gönderimde `revalidatePath` yok, iyimser gönderim (web + mobil).
-- ✅ "Görüldü" ve "yazıyor…": Realtime yayın kanalı (`lib/chat-live-shared.ts`, mobil `constants/chatLive.js`); açılıştaki okuma zamanı sunucudan (`lib/chat-reads.ts`).
-- ✅ Görseller: sohbet, avatar, logo, ilan kapağı yüklemeden önce küçültülüyor (`lib/image-compress.ts`); kendi depomuzdaki avatarlar next/image optimizasyonundan geçiyor (31 gün önbellek).
+- ✅ "Görüldü" ve "yazıyor…": Realtime yayın kanalı (`lib/messaging/chat-live-shared.ts`, mobil `constants/chatLive.js`); açılıştaki okuma zamanı sunucudan (`lib/messaging/chat-reads.ts`).
+- ✅ Görseller: sohbet, avatar, logo, ilan kapağı yüklemeden önce küçültülüyor (`lib/platform/image-compress.ts`); kendi depomuzdaki avatarlar next/image optimizasyonundan geçiyor (31 gün önbellek).
 - ✅ Giriş/çıkış tam sayfa geçiş (girişten sonra boş ekran sorunu); panel ve admin `loading.tsx` iskeleti.
 - ✅ Spotlight yazısı yerine ikon (`SpotlightMark`) ve kart parlaması (`.spotlight-card`; mobil `Card spotlight`, `NameWithTick spotlight`).
 - ✅ ~~**3.22-N1**~~ (2026-10-19) Supabase **Singapur** (ap-southeast-1) çıktı; fonksiyonlar `iad1`'deydi (her sorgu ABD↔Singapur, ~200 ms). `vercel.json` `regions: ["sin1"]`:
   sorgular aynı bölgede. Kullanıcılar Türkiye'de olduğu için en iyisi ileride Supabase'i Frankfurt'a taşımak (yeni proje + veri/depolama/auth taşıma; **3.22-N3 [KARAR]**), ardından `fra1`. **2026-10-26: Frankfurt taşıma Kasım, plan `docs/REGION_MOVE.md`** (3.22-N3).
 - **3.22-N3 [KARAR → Kasım]** (2026-10-26 kararı: Frankfurt taşıma **Kasım'da**, plan `docs/REGION_MOVE.md`; taşıma yapılmadı) Supabase'i Frankfurt'a (`eu-central-1`) yeni projeyle taşıma, ardından `vercel.json` `fra1`.
-- ✅ ~~**3.22-N2**~~ (2026-10-26 kararı ve kodu, `claude/decisions-oct26` e517a0b: mobil sohbette görsel düğmesi; görsel `expo-image-manipulator` (~14.0.8, SDK 54) ile en uzun kenar 1600 px JPEG %80'e küçültülür, `/api/mobile/messages/upload-url` (`lib/chat-upload.ts`) oda üyeliği, kapalı oda, engel ve marka onayı kontrolünden sonra gizli `chat-attachments` kovasına imzalı yükleme adresi verir, mesaj web'in sunucu koduyla `![image](...)` olarak gider; 5 MB sınırı (kova + istemci). `sendMessageAs` artık görsel mesajda dosyanın o odada gönderenin kendi klasöründe olmasını şart koşuyor (web + mobil). Görseller mobilde zaten imzalı adresle gösteriliyordu) Mobil sohbette görsel gönderme yok (yalnızca web); eklenirse `expo-image-manipulator` ile küçültme gerekir.
+- ✅ ~~**3.22-N2**~~ (2026-10-26 kararı ve kodu, `claude/decisions-oct26` e517a0b: mobil sohbette görsel düğmesi; görsel `expo-image-manipulator` (~14.0.8, SDK 54) ile en uzun kenar 1600 px JPEG %80'e küçültülür, `/api/mobile/messages/upload-url` (`lib/messaging/chat-upload.ts`) oda üyeliği, kapalı oda, engel ve marka onayı kontrolünden sonra gizli `chat-attachments` kovasına imzalı yükleme adresi verir, mesaj web'in sunucu koduyla `![image](...)` olarak gider; 5 MB sınırı (kova + istemci). `sendMessageAs` artık görsel mesajda dosyanın o odada gönderenin kendi klasöründe olmasını şart koşuyor (web + mobil). Görseller mobilde zaten imzalı adresle gösteriliyordu) Mobil sohbette görsel gönderme yok (yalnızca web); eklenirse `expo-image-manipulator` ile küçültme gerekir.
 - **3.22-N4 [DÜŞÜK]** (yeni bulgu) Web sohbeti görseli kovaya doğrudan yüklüyor; depolama yükleme politikası odanın kapalı olmasına bakmıyor. Kapalı odada mesaj gönderilemediği için görünür etki yok, yalnızca sahipsiz dosya kalabilir. Web de imzalı adrese (`createChatUploadUrlAs`) geçirilebilir.
 - **3.22-N5 [DÜŞÜK]** (yeni bulgu) `user_badges` üzerinde "Users can delete their own badges" politikası: kullanıcı kendi rozetini silebilir. Kurucu Üye silinirse son tarihe kadar saatlik görev yeniden verir (bildirim tekrar gitmez), sonra geri gelmez. Politika kaldırılırsa DROP POLICY (riskli liste).
 
@@ -886,7 +886,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **Sorunlar:**
   - ✅ ~~**4.1-S1 [ORTA]**~~ ('use server' kaldırıldı; yalnızca sunucu içi çağrılar) Dosya `'use server'`; `awardBadgesForUser(anyUserId)` yetki kontrolsüz çağrılabilir bir aksiyon (yalnızca hak edilen rozetleri verdiği için etki düşük).
   - ✅ ~~**4.1-S2 [ORTA]**~~ (okumalar ve sayım service role ile; sayım hatasında rozet verilmiyor) `founder-member` sayımı RLS'e tabi istemciyle yapılıyor; satırlar gizlenirse fazla kişiye rozet gider. RPC fallback'i artık admin dışı oturumda hata veriyor.
-  - ✅ ~~**4.1-S3 [DÜŞÜK]**~~ (kullanıcı kararıyla eşikler, saatlik görev verir/geri alır: `million-club` 1M+ takipçi (`lib/million-club.ts`); `lightning-fast`, `brand-ambassador`, `jet-approval`, `elite-budget` (`lib/activity-badges.ts`, veri `20261009000001`). `five-star` (5 Yıldız) mağaza yayınından sonra (karar 2026-10-10); `trendsetter`, `conversion-wizard`, `global`, `communication-expert`, `loyal-partner` "yakında" kalıyor) Katalogda verme mantığı olmayan rozetler: `brand-ambassador`, `lightning-fast`, `five-star`, `trendsetter`, `million-club`, `conversion-wizard`, marka v1.2/v1.3 rozetleri.
+  - ✅ ~~**4.1-S3 [DÜŞÜK]**~~ (kullanıcı kararıyla eşikler, saatlik görev verir/geri alır: `million-club` 1M+ takipçi (`lib/badges/million-club.ts`); `lightning-fast`, `brand-ambassador`, `jet-approval`, `elite-budget` (`lib/badges/activity-badges.ts`, veri `20261009000001`). `five-star` (5 Yıldız) mağaza yayınından sonra (karar 2026-10-10); `trendsetter`, `conversion-wizard`, `global`, `communication-expert`, `loyal-partner` "yakında" kalıyor) Katalogda verme mantığı olmayan rozetler: `brand-ambassador`, `lightning-fast`, `five-star`, `trendsetter`, `million-club`, `conversion-wizard`, marka v1.2/v1.3 rozetleri.
 
 ### 4.2 Rozet seçimi ve gösterimi
 - **Dosyalar:** `components/badges/{BadgeSelector,BadgeDisplay,BadgeDetailList,BadgeCompactList,BadgeProgressInfo,BadgeCard,BadgeToggle}.tsx`
@@ -900,12 +900,12 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 - **İş:** Planlar `ibasic`, `ipro`, `mbasic`, `mpro`. 2026-11-23'ten beri Spotlight abonelik kayıtlarından türetilir ve iyzico aboneliğiyle satın alınır (4.7);
   satış bayrağı `payments_enabled` kapalıyken düğmeler "Satın alma yakında", admin elle açar (`toggleUserSpotlight` → `admin` kaydı).
 - **Sorunlar:**
-  - ✅ ~~**4.3-S1 [YÜKSEK]**~~ (saatlik görev `lib/spotlight-expiry.ts` ile kapatıyor; canlıda 12 kullanıcı etkileniyordu) Süresi dolan Spotlight hiç kapanmıyor: `checkSpotlightStatus` kullanıcı istemcisiyle `spotlight_active` yazıyor,
+  - ✅ ~~**4.3-S1 [YÜKSEK]**~~ (saatlik görev `lib/spotlight/spotlight-expiry.ts` ile kapatıyor; canlıda 12 kullanıcı etkileniyordu) Süresi dolan Spotlight hiç kapanmıyor: `checkSpotlightStatus` kullanıcı istemcisiyle `spotlight_active` yazıyor,
     kolon beyaz listede olmadığı için sessizce düşüyor; cron da kapatmıyor. Süresi dolanlar sıralamada önde, +10 güven puanı ve mavi tik hakkı sürüyor.
     Fonksiyon ayrıca istemciden gelen `userId`'ye güveniyor.
-  - ✅ ~~**4.3-S2 [ORTA]**~~ (fiyatlar `lib/spotlight-plans.ts`'te tek yerde (değerler değişmedi), seviye eşlemesi 2.9-S2 ile tekleşti; plan sayfaları metadata rolü okumuyor) Fiyatlar birden çok yerde sabit; seviye eşlemesi tutarsız (bkz. 2.9-S2); plan sayfaları metadata rolünü okuyor.
+  - ✅ ~~**4.3-S2 [ORTA]**~~ (fiyatlar `lib/spotlight/spotlight-plans.ts`'te tek yerde (değerler değişmedi), seviye eşlemesi 2.9-S2 ile tekleşti; plan sayfaları metadata rolü okumuyor) Fiyatlar birden çok yerde sabit; seviye eşlemesi tutarsız (bkz. 2.9-S2); plan sayfaları metadata rolünü okuyor.
   - ✅ ~~**4.3-S4 [ORTA]**~~ (2026-10-14, kullanıcı onayı) Marka Pro (`mpro`) paketinde "Profil koçu" yazıyordu ama marka tarafında profil koçu yok
-    (yalnızca influencer görünümünde düğme). Paketten (web `lib/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS) kaldırıldı; yerine kodda
+    (yalnızca influencer görünümünde düğme). Paketten (web `lib/spotlight/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS) kaldırıldı; yerine kodda
     gerçekten yalnızca Pro'da açık olan keşif filtreleri ("Verisi olanlar", "Mavi tikli") yazıldı (mobilde de sunucuda Pro kontrolüyle, 3.2-N1).
   - ✅ ~~**4.3-S5 [ORTA]**~~ (2026-10-14, kullanıcı onayı) `resolveSubscriptionTier` her markaya plandan bağımsız `BRAND_PRO` veriyordu. Artık
     gerçek plan: onaylı + aktif Spotlight değilse FREE, `mbasic` → SPOTLIGHT, `mpro` → BRAND_PRO (influencer'daki ibasic/ipro düzeniyle aynı).
@@ -920,14 +920,14 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     "Geleneksel TV reklamlarına rakip", "Ortalamanın üzerinde"; rozet sayfalarında "Algoritmamız rozetli profilleri önceliklendirir" (böyle sıralama yok);
     Spotlight vitrininde "gerçek sonuçlar sunar", "rakiplerinin önüne geç"; site açıklamasında "Türkiye'nin en şeffaf", "doğrudan iletişime geçin").
   - ✅ ~~**4.3-S7 [KARAR]**~~ (2026-10-14, `claude/portfolio-results`: Influencer Pro'ya gerçek özellik "Portföyde iş birliği sonuçları" (3.20-N6) eklendi ve
-    paket listesine (web `lib/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS) yazıldı. Haftalık özetin verisi ve admin önizlemesi hazır (3.20-N7);
+    paket listesine (web `lib/spotlight/spotlight-plans.ts`, mobil `constants/spotlightPlans.js`, SSS) yazıldı. Haftalık özetin verisi ve admin önizlemesi hazır (3.20-N7);
     gönderim Resend ücretli planı bekliyor, o yüzden listede yok) (yeni bulgu, 2026-10-14) 4.3-S6 sonrası Influencer Basic (99 ₺) ve Pro (199 ₺) listeleri aynı (rozet/çerçeve, öncelikli listeleme,
     profil görüntülenmeleri); kodda da `ipro`'nun ek bir karşılığı kalmadı. Pro'ya çalışan bir özellik eklenene kadar (ör. yol haritasındaki sonuç raporları)
     fiyat/paket kararı kullanıcıda. Uydurma madde eklenmedi.
     **Karar (2026-10-14):** Influencer Pro'ya sonuç raporunun (3.20) üstüne gerçek özellikler gelecek: önce **"portföyde sonuç raporları"** (tamamlanan iş birliklerinin
-    ölçümleri influencer profilinde; okuma `lib/post-metrics.ts` `listDeliverableMetrics` ile, görünürlük kuralı sunucuda), sonra **"haftalık özette detaylı istatistik"**
+    ölçümleri influencer profilinde; okuma `lib/collaborations/post-metrics.ts` `listDeliverableMetrics` ile, görünürlük kuralı sunucuda), sonra **"haftalık özette detaylı istatistik"**
     (Resend ücretli plan gerekir). Henüz yapılmadı; madde açık, 3.20 birleştikten sonraki adım (ROADMAP).
-  - ✅ ~~**4.3-N1 [KARAR]**~~ (2026-10-15 kullanıcı kararı: fiyatlar `lib/spotlight-plans.ts` + mobil `constants/spotlightPlans.js` — Influencer Basic
+  - ✅ ~~**4.3-N1 [KARAR]**~~ (2026-10-15 kullanıcı kararı: fiyatlar `lib/spotlight/spotlight-plans.ts` + mobil `constants/spotlightPlans.js` — Influencer Basic
     149 / 1.490 ₺, Pro 299 / 2.990 ₺; Marka Basic 990 / 9.900 ₺, Pro 2.490 / 24.900 ₺ (aylık / yıllık, yıllık = 10 ay). Marka Pro listesine "Profillerde
     kampanya ROI analizi" eklendi. Marka Basic sınırları `platform_settings`'e yazıldı: günde 10 / ayda 60 teklif, 3 aktif ilan (`20261015000010`, canlıda;
     yalnızca `free_brand_limits_enabled` açıkken uygulanır)) Spotlight fiyatları ve Marka Basic sınırları.
@@ -1012,7 +1012,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 
 ### 5.1 Mesaj kutusu
 - **Dosyalar:** `app/dashboard/messages/page.tsx`, `components/messages/{Inbox,ChatThread,Composer,MessageMenu,ProfileSheet}.tsx`
-  (yeni görünüm, 2026-10-14), `lib/conversation-jobs.ts` (sohbetin bağlı olduğu iş), `app/dashboard/messages/send/actions.ts`
+  (yeni görünüm, 2026-10-14), `lib/messaging/conversation-jobs.ts` (sohbetin bağlı olduğu iş), `app/dashboard/messages/send/actions.ts`
 - **İş:** Karşı tarafa göre gruplanmış sohbetler (teklif, başvuru, destek odaları birleşik), metin + görsel eki.
 - **Sorunlar:**
   - ✅ ~~**5.1-S1 [YÜKSEK]**~~ (kullanıcı kararı: doğrudan mesaj açılmayacak. `?userId=` artık yeni oda açmıyor, yalnızca mevcut sohbeti açıyor; teklif listeleri teklifin kendi odasına gidiyor. Mobil tarafı 10.3-S4) Doğrudan sohbet başlatma bozuk: `MessagesPage.tsx` `offer_id`/`advert_application_id` olmadan oda ekliyor,
@@ -1026,9 +1026,9 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     çekiliyordu; PostgREST 1000 satır sınırı yüzünden 1000 mesajı geçen sohbette en yeni mesajlar hiç görünmüyordu. Daha eskileri için
     "önceki mesajlar" yüklemesi henüz yok (500'den uzun sohbet nadir).
   - ✅ ~~**5.1-N1**~~ (2026-11-24, kullanıcı isteği: sohbet görselleri Supabase yerine üçüncü taraf depoda, kota için) R2 ayarlıysa yeni sohbet görselleri
-    Cloudflare R2'ye imzalı PUT ile yüklenir (`lib/chat-upload.ts`, web `createChatUpload`, mobil `/api/mobile/messages/upload-url` `size` ile); mesajda
+    Cloudflare R2'ye imzalı PUT ile yüklenir (`lib/messaging/chat-upload.ts`, web `createChatUpload`, mobil `/api/mobile/messages/upload-url` `size` ile); mesajda
     `![image](r2://chat/{oda}/{gönderen}/{dosya})`. Gönderimde yol ve dosyanın varlığı / boyutu sunucuda kontrol edilir (`sendMessageAs`). Görüntüleme yalnızca
-    odanın taraflarına 1 saatlik imzalı bağlantı (`lib/chat-attachments.ts`, web `signChatAttachments`, mobil `/api/mobile/messages/attachments`); admin şikâyet
+    odanın taraflarına 1 saatlik imzalı bağlantı (`lib/messaging/chat-attachments.ts`, web `signChatAttachments`, mobil `/api/mobile/messages/attachments`); admin şikâyet
     ekranı da açar (`getAttachmentUrl`, erişim günlüğü). Eski Supabase görselleri olduğu gibi çalışır; R2 ayarlı değilse eski yol sürer. Hesap silmede `chat/{oda}/` silinir.
   - ✅ ~~**5.1-N2**~~ (2026-11-24, kullanıcı kararı: sohbette sıkıştırılmış önizleme, "İndir" ile tam boy; zamana bağlı görünmezlik yok) R2'de önizleme
     (en uzun kenar 1600 px) ve tam boy orijinal (JPEG/PNG/WEBP, en fazla 20 MB) ayrı saklanır; mesajda `…/{ad}.webp?full=jpg`. Görsel kalıcıdır; erişim bağlantısı
@@ -1041,11 +1041,11 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 
 ### 5.3 Okundu takibi
 - **2026-10-10'dan beri tek sistem:** `public.room_reads` (user_id, room_id, last_read_at; RLS: yalnızca kendi satırı ve katıldığı oda;
-  zaman sunucu saatini geçemez). Kod: `lib/room-reads.ts`; web mesaj kutusu, kenar çubuğu sayacı, teklif/başvuru rozetleri ve
+  zaman sunucu saatini geçemez). Kod: `lib/messaging/room-reads.ts`; web mesaj kutusu, kenar çubuğu sayacı, teklif/başvuru rozetleri ve
   mobil mesaj ekranı (`PATCH /api/mobile/messages`) bunu kullanır.
 - Eski: `message_reads` tablosu (canlıda yok) ve `auth.user_metadata["last_read_<roomId>"]` (artık okunmuyor/yazılmıyor).
 - **Sorunlar:**
-  - ✅ ~~**5.3-S1 [YÜKSEK]**~~ (`message_reads` tablosu canlıda yok, rozetler hep 0 çıkıyordu; sayım `last_read_<roomId>` metadata ile, `lib/unread-messages.ts`) Teklif ve başvuru ekranlarındaki okunmamış rozetleri hiç temizlenmiyor.
+  - ✅ ~~**5.3-S1 [YÜKSEK]**~~ (`message_reads` tablosu canlıda yok, rozetler hep 0 çıkıyordu; sayım `last_read_<roomId>` metadata ile, `lib/messaging/unread-messages.ts`) Teklif ve başvuru ekranlarındaki okunmamış rozetleri hiç temizlenmiyor.
   - ✅ ~~**5.3-S2 [ORTA]**~~ (2026-10-10: `room_reads` tablosu + RLS + tetikleyici, migration `20261010000000_room_reads.sql` canlıya uygulandı; mevcut 11 metadata anahtarının 10'u (biri silinmiş odaya ait) tabloya taşındı, RLS canlıda denendi. Birleşik sohbet açılınca aynı kişiyle olan tüm odalar okundu oluyor. Eski anahtarların silinmesi 5.3-S3) Sistem B her mesaj sayısı değişiminde metadata yazıyor; her oda için bir anahtar ekleyerek JWT/çerezi şişiriyor;
     aynı kişiyle birleşik odalardan yalnızca seçili oda okundu oluyor.
   - ✅ ~~**5.3-S3 [DÜŞÜK]**~~ (2026-10-10: kullanıcı onayıyla eski anahtarlar canlıda silindi; `last_read_` içeren kullanıcı sayısı 0 olarak doğrulandı) Kullanıcıların auth metadata'sında eski `last_read_<roomId>` anahtarları duruyor
@@ -1061,7 +1061,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
 ### 5.4 Bildirimler
 - **Dosyalar:** `components/dashboard/NotificationsPopover.tsx`, `app/actions/notifications.ts`, tablo `notifications`
 - **Sorunlar:**
-  - ✅ ~~**5.4-S1 [YÜKSEK]**~~ (2026-10-09, kullanıcı kararı: `lib/notify.ts`; yeni teklif, teklif yanıtı / görüşme isteği, yeni başvuru, başvuru sonucu, yeni mesaj (oda başına saatte bir, çevrimiçiyken e-posta yok, içerik e-postaya konmaz), destek yanıtı, sarı tik değişikliği için site içi bildirim; önemli olaylarda e-posta. Mobilden gelen olaylar mobil güncellemesinde) Yeni teklif, teklif durumu, yeni başvuru, başvuru durumu, yeni mesaj, destek yanıtı için hiçbir bildirim ya da e-posta üretilmiyor.
+  - ✅ ~~**5.4-S1 [YÜKSEK]**~~ (2026-10-09, kullanıcı kararı: `lib/notifications/notify.ts`; yeni teklif, teklif yanıtı / görüşme isteği, yeni başvuru, başvuru sonucu, yeni mesaj (oda başına saatte bir, çevrimiçiyken e-posta yok, içerik e-postaya konmaz), destek yanıtı, sarı tik değişikliği için site içi bildirim; önemli olaylarda e-posta. Mobilden gelen olaylar mobil güncellemesinde) Yeni teklif, teklif durumu, yeni başvuru, başvuru durumu, yeni mesaj, destek yanıtı için hiçbir bildirim ya da e-posta üretilmiyor.
     Tek üreticiler admin paneli ve Spotlight bildirimi.
   - ✅ ~~**5.4-S2 [DÜŞÜK]**~~ (etiket kaldırıldı) Header herkese sabit "PREMIUM" etiketi gösteriyor.
   - ✅ ~~**5.4-S3 [ORTA]**~~ (2026-10-14, kullanıcı onayı) Admin hesabı onaylayınca / reddedince (`verifyUser`, `rejectUser`) kullanıcıya hiçbir
@@ -1072,7 +1072,7 @@ Marka layout'u ve rol koruması yok (bkz. 1.8-S1).
     site içi + push. Mesajdaki saatlik özet düzeniyle aynı.
 
 ### 5.5 Otomatik mesajlar / hoş geldin mesajı
-- **Dosyalar:** `lib/welcome-message.ts`, `app/actions/automated-messages.ts`
+- **Dosyalar:** `lib/account/welcome-message.ts`, `app/actions/automated-messages.ts`
 - **Sorunlar:**
   - ✅ ~~**5.5-S1 [ORTA]**~~ (olmayan kolonlar kaldırıldı) Hoş geldin mesajı migration'larda olmayan kolonlara yazıyor (`messages.receiver_id`, `is_read`, `rooms.last_message_at`) → büyük ihtimalle sessizce başarısız (doğrulanmadı).
   - ✅ ~~**5.5-S2 [ORTA]**~~ (gönderen en eski admin hesabı; destek@ hesabı hiç yoktu, mesaj hiç gitmiyordu) İki destek kimliği: kod `destek@influmatch.net`'i arıyor, migration `support@influmatch.com` (id `000…0`) ekliyor.
@@ -1155,12 +1155,12 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **Veri:** `moderation_decisions` (subject_type `account` / `tax_document` / `task_submission`, subject_id, user_id, reason_code, reason_text ≤ 500,
   decided_by, decided_at) ve `moderation_appeals` (decision_id **benzersiz** = karar başına tek itiraz, message ≤ 1000, attachment_path, status
   open / accepted / rejected, response_text, outcome, resolved_by, resolved_at). İkisi de istemci rollerine tamamen kapalı (RLS açık, politika yok, REVOKE);
-  okuma/yazma yalnızca `lib/moderation.ts` (service role), her işlemde kararın sahibi kodda kontrol edilir. Ek dosyalar özel `appeal-files` kovasında
+  okuma/yazma yalnızca `lib/moderation/moderation.ts` (service role), her işlemde kararın sahibi kodda kontrol edilir. Ek dosyalar özel `appeal-files` kovasında
   (PDF/JPG/PNG/WEBP, 5 MB, günde 5 yükleme, imzalı yükleme adresi). Migration `20261026000010_moderation_appeals.sql`.
-- **Kurallar:** `lib/moderation-shared.ts` (mobil kopya `mobile-app/constants/moderation.js`, `tests/mobile-parity.test.ts`; testler `tests/moderation.test.ts`).
+- **Kurallar:** `lib/moderation/moderation-shared.ts` (mobil kopya `mobile-app/constants/moderation.js`, `tests/mobile-parity.test.ts`; testler `tests/moderation.test.ts`).
   Akışa özel hazır nedenler + "Diğer" (açıklama zorunlu). İtiraz yalnızca karar **hâlâ geçerliyken** (hesap hâlâ reddedilmiş ve en son karar; levha hâlâ
   reddedilmiş ve en son levha; görev gönderimi reddedilmiş ve aynı tur için yeni gönderim yok). Yanıtlanan karara ikinci itiraz yok; kullanıcı asıl işi yeniden gönderebilir.
-- **Bildirim:** `lib/notify.ts` yeni olaylar `moderation_decision` (levha reddi) ve `appeal_result` (itiraz sonucu), ikisi de e-postalı ("Platform Güncellemeleri");
+- **Bildirim:** `lib/notifications/notify.ts` yeni olaylar `moderation_decision` (levha reddi) ve `appeal_result` (itiraz sonucu), ikisi de e-postalı ("Platform Güncellemeleri");
   hesap reddi (`account_status`) ve görev reddi (`task_update`) metinleri artık nedeni ve itiraz hakkını yazıyor.
 - ✅ ~~**6.10-S1 [YÜKSEK]**~~ (2026-10-26) Hesap reddi, vergi levhası reddi ve görev gönderimi reddi nedensiz verilebiliyordu (levha reddinde varsayılan metin, hesap
   reddinde hiç neden yoktu, hesap reddinde kullanıcı nedeni hiçbir yerde göremiyordu). Artık üçü de ortak `components/admin/RejectReasonDialog.tsx` (hazır neden +
@@ -1176,7 +1176,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   Yanıtı yazan ve zaman kaydedilir; iki admin aynı anda yanıtlarsa yalnızca biri geçer.
 - ✅ ~~**6.10-S4 [ORTA]**~~ (2026-11-24: sahip SQL Editor'de `BEKLEYEN_HEPSI_2026-11-24.sql` çalıştırdı; canlıda doğrulandı) Tablolar ve `appeal-files` kovası **canlıda yok**: bu oturumda Supabase bağlantısı izin vermedi. `supabase/manual/2026-10-26_ret_nedeni_itiraz.sql`
   SQL Editor'de çalıştırılmalı. O zamana kadar kod çökmez: retler nedenle bildirilir, karar kaydı/itiraz arayüzü görünmez, `/admin/appeals` uyarı gösterir.
-- ✅ ~~**6.10-S5 [DÜŞÜK]**~~ (2026-10-26: `appeal-files` kullanıcı klasörü `USER_FOLDER_BUCKETS` listesine eklendi; hesap silinince itiraz ekleri de siliniyor) (KVKK işine) Hesap silinince karar ve itiraz satırları CASCADE ile siliniyor ama `appeal-files/{uid}/` dosyaları `lib/account-deletion.ts`
+- ✅ ~~**6.10-S5 [DÜŞÜK]**~~ (2026-10-26: `appeal-files` kullanıcı klasörü `USER_FOLDER_BUCKETS` listesine eklendi; hesap silinince itiraz ekleri de siliniyor) (KVKK işine) Hesap silinince karar ve itiraz satırları CASCADE ile siliniyor ama `appeal-files/{uid}/` dosyaları `lib/account/account-deletion.ts`
   tarafından henüz silinmiyor (o dosya paralel KVKK oturumunun alanında; ekleme yapılmadı).
 - **6.10-N1** Bilinçli kapsam dışı: saatlik görevin otomatik görev retleri (izlenme eşiği, ulaşılamayan gönderi) admin kararı değil, itiraz edilemez (yeni gönderim yapılır);
   ilan kaldırma (`deleteAdvertAdmin`, ilan silinir, geri alınamaz) nedenli ama itirazsız. Sosyal hesap doğrulamasında admin reddi yok (bio kodu otomatik).
@@ -1331,7 +1331,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   - ✅ ~~**8.2-S1 [YÜKSEK]**~~ (Spotlight kısmı) Süresi dolan Spotlight'ı kapatan bir iş yok (4.3-S1); `refresh-stats` zaman aşımı (2.2-S2).
 
 ### 8.3 API anahtar havuzu
-- **Dosyalar:** `lib/api-keys.ts` (`withApiKey`, otomatik geçiş, bekleme süreleri), `lib/apify.ts`, `lib/api-key-health.ts` (`lib/gemini.ts` 2026-10-10'da silindi, 6.7-S1)
+- **Dosyalar:** `lib/platform/api-keys.ts` (`withApiKey`, otomatik geçiş, bekleme süreleri), `lib/profile/apify.ts`, `lib/platform/api-key-health.ts` (`lib/gemini.ts` 2026-10-10'da silindi, 6.7-S1)
 - **Sorunlar:**
   - ✅ ~~**8.3-S1 [DÜŞÜK]**~~ (anahtarlar duruma göre sıralanıyor: sağlıklılar önce, kredisi biten/hata verenler sona) `isKeyUsable` bekleme süresi olmayan `exhausted`/`error` anahtarları yine deniyor.
   - ✅ ~~**8.3-S2 [DÜŞÜK]**~~ (içerik üretme fonksiyonu ve tipleri kaldırıldı; yalnızca anahtar sağlık kontrolü kaldı) `generateGeminiContent` ve `@google/generative-ai` paketi kullanılmıyor (vergi kontrolü yerelde).
@@ -1339,8 +1339,8 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   - ✅ ~~**8.3-S4 [KRİTİK]**~~ (2026-10-15 kontrol: Apify aylık limiti Ekim'de sıfırlandı; anahtar aktif, 119 başarılı / 0 hatalı çağrı, bu ay 0,34 $ / 5 $; kullanım /admin/api-keys'ten izleniyor) Apify hesabı aylık kullanım sınırına dayanmıştı (HTTP 403 "Monthly usage hard limit exceeded"); 5 Ekim civarı hesap doğrulamaları ve istatistik yenilemeleri başarısızdı.
 
 ### 8.4 E-posta (Resend)
-- **Dosya:** `lib/email.ts` (`sendEmail`, `sendAdminAlertEmail`). Kullanım: admin uyarıları, kurumsal e-posta kodları.
-- **İzleme:** `lib/resend-status.ts` — her gönderimde Resend kota başlıkları kaydedilir; anahtar, gönderici alan adı ve kota durumu `/admin/api-keys` sayfasında ve saatlik kontrolde.
+- **Dosya:** `lib/notifications/email.ts` (`sendEmail`, `sendAdminAlertEmail`). Kullanım: admin uyarıları, kurumsal e-posta kodları.
+- **İzleme:** `lib/notifications/resend-status.ts` — her gönderimde Resend kota başlıkları kaydedilir; anahtar, gönderici alan adı ve kota durumu `/admin/api-keys` sayfasında ve saatlik kontrolde.
 - **Sorunlar:**
   - ✅ ~~**8.4-S1 [YÜKSEK]**~~ (kullanıcı kararı: ücretsiz planda kalınıyor; kota %80'i geçince bildirim e-postaları duruyor (site içi sürer), doğrulama/şifre e-postaları etkilenmiyor, admin uyarısı saatlik kontrolde) Ücretsiz plan günde 100, ayda 3000 e-posta. Kurumsal e-posta kodları ve admin uyarıları aynı kotayı paylaşıyor; kota dolunca markalara kod gitmez. İzleme ve uyarı eklendi, risk sürüyor (çözüm: ücretli plan veya ikinci sağlayıcı).
   - bkz. 3.11-S2 ve 5.4-S1 (kullanıcıya işlem e-postası yok).
@@ -1384,7 +1384,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   görsel boyutlandırma Vercel'de. Tasarımda düşünülecekler: yüklemede boyut/format küçültme (ör. WebP, en fazla 1080 px),
   kullanıcı/varlık bazlı klasörler, silinen kayıtların dosyalarının temizlenmesi (hesap silmede yapılıyor), gizli dosyalar için
   imzalı URL, gerekirse ucuz depolama (ör. Cloudflare R2) ve CDN.
-  **2026-11-24 ilerleme:** R2 katmanı kuruldu (`lib/r2.ts`, `aws4fetch`; ortam değişkenleri `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`,
+  **2026-11-24 ilerleme:** R2 katmanı kuruldu (`lib/platform/r2.ts`, `aws4fetch`; ortam değişkenleri `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`,
   `R2_BUCKET`). Sohbet görselleri (5.1-N1) ve teslimat dosyaları (3.18-N4) R2'de. Kalan: avatar, logo, ilan kapağı, eski sohbet eklerinin taşınması, Akademi videoları.
 
 ### 8.8 Dokümanlar
@@ -1434,34 +1434,34 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - `app.json` varsayılan slug/ad ("mobile-app").
 
 ### 10.3 Web kurallarıyla uyumsuzluklar
-- ✅ ~~**10.3-S1 [YÜKSEK]**~~ (2026-10-09: mobilde `lib/routing.js` web paneliyle aynı kapı; doğrulanmış Instagram/TikTok yoksa zorunlu `SocialVerifyGate` ekranı. Sunucuda da ilan başvurusu ve teklif kabul/görüşme doğrulanmış hesap ister: `lib/creator-verification.ts`) Influencer sosyal doğrulama zorunluluğu mobilde yok (web'de de yalnızca arayüz kapısı; DB zorlamıyor).
-- ✅ ~~**10.3-S2 [YÜKSEK]**~~ (2026-10-09: ekran web akışıyla yeniden yazıldı — kurumsal kimlik, kurumsal e-posta kodu, vergi levhası PDF/fotoğraf; `/api/mobile/brand-verification`, ortak `lib/brand-verification.ts`. Sahte "Başvuru alındı, 1-3 iş günü" mesajı ve doğrulanmamış fayda iddiaları kaldırıldı) Marka doğrulama ekranı: VKN/TCKN istemci kontrolü yok, vergi dairesi/il yok, vergi levhası yükleme yok, kurumsal e-posta yok;
+- ✅ ~~**10.3-S1 [YÜKSEK]**~~ (2026-10-09: mobilde `lib/routing.js` web paneliyle aynı kapı; doğrulanmış Instagram/TikTok yoksa zorunlu `SocialVerifyGate` ekranı. Sunucuda da ilan başvurusu ve teklif kabul/görüşme doğrulanmış hesap ister: `lib/verification/creator-verification.ts`) Influencer sosyal doğrulama zorunluluğu mobilde yok (web'de de yalnızca arayüz kapısı; DB zorlamıyor).
+- ✅ ~~**10.3-S2 [YÜKSEK]**~~ (2026-10-09: ekran web akışıyla yeniden yazıldı — kurumsal kimlik, kurumsal e-posta kodu, vergi levhası PDF/fotoğraf; `/api/mobile/brand-verification`, ortak `lib/verification/brand-verification.ts`. Sahte "Başvuru alındı, 1-3 iş günü" mesajı ve doğrulanmamış fayda iddiaları kaldırıldı) Marka doğrulama ekranı: VKN/TCKN istemci kontrolü yok, vergi dairesi/il yok, vergi levhası yükleme yok, kurumsal e-posta yok;
   `verification_status` yazımı beyaz liste tarafından sessizce düşürülüyor.
 - ✅ ~~**10.3-S3 [YÜKSEK]**~~ (brand_id kullanılıyor; kalp yalnızca markalara) Favoriler bozuk (`user_id` kolonu kullanılıyor, tablo `brand_id`); influencer'lara da kalp gösteriliyor.
 - ✅ ~~**10.3-S4 [YÜKSEK]**~~ (2026-10-09: detay ekranı oda açmıyor; marka teklif gönderiyor, mevcut sohbet varsa "Sohbete git") Doğrudan sohbet engelleniyor (`InfluencerDetailScreen.js` bağlantısız oda açıyor).
 - ✅ ~~**10.3-S5 [YÜKSEK]**~~ (influencer_user_id de gönderiliyor) İlana başvuru bozuk (`influencer_user_id` NOT NULL, yalnızca `influencer_id` gönderiliyor).
 - ✅ ~~**10.3-S6 [ORTA]**~~ (`<uid>/…` yolu) Avatar yüklemeleri `public/<uid>/…` yoluna gidiyor, politika ihlali (MyProfile hariç).
-- ✅ ~~**10.3-S7 [ORTA]**~~ (2026-10-09: sunucu her bildirimde push da gönderiyor (`lib/push.ts`, metin e-postadaki sade metin, mesaj içeriği yok); token `/api/mobile/push-token` ile kaydediliyor, aynı cihazdaki eski hesaptan kaldırılıyor, çıkışta siliniyor; bildirime dokununca ilgili sekme açılıyor. **Kullanıcı adımı:** `eas init` ile EAS proje kimliği ve Android için FCM kimlik bilgisi — bunlar olmadan cihaz token alamaz) Push token'ları ve bildirim tercihi hiç kaydedilmiyor (7.3-S1).
+- ✅ ~~**10.3-S7 [ORTA]**~~ (2026-10-09: sunucu her bildirimde push da gönderiyor (`lib/notifications/push.ts`, metin e-postadaki sade metin, mesaj içeriği yok); token `/api/mobile/push-token` ile kaydediliyor, aynı cihazdaki eski hesaptan kaldırılıyor, çıkışta siliniyor; bildirime dokununca ilgili sekme açılıyor. **Kullanıcı adımı:** `eas init` ile EAS proje kimliği ve Android için FCM kimlik bilgisi — bunlar olmadan cihaz token alamaz) Push token'ları ve bildirim tercihi hiç kaydedilmiyor (7.3-S1).
 - ✅ ~~**10.3-S8 [ORTA]**~~ (`feedback_submissions`'a yazıyor, hata gösteriliyor) Geri bildirim var olmayan `feedback` tablosuna gidiyor ama başarı gösteriliyor.
 - ✅ ~~**10.3-S9 [ORTA]**~~ (sahte güven skoru satırı kaldırıldı; 2026-10-09: kartlarda istatistik yok, kullanılmayan sosyal hesap sorgusu ve işlevsiz "Tümünü Gör" düğmesi kaldırıldı) Keşfette doğrulanmamış istatistikler ve sahte güven skoru (`75 + charCode % 22`).
 - ✅ ~~**10.3-S10 [ORTA]**~~ (2026-10-09: AI asistan ekranı ve girişi kaldırıldı; şifre sıfırlama `/api/mobile/forgot-password` ile token_hash bağlantısı üretip web'in yeni şifre ekranına götürüyor (her cihazda çalışır, kayıtlı adresi ele vermez, adres başına 2 dk / günde 5); profil tamamlamada web'deki içerik üretici türü seçimi eklendi) AiAssistant ekranı sabit cevaplı sahte sohbet; şifre sıfırlama kırık (1.4-S1); signup `creator_type` göndermiyor.
-- ✅ ~~**10.3-S12 [YÜKSEK]**~~ (2026-10-09, yeni bulgu) Mobilde teklif özelliği hiç yoktu: marka teklif gönderemiyor, influencer teklif göremiyordu. `Teklifler` sekmesi (iki rol), detay ekranında teklif formu; işlemler `/api/mobile/offers` üzerinden web ile aynı kodla (`lib/offers.ts`).
-- ✅ ~~**10.3-S13 [ORTA]**~~ (2026-10-09, yeni bulgu) İki ayrı mesaj ekranı vardı; mesajlar doğrudan tabloya yazıldığı için engel kontrolü ve bildirim atlanıyordu, influencer ekranı belirli sohbeti açamıyordu. Ortak `MessagesScreen`, gönderim `/api/mobile/messages` (`lib/messages.ts`), gizli kovadaki fotoğraflar imzalı bağlantıyla.
+- ✅ ~~**10.3-S12 [YÜKSEK]**~~ (2026-10-09, yeni bulgu) Mobilde teklif özelliği hiç yoktu: marka teklif gönderemiyor, influencer teklif göremiyordu. `Teklifler` sekmesi (iki rol), detay ekranında teklif formu; işlemler `/api/mobile/offers` üzerinden web ile aynı kodla (`lib/offers/offers.ts`).
+- ✅ ~~**10.3-S13 [ORTA]**~~ (2026-10-09, yeni bulgu) İki ayrı mesaj ekranı vardı; mesajlar doğrudan tabloya yazıldığı için engel kontrolü ve bildirim atlanıyordu, influencer ekranı belirli sohbeti açamıyordu. Ortak `MessagesScreen`, gönderim `/api/mobile/messages` (`lib/messaging/messages.ts`), gizli kovadaki fotoğraflar imzalı bağlantıyla.
 - ✅ ~~**10.3-S14 [ORTA]**~~ (2026-10-09, yeni bulgu) Influencer detay ekranında sabit cümlelerden oluşan "Detaylı Profil Analizi" ve "Akıllı Algoritma" ibaresi, uyuşmayan rozet adları, eksik şehirde "ANKARA", olmayan kovadan avatar. Analiz kaldırıldı; rozetler web kataloğundan (`constants/badges.js` web ile eşitlendi).
-- ✅ ~~**10.3-S11 [DÜŞÜK]**~~ (2026-10-09: ilan kaydı/durum/silme `/api/mobile/adverts` üzerinden `lib/adverts.ts` ile; kapak web ve mobilde `{uid}/` klasörüne, yükleme politikası `2026-10-09_kapak_politikasi.sql` ile daraltılıyor) İlan ekleme var olmayabilecek `brand_id` kolonu gönderiyor; kapak görseli klasörsüz.
-- ✅ ~~**10.3-S15 [ORTA]**~~ (2026-10-09, yeni bulgu) Mobilde başvuru, başvuru durumu ve ilan işlemleri doğrudan tabloya yazıyordu: ilan açık mı / mükerrer mi kontrolü, kapak görseli doğrulaması ve bildirimler atlanıyordu; influencer "Başvuruyu İptal Et" düğmesi hiçbir şey yapmıyordu. Hepsi `/api/mobile/adverts`, `/api/mobile/applications` üzerinden web ile ortak `lib/adverts.ts`; geri çekme gerçek ve yalnızca bekleyen başvuruda. Mobil düzenleme web'de girilmiş platform/teslimat/açıklama alanlarını artık ezmiyor.
+- ✅ ~~**10.3-S11 [DÜŞÜK]**~~ (2026-10-09: ilan kaydı/durum/silme `/api/mobile/adverts` üzerinden `lib/adverts/adverts.ts` ile; kapak web ve mobilde `{uid}/` klasörüne, yükleme politikası `2026-10-09_kapak_politikasi.sql` ile daraltılıyor) İlan ekleme var olmayabilecek `brand_id` kolonu gönderiyor; kapak görseli klasörsüz.
+- ✅ ~~**10.3-S15 [ORTA]**~~ (2026-10-09, yeni bulgu) Mobilde başvuru, başvuru durumu ve ilan işlemleri doğrudan tabloya yazıyordu: ilan açık mı / mükerrer mi kontrolü, kapak görseli doğrulaması ve bildirimler atlanıyordu; influencer "Başvuruyu İptal Et" düğmesi hiçbir şey yapmıyordu. Hepsi `/api/mobile/adverts`, `/api/mobile/applications` üzerinden web ile ortak `lib/adverts/adverts.ts`; geri çekme gerçek ve yalnızca bekleyen başvuruda. Mobil düzenleme web'de girilmiş platform/teslimat/açıklama alanlarını artık ezmiyor.
 - ✅ ~~**10.3-S16 [YÜKSEK]**~~ (2026-10-09, yeni bulgu) `expo-constants`, `expo-device`, `expo-notifications` SDK 55 sürümlerindeydi (uygulama SDK 54): yerel derleme/push kırılır. SDK 54 sürümlerine çekildi, `expo-document-picker` eklendi, `package-lock.json` güncellendi. Cihazda kurulum: `npx expo install --check`.
 - ✅ ~~**10.3-S17 [ORTA]**~~ (2026-10-09, yeni bulgu) Mobil giriş yönlendirmesi ve reddedilmiş hesap kontrolü kullanıcının değiştirebildiği `user_metadata`'ya (`is_onboarded`, `verification_status`) bakıyordu. Artık veritabanından (`lib/routing.js`), web paneliyle aynı kurallarla.
 
-- ✅ ~~**10.3-S18 [YÜKSEK]**~~ (2026-10-10, yeni bulgu) MyProfile ekranı canlıda olmayan `users.portfolio_urls` kolonunu okuyordu; sorgu hata verdiği için profil formu hiç dolmuyordu, portfolyo kaydı da sessizce düşüyordu. Web'de olmayan portfolyo ve web sitesi alanları kaldırıldı; kayıt `/api/mobile/profile` ile web'in `lib/profile-update.ts` koduyla (kategori web listesinden seçiliyor).
-- ✅ ~~**10.3-S19 [YÜKSEK]**~~ (2026-10-10, yeni bulgu) Mobil destek talepleri hep başarısızdı: konu serbest metindi (tablo yalnızca 4 konu kabul ediyor), Ayarlar'daki form öncelik göndermiyordu. Ortak `SupportTicketForm` web'deki konu/öncelik listeleriyle, `/api/mobile/support` → `lib/support.ts`.
+- ✅ ~~**10.3-S18 [YÜKSEK]**~~ (2026-10-10, yeni bulgu) MyProfile ekranı canlıda olmayan `users.portfolio_urls` kolonunu okuyordu; sorgu hata verdiği için profil formu hiç dolmuyordu, portfolyo kaydı da sessizce düşüyordu. Web'de olmayan portfolyo ve web sitesi alanları kaldırıldı; kayıt `/api/mobile/profile` ile web'in `lib/profile/profile-update.ts` koduyla (kategori web listesinden seçiliyor).
+- ✅ ~~**10.3-S19 [YÜKSEK]**~~ (2026-10-10, yeni bulgu) Mobil destek talepleri hep başarısızdı: konu serbest metindi (tablo yalnızca 4 konu kabul ediyor), Ayarlar'daki form öncelik göndermiyordu. Ortak `SupportTicketForm` web'deki konu/öncelik listeleriyle, `/api/mobile/support` → `lib/moderation/support.ts`.
 - ✅ ~~**10.3-S20 [ORTA]**~~ (2026-10-10, yeni bulgu) Ayarlar'daki bildirim anahtarı canlıda olmayan `push_notifications_enabled` kolonuna yazıyordu (hiçbir şeyi değiştirmiyordu). Kaldırıldı; satır telefonun bildirim ayarlarını açıyor.
-- ✅ ~~**10.3-S21 [ORTA]**~~ (2026-10-10, yeni bulgu) Mobil onboarding influencer kategorisini web anahtarı yerine etiket olarak ("Moda, Güzellik", çoklu) yazıyordu; keşif filtresi bu profilleri bulamıyordu. Mobil artık web listesinden tek anahtar yazıyor (`mobile-app/constants/categories.js`). Canlıda eski değerli 4 profil var ("Moda" 3, "Güzellik" 1); `lib/category-map.ts` bunları anahtara çevirerek eşliyor. İstenirse veri düzeltmesi: `UPDATE public.users SET category = 'fashion' WHERE category = 'Moda'; UPDATE public.users SET category = 'beauty' WHERE category = 'Güzellik';`
+- ✅ ~~**10.3-S21 [ORTA]**~~ (2026-10-10, yeni bulgu) Mobil onboarding influencer kategorisini web anahtarı yerine etiket olarak ("Moda, Güzellik", çoklu) yazıyordu; keşif filtresi bu profilleri bulamıyordu. Mobil artık web listesinden tek anahtar yazıyor (`mobile-app/constants/categories.js`). Canlıda eski değerli 4 profil var ("Moda" 3, "Güzellik" 1); `lib/discovery/category-map.ts` bunları anahtara çevirerek eşliyor. İstenirse veri düzeltmesi: `UPDATE public.users SET category = 'fashion' WHERE category = 'Moda'; UPDATE public.users SET category = 'beauty' WHERE category = 'Güzellik';`
 - ✅ ~~**10.3-S22 [ORTA]**~~ (2026-10-10, kullanıcı kararı) Profil düzenleme, vitrin modu, destek talebi, geri bildirim ve bildirim okundu işaretleme doğrudan tabloya yazıyordu (web doğrulamaları atlanıyordu, ör. vitrinde bağlı hesap kontrolü, avatar adresi, sosyal link kuralları). Hepsi web ile ortak sunucu koduna taşındı: `/api/mobile/{profile,showcase,support,feedback,notifications}` → `lib/{profile-update,showcase,support,feedback,notification-reads}.ts`. Marka profil alanları web'le aynı (Marka Adı = `full_name`, Şirket Ünvanı, Şehir, İnternet Sitesi; olmayan "Telefon" kaldırıldı). Vitrinden çıkmak artık onaysız hesapta da serbest (web'de de).
-- ✅ ~~**10.3-S23 [ORTA]**~~ (2026-10-10: web ve mobil aynı sunucu kodu `lib/onboarding.ts` `saveOnboarding`; web `saveOnboardingProfile` ve mobil `POST /api/mobile/onboarding` çağırır. Kullanıcı adı, profil fotoğrafı, sosyal linkler (web kuralları + normalize), influencer en az bir hesap, marka web sitesi + kurumsal e-posta + vergi no/daire/il sunucuda doğrulanır; rol istemciden değil kayıttan alınır. Mobil formda ad soyad / marka adı, web sitesi, kurumsal e-posta, vergi dairesi ve ili eklendi; `company_legal_name` ve sahte rozet notu kaldırıldı (resmi unvan marka doğrulama ekranında); `is_onboarded` metadata yazımı kalktı) Mobil onboarding `users`'a doğrudan yazıyor: sosyal linkler web kurallarıyla doğrulanmıyor, marka `tax_id` gönderiyor (beyaz liste düşürüyor) ve `is_onboarded` auth metadata'ya yazılıyor. Web onboarding'in sunucu koduna taşınmalı.
+- ✅ ~~**10.3-S23 [ORTA]**~~ (2026-10-10: web ve mobil aynı sunucu kodu `lib/account/onboarding.ts` `saveOnboarding`; web `saveOnboardingProfile` ve mobil `POST /api/mobile/onboarding` çağırır. Kullanıcı adı, profil fotoğrafı, sosyal linkler (web kuralları + normalize), influencer en az bir hesap, marka web sitesi + kurumsal e-posta + vergi no/daire/il sunucuda doğrulanır; rol istemciden değil kayıttan alınır. Mobil formda ad soyad / marka adı, web sitesi, kurumsal e-posta, vergi dairesi ve ili eklendi; `company_legal_name` ve sahte rozet notu kaldırıldı (resmi unvan marka doğrulama ekranında); `is_onboarded` metadata yazımı kalktı) Mobil onboarding `users`'a doğrudan yazıyor: sosyal linkler web kurallarıyla doğrulanmıyor, marka `tax_id` gönderiyor (beyaz liste düşürüyor) ve `is_onboarded` auth metadata'ya yazılıyor. Web onboarding'in sunucu koduna taşınmalı.
 - ✅ ~~**10.3-S24 [ORTA]**~~ (2026-10-14, yeni bulgu; ekran ve girişleri kaldırıldı) Mobil "Analiz Merkezi" (`AnalysisScreen`) tamamen sahteydi: "Yapay Zeka Önerileri" başlığı altında sabit cümleler ve uydurma oran ("%40 daha fazla erişim"), sabit "skorunuz sabit kaldı", işlevsiz "PDF indir"; skor parametresi hiç gelmediği için hep 0.
-- ✅ ~~**10.3-S25 [DÜŞÜK]**~~ (2026-10-15: kural tabanlı analiz `lib/profile-analysis.ts`'e taşındı (web sunucu aksiyonu aynı); `/api/mobile/analysis?profileId=` aynı seviye kuralı (`resolveSubscriptionTier`) ve profil erişim kuralıyla (`getProfileForViewer`), istatistik sunucudaki hesap kaydından. Mobil profil detayında İstatistik sekmesinde "Profil analizi": Genel Özet herkese, marka izleyicide Kampanya ROI (Marka Pro değilse fiyatsız kilit kartı)) (2026-10-14, yeni bulgu) Mobilde gerçek profil analizi yok. Web'deki kural tabanlı analiz (`app/actions/ai-analysis.ts`, Spotlight paketine bağlı) için bir `/api/mobile/...` ucu yazılıp mobil ekran ona bağlanmalı.
-- ✅ ~~**10.3-S26 [ORTA]**~~ (2026-10-14: web `lib/spotlight-plans.ts` birebir `constants/spotlightPlans.js`'e taşındı; ekran rolün paketlerini gösterir) Mobil Spotlight fiyatları web'den farklıydı (299/599 ₺, web 99/199 ₺), özellik listesi canlıda olmayan maddeler ve "AI destekli istatistik önerileri" içeriyordu, "2 ay bedava" ibaresi vardı.
+- ✅ ~~**10.3-S25 [DÜŞÜK]**~~ (2026-10-15: kural tabanlı analiz `lib/profile/profile-analysis.ts`'e taşındı (web sunucu aksiyonu aynı); `/api/mobile/analysis?profileId=` aynı seviye kuralı (`resolveSubscriptionTier`) ve profil erişim kuralıyla (`getProfileForViewer`), istatistik sunucudaki hesap kaydından. Mobil profil detayında İstatistik sekmesinde "Profil analizi": Genel Özet herkese, marka izleyicide Kampanya ROI (Marka Pro değilse fiyatsız kilit kartı)) (2026-10-14, yeni bulgu) Mobilde gerçek profil analizi yok. Web'deki kural tabanlı analiz (`app/actions/ai-analysis.ts`, Spotlight paketine bağlı) için bir `/api/mobile/...` ucu yazılıp mobil ekran ona bağlanmalı.
+- ✅ ~~**10.3-S26 [ORTA]**~~ (2026-10-14: web `lib/spotlight/spotlight-plans.ts` birebir `constants/spotlightPlans.js`'e taşındı; ekran rolün paketlerini gösterir) Mobil Spotlight fiyatları web'den farklıydı (299/599 ₺, web 99/199 ₺), özellik listesi canlıda olmayan maddeler ve "AI destekli istatistik önerileri" içeriyordu, "2 ay bedava" ibaresi vardı.
 - ✅ ~~**10.3-S27 [DÜŞÜK]**~~ (2026-10-14) Hesap doğrulama ekranında uydurma "markaların %85 daha fazla dikkatini çekiyorsunuz" cümlesi ve hesap onayını "Mavi Tik Rozetiniz Aktif" diye gösterme (mavi tik ayrı rozet: Spotlight + 10.000 takipçi + 80 güven skoru); profil menüsünde "Mavi tik için doğrula" yazısı.
 - ✅ ~~**10.3-S28 [DÜŞÜK]**~~ (2026-10-14) İlanlar ekranı ilanda platform/teslimat yoksa uydurma değer gösteriyordu ("Instagram", "1x Reels, 2x Story").
 - ✅ ~~**10.3-S29 [DÜŞÜK]**~~ (2026-10-14) Rozetler ekranı web ile aynı olan `constants/badges.js` yerine eski bir listeyi kullanıyordu ("Onaylı Hesap", eski aşamalar ve koşullar); web'deki koşul metinleri de eklendi, kullanılmayan `components/badges/*` silindi.
@@ -1576,10 +1576,10 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.1-N3 [KARAR]** VERBİS kaydı yükümlülüğü şirket kurulunca (1 Ocak) avukatla değerlendirilecek.
 
 ### 14.2 Haklar (md. 11)
-- ✅ ~~**14.2-S1 [YÜKSEK]**~~ (2026-10-26: `lib/data-export.ts`; web `POST /api/account/export` Ayarlar → Güvenlik → Verilerin, mobil `POST /api/mobile/account/export`
+- ✅ ~~**14.2-S1 [YÜKSEK]**~~ (2026-10-26: `lib/account/data-export.ts`; web `POST /api/account/export` Ayarlar → Güvenlik → Verilerin, mobil `POST /api/mobile/account/export`
   Ayarlar → Verilerin, paylaşım penceresi. 10 dakikada bir, her indirme `privacy_audit_log`'a. Başkasının kişisel verisi yok: yalnızca kendi yazdığı mesajlar,
   gelen mesaj / başvuru / profil görüntüleme / davet sayıları, karşı taraflar uuid ile; admin notu, kod hash'leri, inceleyen admin, push token dışarıda) Kullanıcının kendi verisini indirebileceği bir yol yoktu (erişim hakkı yalnızca e-postayla).
-- ✅ ~~**14.2-S2 [YÜKSEK]**~~ (2026-10-26: `lib/account-deletion.ts` dosya listesini profil silinmeden önce çıkarıyor: taraf olunan odaların `chat-attachments/{oda}/…`
+- ✅ ~~**14.2-S2 [YÜKSEK]**~~ (2026-10-26: `lib/account/account-deletion.ts` dosya listesini profil silinmeden önce çıkarıyor: taraf olunan odaların `chat-attachments/{oda}/…`
   dosyaları, destek / geri bildirim ekleri (`feedback-images`), ilan kapakları (`advert-hero-images/{uid}/` + eski kök), sayfalı listeleme; `social_accounts`
   ayrıca siliniyor) Hesap silinince sohbet görselleri, destek / geri bildirim ekleri ve ilan kapakları depoda sahipsiz kalıyordu; liste 1000 dosyada kesiliyordu.
 - **14.2-S3 [ORTA]** [KARAR] Hesap silinince taraf olunan teklif, oda, mesaj, iş birliği kayıtları karşı taraf için de siliniyor (CASCADE). Kullanıcı sözleşmesi
@@ -1589,7 +1589,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 
 ### 14.3 Rıza ve çerezler
 - ✅ ~~**14.3-S1 [YÜKSEK]**~~ (2026-10-26: `consent_records` + `auth.users` tetikleyicisi `on_auth_user_consent`; web ve mobil kayıt metadata'sına
-  `legal_consent_version` (`lib/consent-shared.ts`, mobil `constants/consent.js`, parite testi) yazıyor, tetikleyici sunucu saatiyle kaydediyor. SQL canlıda değil: 14.7-S1)
+  `legal_consent_version` (`lib/account/consent-shared.ts`, mobil `constants/consent.js`, parite testi) yazıyor, tetikleyici sunucu saatiyle kaydediyor. SQL canlıda değil: 14.7-S1)
   Kayıttaki onayın ne zaman, hangi metin sürümüne verildiği kaydedilmiyordu.
 - **14.3-S2 [YÜKSEK]** [AVUKAT] Kayıt formunda aydınlatma, sözleşme ve gizlilik tek kutuda "okudum ve kabul ediyorum"; açık rıza ayrı değil. Altyapı hazır (rıza türü +
   sürüm); kutu metinleri avukattan gelince ayrılır.
@@ -1614,7 +1614,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   dosya o sırada başka oturumda düzenlendiği için silinmedi). Silinmeli.
 
 ### 14.5 Mobil
-- ✅ ~~**14.5-S1 [YÜKSEK]**~~ (2026-10-26: Ayarlar → Verilerin → Hesabı sil, şifre tekrar, `POST /api/mobile/account/delete` → `lib/account-deletion.ts`) Mobilde uygulama
+- ✅ ~~**14.5-S1 [YÜKSEK]**~~ (2026-10-26: Ayarlar → Verilerin → Hesabı sil, şifre tekrar, `POST /api/mobile/account/delete` → `lib/account/account-deletion.ts`) Mobilde uygulama
   içi hesap silme yoktu (App Store 5.1.1(v), Google Play şartı).
 - **14.5-S2 [ORTA]** iOS izin açıklamaları (fotoğraf arşivi: profil fotoğrafı, vergi levhası, görev kanıtı) Türkçe yazılmamış (paket varsayılanı); App Store gizlilik etiketi ve
   Google Play "Veri güvenliği" formu doldurulmadı; Play girişsiz hesap silme bağlantısı istiyor. Mağaza yayınından önce.
@@ -1663,9 +1663,9 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - ✅ ~~**14.8-S4 [YÜKSEK]**~~ (2026-12-07: `20261207000020`, canlıda) `privacy_audit_log` eylem kısıtında `contact_view` yoktu: yöneticinin telefon görüntülemeleri
   2026-11-24'ten beri **kayda geçmiyordu** (yazım hatası sessizce yutuluyordu). Kısıt genişletildi, `own_tax_document_view` eklendi.
 - ✅ ~~**14.8-S5 [ORTA]**~~ (2026-12-07 sahip kararı: vergi levhası süresiz saklanır; yalnızca yükleyen marka + yönetici görür. `ownTaxDocumentUrlAs`
-  (`lib/brand-verification.ts`), web "Yüklediğim belgeyi görüntüle" (`TaxCertificateUpload`), mobil `BrandVerification` + `POST brand-verification {action:'view-document'}`;
+  (`lib/verification/brand-verification.ts`), web "Yüklediğim belgeyi görüntüle" (`TaxCertificateUpload`), mobil `BrandVerification` + `POST brand-verification {action:'view-document'}`;
   10 dk imzalı bağlantı, yol kullanıcının kendi klasörü değilse açılmaz, her açılış günlükte) Marka kendi yüklediği vergi levhasını göremiyordu.
-- ✅ ~~**14.8-S6 [YÜKSEK]**~~ (2026-12-07 sahip kararı: 18 yaş kontrolü. `lib/age-shared.ts` (+ mobil `constants/age.js`, parite testi), `lib/age.ts`; web `/onboarding/age`
+- ✅ ~~**14.8-S6 [YÜKSEK]**~~ (2026-12-07 sahip kararı: 18 yaş kontrolü. `lib/account/age-shared.ts` (+ mobil `constants/age.js`, parite testi), `lib/account/age.ts`; web `/onboarding/age`
   kapısı (`app/dashboard/layout.tsx`, telefondan sonra), mobil `AgeGate` + `/api/mobile/age`. Doğum yılı + "18 yaşından büyük olduğumu beyan ederim"; 18'den küçük yıl
   reddedilir; yıl saklanmaz, `consent_records` `age_18_plus` + sürüm. Kısıt `20261207000030` canlıda. Yeni ve mevcut bütün influencer / UGC / markalar bir kez görür)
   Kayıtta yaş sorulmuyordu, yalnızca sözleşme beyanı vardı (14.6-N9).
@@ -1673,7 +1673,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   bu tıkla açılır), Ayarlar → Verilerin → "Kayıtlı teslimat adreslerim" sil (`deleteSavedShippingAs`; gönderimi süren iş birliğinin adresi kalır), web
   `DELETE /api/account/shipping-addresses`, mobil `DELETE /api/mobile/account/shipping-addresses`) Kayıtlı adres her iş birliğinde formdan yeniden kaydediliyordu; adresi hesabı
   silmeden silme yolu yoktu.
-- **14.8-N10** Avukat paketi `docs/AVUKAT_PAKETI.md` (4 mesaj + teslim edilecek belge listesi). Gelen metinler `app/legal/page.tsx`'e, sürüm `lib/consent-shared.ts`'e.
+- **14.8-N10** Avukat paketi `docs/AVUKAT_PAKETI.md` (4 mesaj + teslim edilecek belge listesi). Gelen metinler `app/legal/page.tsx`'e, sürüm `lib/account/consent-shared.ts`'e.
 - **14.8-N11 [SATIŞ ÖNCESİ]** Fiyatlar KDV hariç (sahip kararı 2026-12-07). Bugün `SPOTLIGHT_PLAN_AMOUNTS` gösterilen tutarı aynen tahsil ediyor ve arayüzde
   KDV notu yok. Satış açılmadan önce: tahsilata KDV eklenmesi (oran muhasebeciyle), fiyat yanında "+ KDV", iyzico planlarının yeniden üretilmesi, mağaza fiyatları.
 - ✅ ~~**14.8-S8 [YÜKSEK]**~~ (2026-12-07, avukat 2. yanıtı + sahip kararı) Teklif "Kabul et" bağlayıcı sözleşme gibi okunuyordu: düğme "Görüşmeyi başlat",
@@ -1721,10 +1721,10 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.9-N2 [SAHİP]** Vercel'e `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` ve `NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS` girilip yeniden yayın.
 - **14.9-N3 [SAHİP]** BTK yer sağlayıcı bildirimi (S4) ve ETBİS kaydı (S5) şimdi, gerçek kişi adına; şirkette yeniden.
 - **14.9-N4 [SAHİP]** VERBİS: muafiyet mali ölçütü gerçek kişi / şirket için ayrı belgelenir; envanter ve saklama-imha politikası yine tutulur (T7 a–b).
-- ✅ ~~**14.9-N5 [KOD]**~~ (2026-12-07: `collaboration_license_documents` + özel kova `license-documents` (`20261207000060`, canlıda), `lib/collaboration-license-doc.ts`, web `LicenseDocumentCard`, mobil `LicenseDocument`, uç `/api/(mobile/)collaborations/[id]/license-document`. Markaya kullanım izni seçildiyse belge yüklenene / anlaşma sürümü için yenilenene kadar "marka kullanamaz" uyarısı) Lisans belgesi kapısı (S2 "DEĞİŞTİRİN").
+- ✅ ~~**14.9-N5 [KOD]**~~ (2026-12-07: `collaboration_license_documents` + özel kova `license-documents` (`20261207000060`, canlıda), `lib/collaborations/collaboration-license-doc.ts`, web `LicenseDocumentCard`, mobil `LicenseDocument`, uç `/api/(mobile/)collaborations/[id]/license-document`. Markaya kullanım izni seçildiyse belge yüklenene / anlaşma sürümü için yenilenene kadar "marka kullanamaz" uyarısı) Lisans belgesi kapısı (S2 "DEĞİŞTİRİN").
 - **14.9-N6 [KOD]** Anlaşma özetine S2 tablosundaki alanlar (taraf kimliği ve temsil, kabul ölçütü, marka yanıt süresi, vergi / belge sorumlusu, vade başlangıcı,
   ürün lojistiği ve kalıcı / ödünç, lisans başlangıcı, iptal ve teslim sorunu, reklam açıklaması) + sözleşme öncesi ekranda "hizmeti sunan / alan taraf" (S5).
-- ✅ ~~**14.9-N7 [KOD]**~~ (2026-12-07: `traffic_log` (`20261207000050`, canlıda): middleware yazma isteklerini (GET dışı) + `/auth/callback`'i yanıtı bekletmeden yazar (`lib/traffic-log.ts`): IP, sunucu UTC zamanı, yöntem + yol, oturum kullanıcısı. Gövde / çerez / belirteç yazılmaz. Ekle-yalnız (tetikleyici), satırlar SHA-256 zincirli, `verify_traffic_log()`, koruma `hold_traffic_log()`, 13 ay sonra pg_cron ile silinir. Mobilin doğrudan Supabase'e yazdıkları kapsanmaz; port yok) 5651 trafik günlüğü (S4.1).
+- ✅ ~~**14.9-N7 [KOD]**~~ (2026-12-07: `traffic_log` (`20261207000050`, canlıda): middleware yazma isteklerini (GET dışı) + `/auth/callback`'i yanıtı bekletmeden yazar (`lib/moderation/traffic-log.ts`): IP, sunucu UTC zamanı, yöntem + yol, oturum kullanıcısı. Gövde / çerez / belirteç yazılmaz. Ekle-yalnız (tetikleyici), satırlar SHA-256 zincirli, `verify_traffic_log()`, koruma `hold_traffic_log()`, 13 ay sonra pg_cron ile silinir. Mobilin doğrudan Supabase'e yazdıkları kapsanmaz; port yok) 5651 trafik günlüğü (S4.1).
 - ✅ ~~**14.9-N8 [KOD]**~~ (2026-12-07: `takedown_records` + `/admin/support` "Bildirim ve kaldırma kayıtları" (avukat form alanları); destekte "Hak İhlali Bildirimi" konusu (web + mobil), talep numarası gösterilir) Bildirim-kaldırma kayıt formu (S4.2) ve kayıt numaralı ihlal kanalı (S5).
 - **14.9-N9 [KOD]** Başka alıcının adresi girildiğinde alıcıya aydınlatmanın ulaştığını gösterebilen süreç (T3.b uygulama kararı).
 - **14.9-N10 [AVUKAT T4, YÜKSEK]** Hesap silmede onaylı anlaşma ve uyuşmazlık kanıtının ayrı saklanması, karşı tarafa indirme fırsatı (T7 d). Kısıtlı saklama modeli T4 ile gelecek.
@@ -1735,10 +1735,10 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 - **14.9-N14 [AVUKAT]** Aydınlatma 2.10 "uygulama veri tabanında genel amaçlı IP/trafik günlüğü tutulmaz" diyor; 5651 günlüğü (14.9-N7) kurulunca bu cümle
   ve saklama tablosu güncellenmeli ("devam" mesajında sor).
 - **14.9-N13 [ŞİRKET]** Şirkete geçişte sözleşme devri için ayrı onay ekranı (T7 e, TBK 205).
-- ✅ ~~**14.9-N15 [KOD]**~~ (2026-12-07, sahip kararı, avukat T1.4: **Expo push kapalı** — `lib/push.ts` `PUSH_ENABLED=false` (gönderim yok), `/api/mobile/push-token`
+- ✅ ~~**14.9-N15 [KOD]**~~ (2026-12-07, sahip kararı, avukat T1.4: **Expo push kapalı** — `lib/notifications/push.ts` `PUSH_ENABLED=false` (gönderim yok), `/api/mobile/push-token`
   yeni token saklamaz (silme çalışır), mobil `utils/notifications.js` izin istemez / token almaz, Ayarlar'daki "Push bildirimleri" satırı gizli; canlıda kayıtlı token 0.
   **Speed Insights kaldırıldı** (paket + bileşen); isteğe bağlı araç kalmadığı için çerez bandı kendiliğinden açılmaz, "Çerez tercihleri" yalnızca zorunlu çerez
-  bilgisini gösterir (`OPTIONAL_TOOLS_ACTIVE=false`). **R2'ye yeni yükleme durdu** — `R2_UPLOADS_PAUSED=true` (`lib/r2-shared.ts`), `isR2UploadEnabled()`:
+  bilgisini gösterir (`OPTIONAL_TOOLS_ACTIVE=false`). **R2'ye yeni yükleme durdu** — `R2_UPLOADS_PAUSED=true` (`lib/platform/r2-shared.ts`), `isR2UploadEnabled()`:
   sohbet görselleri Supabase'deki gizli `chat-attachments` kovasına sıkıştırılmış önizleme olarak doğrudan yüklenir (Vercel'den geçmez; tam boy saklanmaz),
   teslimat taslakları link ile gönderilir. R2'de dosya yoktu, Vercel'de R2 anahtarları da tanımlı değil) Sözleşmeye kadar durdurulan aktarımlar.
 - **14.9-N16 [SAHİP]** Google ile kayıt açılıyor (sahip kararı): mobil `GOOGLE_AUTH_ENABLED=true`; web için Supabase → Authentication → Providers → Google açılmalı
@@ -1746,7 +1746,7 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` + yeniden yayın. Canlıda Google kimliği yok (yalnızca e-posta). Avukat: Google için veri sorumlusu → veri sorumlusu
   değerlendirmesi ve giden verinin tespiti (T1.1, T1.2 "Google" satırı).
 - ✅ ~~**14.9-N17 [DEPO]**~~ (2026-12-07, sahip onayıyla: `storage_avatar_orphans` / `storage_large_avatars` (`20261207000070`, canlıda, yalnızca service_role),
-  `lib/storage-maintenance.ts` saatlik bakımda: 1 günden eski ve hiçbir `users.avatar_url`'de geçmeyen avatarlar silinir (ilk turda 137 dosya / 138 MB; başka
+  `lib/platform/storage-maintenance.ts` saatlik bakımda: 1 günden eski ve hiçbir `users.avatar_url`'de geçmeyen avatarlar silinir (ilk turda 137 dosya / 138 MB; başka
   tabloda ve auth meta verisinde geçmedikleri doğrulandı), 300 KB üstü kullanılan avatarlar sunucuda (sharp) 512 px WebP'ye küçültülür, adres yalnızca hâlâ
   eskisiyse güncellenir, eski dosya silinir (tur başına 15; ~193 dosya / 427 MB). Fotoğraf değiştirince kalan eski dosyalar da artık kendiliğinden temizlenir.
   Mobil avatar yüklemesi küçültmeden yüklüyor; büyükse aynı bakım küçültür) Supabase 1 GB depo: `avatars` 574 MB tutuyordu.
@@ -1756,8 +1756,8 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 ## 15. Güvenli iş birliği (2026-11-23; `claude/trust-influcash`)
 
 > Emanet yok: platform para tutmaz, ödeme taraflar arasında (CLAUDE.md 2026-10-15). Kayıt, süre, hatırlatma ve hesap kısıtı.
-> Kurallar `lib/collaboration-trust-shared.ts` (mobil kopyası `mobile-app/constants/trust.js`, parite testi), sunucu `lib/collaboration-trust.ts`,
-> `lib/collaboration-disputes.ts`, `lib/collaboration-record.ts`, `lib/trust-badges.ts`. SQL `supabase/manual/2026-11-23_guvenli_is_birligi.sql`
+> Kurallar `lib/collaborations/collaboration-trust-shared.ts` (mobil kopyası `mobile-app/constants/trust.js`, parite testi), sunucu `lib/collaborations/collaboration-trust.ts`,
+> `lib/collaborations/collaboration-disputes.ts`, `lib/collaborations/collaboration-record.ts`, `lib/badges/trust-badges.ts`. SQL `supabase/manual/2026-11-23_guvenli_is_birligi.sql`
 > (= `supabase/migrations/20261123000020_trust_collaboration.sql`). **SQL canlıda değil**: çalıştırılana kadar bütün özellik gizli, eski akış sürer.
 
 ### 15.1 Yapılanlar
@@ -1800,8 +1800,8 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
 
 > Sahip kararları: puan **paraya çevrilemez, devredilemez**; puanla Spotlight indirim kodu (`IM-…`, mevcut görev kodu yolu) ve Spotlight günü
 > (görev ödülü yolu, `syncUserSpotlight` görür) alınır; markalar da kazanır; iş ortağı kuponları yalnızca altyapı. Bayrak `influcash_enabled`
-> **varsayılan KAPALI**: kapalıyken hiçbir puan yazılmaz, arayüz gizli. Kurallar `lib/influcash-shared.ts` (mobil `mobile-app/constants/influcash.js`),
-> sunucu `lib/influcash.ts`. SQL `supabase/manual/2026-11-23_influcash.sql` (= `supabase/migrations/20261123000030_influcash.sql`), **canlıda değil**.
+> **varsayılan KAPALI**: kapalıyken hiçbir puan yazılmaz, arayüz gizli. Kurallar `lib/influcash/influcash-shared.ts` (mobil `mobile-app/constants/influcash.js`),
+> sunucu `lib/influcash/influcash.ts`. SQL `supabase/manual/2026-11-23_influcash.sql` (= `supabase/migrations/20261123000030_influcash.sql`), **canlıda değil**.
 
 ### 16.1 Yapılanlar
 - ✅ ~~**16.1-N1**~~ (defter) `influcash_ledger` (yalnızca ekleme; kullanıcı + neden + referans benzersiz → çift ödül yok), `influcash_balances` (aynı işlemde güncellenir),
@@ -1822,5 +1822,5 @@ Tüm admin sayfaları rolü kendi içinde kontrol ediyor; `app/admin/layout.tsx`
   harcama fonksiyonu (kitle, stok, bakiye, saatlik sınır, kod) denendi.
 - **16.2-N1 [KARAR]** Influcash toplu testten sonra admin açar; katalog boş gelir (ödüller ve puan tutarları sahibin kararı; varsayılan tutarlar yer tutucudur).
 - **16.2-N2** İş ortağı kuponları yalnızca altyapı (`influcash_partner_coupons_enabled` kapalı); iş ortaklığı başlayınca açılır.
-- **16.2-N3** "Verilerimi indir" (`lib/data-export.ts`) Influcash hareketlerini henüz içermiyor (görev ödülleri içeriyor); eklenmeli.
+- **16.2-N3** "Verilerimi indir" (`lib/account/data-export.ts`) Influcash hareketlerini henüz içermiyor (görev ödülleri içeriyor); eklenmeli.
 - **16.2-N4** İndirim yüzdesi için iyzico'da indirimli plan olmalı (`scripts/iyzico-sync-plans.mjs --discounts=…`); katalogdaki yüzdeler betikle eşleşmeli.

@@ -5,13 +5,13 @@ import {
   renderCollaborationRecordHtml,
   renderConfirmedAgreementHtml,
   verifyRecordToken,
-} from '@/lib/collaboration-record'
+} from '@/lib/collaborations/collaboration-record'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * İş birliği kaydı (yazdırılabilir HTML). Yetki: web çerez oturumu ya da mobilin ürettiği 10 dakikalık imzalı bağlantı (?t=).
- * Her iki yolda da yalnızca iş birliğinin tarafları ve admin görür (lib/collaboration-record.ts); diğerlerine 404.
+ * Her iki yolda da yalnızca iş birliğinin tarafları ve admin görür (lib/collaborations/collaboration-record.ts); diğerlerine 404.
  * ?indir=1 dosya olarak indirir. ?belge=anlasma yalnızca iki tarafın onayladığı son anlaşma özeti sürümünü verir (14.8-S8).
  */
 export async function GET(request: Request, { params }: { params: { id: string } }) {

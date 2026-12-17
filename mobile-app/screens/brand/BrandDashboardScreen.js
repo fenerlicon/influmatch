@@ -15,7 +15,7 @@ import {
     StatCard, Notice, EmptyState, IconBox, colors,
 } from '../../components/ui';
 
-// Başvuru durumları (lib/adverts.ts)
+// Başvuru durumları (lib/adverts/adverts.ts)
 const STATUS_CONFIG = {
     pending: { label: 'Bekliyor', tone: 'warning' },
     shortlisted: { label: 'Kısa liste', tone: 'info' },
@@ -46,7 +46,7 @@ export default function BrandDashboardScreen({ navigation }) {
                 .maybeSingle();
             setProfile(prof);
 
-            // Öne çıkan profiller web sunucusundan gelir (lib/profile-reads.ts; başka hesapların satırları istemciden
+            // Öne çıkan profiller web sunucusundan gelir (lib/profile/profile-reads.ts; başka hesapların satırları istemciden
             // okunamaz). Ücretsiz marka sınırları açıkken (keşif çarkı) yalnızca güncel çarktaki profiller; onaysız markada boş.
             const featured = await apiRequest('discover?limit=10');
             const spotlightInfs = featured.error ? [] : (featured.profiles || []);

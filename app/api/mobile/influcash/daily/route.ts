@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { awardDailyLogin, influcashChip } from '@/lib/influcash'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { awardDailyLogin, influcashChip } from '@/lib/influcash/influcash'
 
 export const dynamic = 'force-dynamic'
 

@@ -1,35 +1,16 @@
 'use server'
 
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { requireAdminPermission } from '@/lib/admin/access'
 import { revalidatePath } from 'next/cache'
-import { notifyUser } from '@/lib/notify'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { fetchAccountRole } from '@/lib/viewer-role'
+import { notifyUser } from '@/lib/notifications/notify'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
 
-
-async function checkAdminAccess() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    return { isAdmin: false, error: 'Oturum açmanız gerekiyor' }
-  }
-
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    return { isAdmin: false, error: 'Bu işlem için yetkiniz yok' }
-  }
-
-  return { isAdmin: true, userId: user.id }
+// Yetki: "Destek talepleri" (lib/admin/permissions.ts). Yazımlar yetki kontrolünden sonra service role ile.
+async function checkAdminAccess(): Promise<{ isAdmin: true; userId: string; supabaseAdmin: SupabaseClient } | { isAdmin: false; error: string; userId?: undefined }> {
+  const auth = await requireAdminPermission('support')
+  if ('error' in auth) return { isAdmin: false, error: auth.error }
+  return { isAdmin: true, userId: auth.user.id, supabaseAdmin: auth.supabaseAdmin }
 }
 
 export async function updateSupportTicketStatus(
@@ -42,8 +23,8 @@ export async function updateSupportTicketStatus(
       return { success: false, error: adminCheck.error || 'Yetkisiz erişim' }
     }
 
-    const supabase = createSupabaseServerClient()
-    const { error } = await supabase
+    const { supabaseAdmin } = adminCheck
+    const { error } = await supabaseAdmin
       .from('support_tickets')
       .update({ status })
       .eq('id', ticketId)
@@ -76,8 +57,8 @@ export async function addAdminResponse(
       return { success: false, error: 'Yanıt boş olamaz' }
     }
 
-    const supabase = createSupabaseServerClient()
-    const { data: ticket, error } = await supabase
+    const { supabaseAdmin } = adminCheck
+    const { data: ticket, error } = await supabaseAdmin
       .from('support_tickets')
       .update({ admin_response: trimmed })
       .eq('id', ticketId)
@@ -90,8 +71,8 @@ export async function addAdminResponse(
     }
 
     // Yanıt metni e-postaya konmaz; kullanıcı panelde okur.
-    const admin = createSupabaseAdminClient()
-    const ownerRole = admin ? await fetchAccountRole(admin, ticket.user_id as string) : null
+    const admin = supabaseAdmin
+    const ownerRole = await fetchAccountRole(admin, ticket.user_id as string)
     await notifyUser({
       userId: ticket.user_id as string,
       event: 'support_reply',
@@ -101,7 +82,7 @@ export async function addAdminResponse(
     }, admin)
 
     // Yalnızca açık talep "işlemde"ye alınır; kapatılmış talep yanıt eklenince yeniden açılmaz.
-    const { error: statusError } = await supabase
+    const { error: statusError } = await supabaseAdmin
       .from('support_tickets')
       .update({ status: 'in_progress' })
       .eq('id', ticketId)
@@ -124,8 +105,7 @@ export async function resolveDeletionRequest(requestId: string, status: 'done' |
   const access = await checkAdminAccess()
   if (!access.isAdmin) return { error: access.error }
   if (!/^[0-9a-f-]{36}$/i.test(requestId) || !['done', 'rejected'].includes(status)) return { error: 'Geçersiz talep.' }
-  const admin = createSupabaseAdminClient()
-  if (!admin) return { error: 'Sistem yapılandırma hatası.' }
+  const admin = access.supabaseAdmin
   const { error } = await admin
     .from('account_deletion_requests')
     .update({ status, handled_at: new Date().toISOString() })
@@ -137,11 +117,11 @@ export async function resolveDeletionRequest(requestId: string, status: 'done' |
 }
 
 /** Bildirim-kaldırma kayıt defteri (avukat S4.2). */
-export async function saveTakedownRecord(input: import('@/lib/takedown-shared').TakedownInput, id?: string | null) {
+export async function saveTakedownRecord(input: import('@/lib/moderation/takedown-shared').TakedownInput, id?: string | null) {
   const access = await checkAdminAccess()
-  if (!access.isAdmin || !access.userId) return { success: false as const, error: access.error ?? 'Yetkiniz yok.' }
+  if (!access.isAdmin) return { success: false as const, error: access.error }
   if (id && !/^[0-9a-f-]{36}$/i.test(id)) return { success: false as const, error: 'Geçersiz kayıt.' }
-  const { saveTakedownAs } = await import('@/lib/takedown')
+  const { saveTakedownAs } = await import('@/lib/moderation/takedown')
   const result = await saveTakedownAs(access.userId, input, id)
   if (result.success) revalidatePath('/admin/support')
   return result

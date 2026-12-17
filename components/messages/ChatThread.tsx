@@ -8,7 +8,7 @@ import { ArrowLeft, Briefcase, Download, MessageSquare, UserRound } from 'lucide
 import { isUserBlocked } from '@/app/dashboard/users/block/actions'
 import { createChatUpload, downloadChatAttachment, sendMessage, signChatAttachments } from '@/app/dashboard/messages/send/actions'
 import { getParticipantLastRead } from '@/app/dashboard/messages/actions'
-import { compressImage } from '@/lib/image-compress'
+import { compressImage } from '@/lib/platform/image-compress'
 import {
   CHAT_READ_EVENT,
   CHAT_TYPING_EVENT,
@@ -16,10 +16,10 @@ import {
   CHAT_TYPING_THROTTLE_MS,
   chatLiveChannel,
   isSeenBy,
-} from '@/lib/chat-live-shared'
-import { CHAT_FULL_IMAGE_MAX_BYTES, CHAT_IMAGE_MAX_BYTES, chatAttachmentPath, chatAttachmentR2Key, parseChatImageUrl } from '@/lib/chat-image'
-import { markRoomsRead } from '@/lib/room-reads'
-import { JOB_KIND_LABEL, type ConversationJob } from '@/lib/conversation-jobs'
+} from '@/lib/messaging/chat-live-shared'
+import { CHAT_FULL_IMAGE_MAX_BYTES, CHAT_IMAGE_MAX_BYTES, chatAttachmentPath, chatAttachmentR2Key, parseChatImageUrl } from '@/lib/messaging/chat-image'
+import { markRoomsRead } from '@/lib/messaging/room-reads'
+import { JOB_KIND_LABEL, type ConversationJob } from '@/lib/messaging/conversation-jobs'
 import { Avatar, Button, ButtonLink, Chip, EmptyState, VerifiedTick } from '@/components/ui'
 import { cn } from '@/utils/cn'
 import Composer from './Composer'
@@ -71,7 +71,7 @@ export default function ChatThread({ roomId, roomIds, closedNotice, currentUserI
   const [blockCheck, setBlockCheck] = useState(0)
   const [profileOpen, setProfileOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
-  // Canlı durum (lib/chat-live-shared.ts): karşı tarafın son okuma zamanı ve "yazıyor…".
+  // Canlı durum (lib/messaging/chat-live-shared.ts): karşı tarafın son okuma zamanı ve "yazıyor…".
   const [otherReadAt, setOtherReadAt] = useState<string | null>(null)
   const [otherTyping, setOtherTyping] = useState(false)
   const liveRef = useRef<RealtimeChannel | null>(null)

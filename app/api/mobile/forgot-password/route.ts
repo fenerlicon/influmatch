@@ -1,6 +1,6 @@
-import { mobileJson } from '@/lib/mobile-auth'
+import { mobileJson } from '@/lib/account/mobile-auth'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { sendEmail } from '@/lib/email'
+import { sendEmail } from '@/lib/notifications/email'
 
 export const dynamic = 'force-dynamic'
 

@@ -4,7 +4,7 @@ import { Plus, Target } from 'lucide-react'
 import { ButtonLink, Card, Chip, EmptyState, PageHeader } from '@/components/ui'
 import { CAMPAIGN_STATUS_TONES, formatCampaignDate as formatDate } from '@/components/campaigns/campaign-ui'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { CAMPAIGN_STATUS_LABELS, formatTryAmount, listCampaignsAs, targetSummary } from '@/lib/campaigns'
+import { CAMPAIGN_STATUS_LABELS, formatTryAmount, listCampaignsAs, targetSummary } from '@/lib/campaigns/campaigns'
 
 export const revalidate = 0
 

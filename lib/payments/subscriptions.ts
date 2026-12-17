@@ -9,8 +9,8 @@
 // BU DOSYA KASITLI OLARAK 'use server' DEĞİLDİR: istemciden çağrılamamalıdır.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { syncBlueTick } from '@/lib/blue-tick'
-import { notifyUser } from '@/lib/notify'
+import { syncBlueTick } from '@/lib/badges/blue-tick'
+import { notifyUser } from '@/lib/notifications/notify'
 import {
   livePaidSubscription,
   planMatchesRole,

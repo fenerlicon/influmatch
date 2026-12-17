@@ -8,7 +8,7 @@ import {
   sendCorporateEmailCode,
   verifyCorporateEmailCode,
   type CorporateEmailResult,
-} from '@/lib/corporate-email-verification'
+} from '@/lib/verification/corporate-email-verification'
 
 async function run(task: (admin: NonNullable<ReturnType<typeof createSupabaseAdminClient>>, userId: string) => Promise<CorporateEmailResult>) {
   const supabase = createSupabaseServerClient()

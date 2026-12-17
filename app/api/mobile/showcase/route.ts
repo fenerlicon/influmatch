@@ -1,10 +1,10 @@
 import { revalidatePath } from 'next/cache'
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { setShowcaseVisibilityAs } from '@/lib/showcase'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { setShowcaseVisibilityAs } from '@/lib/discovery/showcase'
 
 export const dynamic = 'force-dynamic'
 
-/** Vitrin modu (web ile aynı kurallar, lib/showcase.ts). Gövde: { visible: boolean } */
+/** Vitrin modu (web ile aynı kurallar, lib/discovery/showcase.ts). Gövde: { visible: boolean } */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
   if (!ctx) return mobileJson({ success: false, error: 'Oturum gerekli.' }, 401)

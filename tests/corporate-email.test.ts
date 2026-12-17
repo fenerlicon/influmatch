@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { registrableDomain, validateCorporateEmail, websiteHost } from '@/lib/corporate-email'
+import { registrableDomain, validateCorporateEmail, websiteHost } from '@/lib/verification/corporate-email'
 
 describe('kurumsal e-posta', () => {
   it('web sitesinden alan adını çıkarır', () => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { COOKIE_PREFERENCES_EVENT } from '@/lib/consent-shared'
+import { COOKIE_PREFERENCES_EVENT } from '@/lib/account/consent-shared'
 
 /** Çerez tercihini sonradan değiştirmek için banner'ı yeniden açar (alt bilgi, ayarlar). */
 export default function CookiePreferencesButton({ className, children = 'Çerez tercihleri' }: { className?: string; children?: React.ReactNode }) {

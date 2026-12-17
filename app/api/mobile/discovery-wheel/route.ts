@@ -1,12 +1,12 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { canBrandViewInfluencer, getWheelState, spinWheel, type WheelState } from '@/lib/discovery-wheel'
-import { getWheelProfileCards, wheelPayloadOf } from '@/lib/profile-reads'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { canBrandViewInfluencer, getWheelState, spinWheel, type WheelState } from '@/lib/discovery/discovery-wheel'
+import { getWheelProfileCards, wheelPayloadOf } from '@/lib/profile/profile-reads'
 
 export const dynamic = 'force-dynamic'
 
-// Keşif çarkı (web ile aynı kod: lib/discovery-wheel.ts). Bayrak kapalıyken ve Spotlight markada { limited: false }.
+// Keşif çarkı (web ile aynı kod: lib/discovery/discovery-wheel.ts). Bayrak kapalıyken ve Spotlight markada { limited: false }.
 
-// Çarktaki profil kartları sunucuda service role ile okunur (lib/profile-reads.ts, 3.17-S2).
+// Çarktaki profil kartları sunucuda service role ile okunur (lib/profile/profile-reads.ts, 3.17-S2).
 async function wheelPayload(state: WheelState) {
   if (!state.limited) return { limited: false }
   return { ...wheelPayloadOf(state), profiles: await getWheelProfileCards(state) }

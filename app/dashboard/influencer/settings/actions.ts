@@ -2,8 +2,8 @@
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { saveEmailPreferences } from '@/lib/email-preferences'
-import { setAvailabilityAs } from '@/lib/availability'
+import { saveEmailPreferences } from '@/lib/notifications/email-preferences'
+import { setAvailabilityAs } from '@/lib/profile/availability'
 
 export interface EmailNotificationSettings {
   offers: boolean
@@ -29,7 +29,7 @@ export async function updateEmailNotifications(
       return { success: false, error: 'Yetkisiz erişim' }
     }
 
-    // Ortak kod (lib/email-preferences.ts): yalnızca bilinen anahtarlar yazılır; mobil uç da aynısını kullanır.
+    // Ortak kod (lib/notifications/email-preferences.ts): yalnızca bilinen anahtarlar yazılır; mobil uç da aynısını kullanır.
     const result = await saveEmailPreferences(supabase, userId, settings)
     if ('error' in result) return { success: false, error: result.error }
 
@@ -124,7 +124,7 @@ export async function deleteAccount(password: string): Promise<{ success: boolea
     if (!password) {
       return { success: false, error: 'Şifrenizi girin' }
     }
-    const { deleteAccountCompletely, verifyAccountPassword } = await import('@/lib/account-deletion')
+    const { deleteAccountCompletely, verifyAccountPassword } = await import('@/lib/account/account-deletion')
     if (!(await verifyAccountPassword(user.email, password))) {
       return { success: false, error: 'Şifre yanlış' }
     }
@@ -150,7 +150,7 @@ export async function deleteAccount(password: string): Promise<{ success: boolea
 }
 
 
-// Müsaitlik "İş alıyorum / Şu an dolu" (3.19). Kurallar lib/availability.ts'te; mobil /api/mobile/availability aynısını çağırır.
+// Müsaitlik "İş alıyorum / Şu an dolu" (3.19). Kurallar lib/profile/availability.ts'te; mobil /api/mobile/availability aynısını çağırır.
 export async function updateAvailability(input: { status: string; note?: string | null; until?: string | null }) {
   const supabase = createSupabaseServerClient()
   const {

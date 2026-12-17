@@ -1,7 +1,7 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { briefsForOffers, type CampaignBrief } from '@/lib/campaigns'
+import { briefsForOffers, type CampaignBrief } from '@/lib/campaigns/campaigns'
 
 /**
  * Teklifin kampanya brief'i (3.19). Teklif oturum istemcisiyle okunur: RLS yalnızca alıcı influencer'a ve gönderen markaya

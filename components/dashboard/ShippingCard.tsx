@@ -1,7 +1,7 @@
 'use client'
 
 // Barter teslimat adresi (2026-11-24). Influencer girer / günceller; marka yalnızca anlaşma özeti iki tarafça onaylandıktan
-// sonra, iş birliği aktifken ve ürünü "gönderildi" işaretleyene kadar görür (2026-12-07; sunucu kuralı: lib/collaboration-shipping.ts).
+// sonra, iş birliği aktifken ve ürünü "gönderildi" işaretleyene kadar görür (2026-12-07; sunucu kuralı: lib/collaborations/collaboration-shipping.ts).
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -17,8 +17,8 @@ import {
   SHIPPING_BRAND_LOCKED_NOTE,
   SHIPPING_LIMITS,
   SHIPPING_SAVE_HINT,
-  SHIPPING_SAVE_LABEL, type ShippingAddress, type ShippingView } from '@/lib/collaboration-shipping-shared'
-import { formatPhone } from '@/lib/phone-shared'
+  SHIPPING_SAVE_LABEL, type ShippingAddress, type ShippingView } from '@/lib/collaborations/collaboration-shipping-shared'
+import { formatPhone } from '@/lib/account/phone-shared'
 
 const EMPTY: ShippingAddress = { recipient_name: '', phone: '', address_line: '', district: '', city: '', postal_code: null, note: null }
 

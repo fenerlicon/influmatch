@@ -4,8 +4,8 @@ import AppealBox from '@/components/appeals/AppealBox'
 import { Card, CardBody, Notice, PageHeader } from '@/components/ui'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { holdNoticeFor } from '@/lib/collaboration-disputes'
-import { loadUserDecisions } from '@/lib/moderation'
+import { holdNoticeFor } from '@/lib/collaborations/collaboration-disputes'
+import { loadUserDecisions } from '@/lib/moderation/moderation'
 
 export const revalidate = 0
 

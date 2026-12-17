@@ -1,5 +1,5 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { deletionPreviewFor } from '@/lib/account-deletion-preview'
+import { deletionPreviewFor } from '@/lib/account/account-deletion-preview'
 
 export const dynamic = 'force-dynamic'
 

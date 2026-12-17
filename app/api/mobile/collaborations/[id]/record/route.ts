@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createRecordToken } from '@/lib/collaboration-record'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createRecordToken } from '@/lib/collaborations/collaboration-record'
 
 export const dynamic = 'force-dynamic'
 

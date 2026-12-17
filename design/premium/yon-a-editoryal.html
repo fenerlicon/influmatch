@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yön A · Editoryal — Influmatch</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="demo.js" defer></script>
+<style>
+  /* Yön A — editoryal / dergi düzeni: 12 sütun ızgara, büyük serif, ince çizgiler, kart yok */
+  .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+
+  .masthead { border-bottom: 1px solid var(--line); }
+  .masthead .wrap { display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 12px; color: var(--ink-faint); letter-spacing: .04em; }
+  .masthead span + span::before { content: ''; }
+
+  .hero { padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 96px); }
+  .hero h1 {
+    grid-column: 1 / 12; margin: 28px 0 0; font: 400 clamp(52px, 8.6vw, 128px)/0.98 var(--serif); letter-spacing: -0.025em;
+  }
+  .hero .lede-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: clamp(40px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line-strong); }
+  .hero .lede { grid-column: 1 / 7; margin: 0; font-size: 19px; line-height: 1.6; color: var(--ink-muted); max-width: 560px; }
+  .hero .lede b { color: var(--ink); font-weight: 500; }
+  .hero .cta { grid-column: 8 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hero .cta .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .cta small { color: var(--ink-faint); font-size: 13px; }
+
+  /* İçindekiler: iki yol */
+  .toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .toc .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+  .toc a { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: start; padding: 40px 32px 44px 0; transition: background .2s; }
+  .toc a + a { border-left: 1px solid var(--line); padding-left: 32px; }
+  .toc .no { font: italic 400 30px/1 var(--serif); color: var(--gold); }
+  .toc h2 { margin: 0 0 10px; font: 400 36px/1.05 var(--serif); }
+  .toc p { margin: 0; color: var(--ink-muted); font-size: 15px; max-width: 420px; }
+  .toc .go { width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 999px; display: grid; place-items: center; transition: border-color .2s; }
+  .toc .go svg { width: 16px; height: 16px; }
+  .toc a:hover .go { border-color: var(--champagne); }
+
+  /* Bölüm başlığı: solda numaralı etiket, sağda başlık */
+  .sec { padding: clamp(72px, 10vw, 136px) 0; }
+  .sec + .sec { border-top: 1px solid var(--line); }
+  .sec-label { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 10px; }
+  .sec-label .n { font: italic 400 22px/1 var(--serif); color: var(--gold); }
+  .sec-body { grid-column: 4 / -1; }
+  .sec h2 { margin: 0; font: 400 clamp(40px, 5.6vw, 76px)/1.02 var(--serif); letter-spacing: -0.02em; max-width: 17ch; }
+  .sec .intro { margin: 24px 0 0; font-size: 18px; color: var(--ink-muted); max-width: 560px; }
+
+  /* Adımlar: numaralı satırlar */
+  .steps { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .steps li { display: grid; grid-template-columns: 80px 1fr 1.3fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .steps .n { font: italic 400 20px/1 var(--serif); color: var(--ink-faint); }
+  .steps h3 { margin: 0; font: 400 28px/1.1 var(--serif); }
+  .steps p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  /* İlke: büyük alıntı yerine kendi ilkemiz (müşteri yorumu yok) */
+  .principle { margin-top: 72px; display: grid; grid-template-columns: 80px 1fr; gap: 24px; }
+  .principle .mark { width: 1px; background: var(--gold); justify-self: center; }
+  .principle p { margin: 0; font: 400 clamp(28px, 3.4vw, 44px)/1.18 var(--serif); color: var(--ink); max-width: 22ch; }
+  .principle small { display: block; margin-top: 16px; font: 13px var(--sans); color: var(--ink-faint); }
+
+  /* Sponsorluk */
+  .spon .split { display: grid; grid-template-columns: 1fr 1fr; margin-top: 64px; border-top: 1px solid var(--line-strong); }
+  .spon .col { padding: 36px 40px 8px 0; }
+  .spon .col + .col { border-left: 1px solid var(--line); padding-left: 40px; padding-right: 0; }
+  .spon .col h3 { margin: 12px 0 14px; font: 400 32px/1.08 var(--serif); }
+  .spon .col p { margin: 0 0 20px; color: var(--ink-muted); }
+  .spon .col ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .spon .col li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+  .spon .col li i { font: italic 400 15px/1 var(--serif); color: var(--gold); flex: 0 0 22px; }
+  .spon .foot-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 48px; }
+  .spon .sep-note { margin-top: 28px; font-size: 13px; color: var(--ink-faint); max-width: 620px; }
+
+  /* Doğrulama */
+  .verify { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 56px; border-top: 1px solid var(--line-strong); }
+  .verify > div { padding: 32px 40px 0 0; }
+  .verify > div + div { border-left: 1px solid var(--line); padding-left: 40px; padding-right: 0; }
+  .verify h3 { margin: 10px 0 12px; font: 400 28px/1.1 var(--serif); }
+  .verify p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+  .verify .code { margin-top: 22px; display: inline-flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); }
+  .verify .code b { font: 500 15px var(--sans); letter-spacing: .12em; color: var(--champagne); }
+
+  /* Spotlight satırı */
+  .spot-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 36px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 0; }
+  .spot-row h3 { margin: 6px 0 0; font: 400 30px/1.1 var(--serif); }
+  .spot-row p { margin: 6px 0 0; color: var(--ink-muted); font-size: 15px; }
+
+  /* S.S.S. */
+  .faq { margin-top: 48px; border-top: 1px solid var(--line-strong); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; font: 400 24px/1.2 var(--serif); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--ink-faint); transition: transform .2s; margin-top: 4px; }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq p { margin: 0 0 24px; color: var(--ink-muted); max-width: 640px; }
+
+  .close { padding: clamp(88px, 12vw, 160px) 0; border-top: 1px solid var(--line); text-align: left; }
+  .close h2 { margin: 0; font: 400 clamp(48px, 7.4vw, 108px)/0.98 var(--serif); letter-spacing: -0.025em; max-width: 13ch; }
+  .close .row { display: flex; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .grid12 { display: block; }
+    .masthead .wrap { font-size: 11px; }
+    .masthead .r { display: none; }
+    .hero h1 { margin-top: 20px; font-size: 52px; line-height: 1; }
+    .hero .lede-row { display: block; margin-top: 36px; padding-top: 22px; }
+    .hero .lede { font-size: 17px; }
+    .hero .cta { margin-top: 28px; }
+    .hero .cta .row { width: 100%; }
+    .hero .cta .btn { flex: 1; justify-content: center; }
+    .toc .wrap { grid-template-columns: 1fr; padding: 0; }
+    .toc a { grid-template-columns: 40px 1fr auto; gap: 14px; padding: 28px var(--gutter); }
+    .toc a + a { border-left: 0; border-top: 1px solid var(--line); padding-left: var(--gutter); }
+    .toc .no { font-size: 24px; }
+    .toc h2 { font-size: 28px; }
+    .sec-label { flex-direction: row; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .sec h2 { font-size: 40px; }
+    .sec .intro { font-size: 16px; }
+    .steps li { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+    .steps li p { grid-column: 2; }
+    .steps h3 { font-size: 24px; }
+    .principle { grid-template-columns: 16px 1fr; gap: 16px; margin-top: 48px; }
+    .principle p { font-size: 28px; }
+    .spon .split, .verify { grid-template-columns: 1fr; }
+    .spon .col, .verify > div { padding: 28px 0 8px; }
+    .spon .col + .col, .verify > div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; margin-top: 20px; }
+    .spon .col h3 { font-size: 28px; }
+    .spon .foot-row .btn { flex: 1; justify-content: center; }
+    .spot-row { grid-template-columns: 1fr; }
+    .faq summary { font-size: 20px; }
+    .close h2 { font-size: 48px; }
+    .close .row .btn { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">INFLU<b>MATCH</b></a>
+    <nav aria-label="Ana menü">
+      <a href="#platform">Platform</a>
+      <a href="#sponsorluk">Sponsorluk</a>
+      <a href="#dogrulama">Doğrulama</a>
+      <a href="#sss">S.S.S.</a>
+    </nav>
+    <div class="acts">
+      <a class="hide-sm muted" href="giris.html">Giriş yap</a>
+      <a class="btn btn-gold btn-sm hide-sm" href="giris.html#kayit">Ücretsiz başla</a>
+      <button class="menu-btn" data-menu aria-label="Menü"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="masthead">
+  <div class="wrap">
+    <span>Instagram ve TikTok için influencer ve UGC platformu</span>
+    <span class="r">Platform · Influmatch Sponsorluk</span>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid12">
+      <span class="eyebrow gold" style="grid-column:1/-1">Influmatch</span>
+      <h1 class="pending" title="Başlık metni onay bekliyor">Doğru iş birliği, <em>doğru ölçekte.</em></h1>
+      <div class="lede-row">
+        <p class="lede">Markalar doğrulanmış influencer ve UGC üreticileriyle <b>kendi başına</b> eşleşir. Daha büyük işler için
+          <b>Influmatch Sponsorluk</b>: program sponsorluğu ve yönetilen kampanyaları biz yürütürüz.</p>
+        <div class="cta">
+          <div class="row">
+            <a class="btn btn-gold" href="giris.html#kayit">Ücretsiz başla <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn-line" href="sponsorluk.html">Sponsorluk</a>
+          </div>
+          <small>Kayıt ücretsiz. Influmatch Sponsorluk ayrı, ücretli bir hizmettir.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="İki yol">
+    <div class="wrap">
+      <a href="#platform">
+        <span class="no">I.</span>
+        <div><h2>Platform</h2><p>Keşfet, teklif gönder, anlaş, sonucu gör. Kendi kendine, aracısız ve komisyonsuz.</p></div>
+        <span class="go"><i data-lucide="arrow-down"></i></span>
+      </a>
+      <a href="#sponsorluk">
+        <span class="no">II.</span>
+        <div><h2>Influmatch Sponsorluk</h2><p>Program ve yayın sponsorluğu, yönetilen UGC ve influencer kampanyaları.</p></div>
+        <span class="go"><i data-lucide="arrow-down"></i></span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="sec" id="platform">
+    <div class="wrap grid12">
+      <div class="sec-label"><span class="n">I.</span><span class="eyebrow">Platform</span></div>
+      <div class="sec-body">
+        <h2>Doğrula, bul, anlaş, <em>ölç.</em></h2>
+        <p class="intro">Teklifinden yayın linkine kadar her adım aynı yerde. Marka ile içerik üreticisi arasında aracı yok.</p>
+        <ol class="steps">
+          <li><span class="n">01</span><h3>Hesabını doğrula</h3><p>İçerik üreticisi biyografi koduyla; marka vergi levhası, kurumsal kimlik ve kurumsal e-postayla.</p></li>
+          <li><span class="n">02</span><h3>Keşfet ya da ilan aç</h3><p>Kategori, şehir, takipçi aralığı, etkileşim ve bütçeye göre süz.</p></li>
+          <li><span class="n">03</span><h3>Teklif gönder, anlaş</h3><p>Doğrudan teklif, ilan başvurusu ya da kampanyayla toplu davet. Anlaşma özeti iki tarafın onayıyla.</p></li>
+          <li><span class="n">04</span><h3>Yayını takip et</h3><p>Teslimatlar, revize sayacı, yayın linki ve yayın linkinden gelen sonuç raporu.</p></li>
+        </ol>
+        <div class="principle">
+          <span class="mark"></span>
+          <p>Kayıt ücretsiz. Anlaşmalardan komisyon alınmaz. Ödeme taraflar arasında.
+            <small>Platformda kendi kendine kurulan iş birlikleri için geçerlidir.</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec spon" id="sponsorluk">
+    <div class="wrap grid12">
+      <div class="sec-label"><span class="n">II.</span><span class="eyebrow">Influmatch Sponsorluk</span></div>
+      <div class="sec-body">
+        <h2 class="pending" title="Başlık metni onay bekliyor">Programa sponsor, markaya <em>sahne.</em></h2>
+        <p class="intro">Sponsor arayan programları ve bütçeli markaları bir araya getiriyor, süreci baştan sona biz yürütüyoruz.</p>
+        <div class="split">
+          <div class="col">
+            <span class="eyebrow">Markalar için</span>
+            <h3>Doğru program, yönetilen kampanya.</h3>
+            <p>Markanıza uygun YouTube programı, podcast ya da yayıncıyla sponsorluk; ya da UGC ve influencer kampanyanızın tamamı.</p>
+            <ul>
+              <li><i>a</i>Program ve yayın sponsorluğu</li>
+              <li><i>b</i>Yönetilen UGC ve influencer kampanyası</li>
+              <li><i>c</i>Tek muhatap, tek sözleşme</li>
+            </ul>
+          </div>
+          <div class="col">
+            <span class="eyebrow">Programlar ve yayıncılar için</span>
+            <h3>Reklam alanınıza uygun marka.</h3>
+            <p>YouTube programları, podcast'ler ve yayıncılar için sponsor bulma; görüşmeden yayına kadar süreci biz takip ederiz.</p>
+            <ul>
+              <li><i>a</i>Programınıza uygun markalar</li>
+              <li><i>b</i>Görüşme, anlaşma ve yayın takibi</li>
+              <li><i>c</i>İçerik üreticisinden ücret alınmaz</li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-row">
+          <a class="btn btn-gold" href="mailto:info@influmatch.net?subject=Influmatch%20Sponsorluk%20g%C3%B6r%C3%BC%C5%9Fme%20talebi">Görüşme talep et <i data-lucide="arrow-up-right"></i></a>
+          <a class="btn btn-line" href="sponsorluk.html">Nasıl çalışır</a>
+        </div>
+        <p class="sep-note pending" title="Metin onay bekliyor">Influmatch Sponsorluk ücretli bir hizmettir; kapsamı ve bedeli görüşmede, ayrı bir hizmet sözleşmesiyle belirlenir.
+          Platformdaki kendi kendine eşleştirme bundan etkilenmez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dogrulama">
+    <div class="wrap grid12">
+      <div class="sec-label"><span class="n">III.</span><span class="eyebrow">Doğrulama ve güven</span></div>
+      <div class="sec-body">
+        <h2>Herkes doğrulanmış. <em>İki taraf da.</em></h2>
+        <p class="intro">Keşfet'te yalnızca doğrulanmış profiller görünür; markalar da şirket bilgileriyle doğrulanır.</p>
+        <div class="verify">
+          <div>
+            <span class="eyebrow">Influencer ve UGC üreticisi</span>
+            <h3>Biyografine bir kod ekle.</h3>
+            <p>Panelde sana özel bir kod oluşur; Instagram ya da TikTok biyografine eklediğinde hesabın doğrulanır.</p>
+            <div class="code">Örnek kod <b>IM-7K2Q</b></div>
+          </div>
+          <div>
+            <span class="eyebrow">Marka</span>
+            <h3>Şirketin, belgeleriyle.</h3>
+            <p>Vergi levhası, kurumsal kimlik ve şirket alan adlı kurumsal e-posta (ad@sirketiniz.com).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 0 0 clamp(72px,10vw,136px)">
+    <div class="wrap">
+      <div class="spot-row">
+        <div><span class="eyebrow">Ücretli görünürlük paketi</span><h3>Spotlight</h3><p>Keşifte öncelik, eşleşme önerileri, sonuç raporları. Aylık ya da yıllık.</p></div>
+        <a class="btn btn-line" href="#">Spotlight'ı incele</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sss" style="border-top:0;padding-top:0">
+    <div class="wrap grid12">
+      <div class="sec-label"><span class="n">IV.</span><span class="eyebrow">S.S.S.</span></div>
+      <div class="sec-body">
+        <h2>Sık sorulanlar</h2>
+        <div class="faq">
+          <details open><summary>Kayıt olmak ücretli mi?<i data-lucide="plus"></i></summary><p>Hayır, kayıt ücretsizdir. Spotlight isteğe bağlı, ücretli bir görünürlük paketidir.</p></details>
+          <details><summary>Influmatch Sponsorluk platformdan farklı mı?<i data-lucide="plus"></i></summary><p class="pending">Evet. Platformda marka ve içerik üreticisi kendi başına anlaşır, komisyon alınmaz. Influmatch Sponsorluk'ta süreci biz yürütürüz; ayrı sözleşmeli, ücretli bir hizmettir.</p></details>
+          <details><summary>Marka ile içerik üreticisi arasında aracı var mı?<i data-lucide="plus"></i></summary><p>Platformda yok. Taraflar birbirini doğrudan bulur, teklifleşir ve platform içinden mesajlaşır.</p></details>
+          <details><summary>Hangi platformlar destekleniyor?<i data-lucide="plus"></i></summary><p>Instagram ve TikTok.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <span class="eyebrow gold">Başla</span>
+      <h2 style="margin-top:20px">İlk iş birliğin <em>bir hesap</em> uzağında.</h2>
+      <div class="row">
+        <a class="btn btn-gold" href="giris.html#kayit">Ücretsiz başla <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-line" href="mailto:info@influmatch.net?subject=Influmatch%20Sponsorluk%20g%C3%B6r%C3%BC%C5%9Fme%20talebi">Sponsorluk görüşmesi</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="logo" href="#">INFLU<b>MATCH</b></a><p style="margin:14px 0 0;max-width:300px">Markalar, içerik üreticileri ve programlar için iş birliği platformu.</p></div>
+    <div><h4>Platform</h4><ul><li><a href="#">Keşfet</a></li><li><a href="#">Spotlight</a></li><li><a href="#">Rozetler</a></li></ul></div>
+    <div><h4>Sponsorluk</h4><ul><li><a href="sponsorluk.html">Influmatch Sponsorluk</a></li><li><a href="mailto:info@influmatch.net">info@influmatch.net</a></li></ul></div>
+    <div><h4>Kurumsal</h4><ul><li><a href="#">Yasal</a></li><li><a href="#">Gizlilik</a></li><li><a href="#">Geri bildirim</a></li></ul></div>
+    <div class="legal"><span>© 2026 Influmatch</span><span>info@influmatch.net</span></div>
+  </div>
+</footer>
+
+<div class="demo-bar"><span>Yön A · Editoryal</span><a href="index.html">Tüm ekranlar</a></div>
+</body>
+</html>

@@ -4,7 +4,7 @@ import { useTransition } from 'react'
 import { toast } from 'sonner'
 import { Button, Card, CardBody, CardHeader, Chip } from '@/components/ui'
 import { resolveDeletionRequest } from '@/app/admin/support/actions'
-import type { DeletionRequestRow } from '@/lib/public-deletion-request'
+import type { DeletionRequestRow } from '@/lib/account/public-deletion-request'
 
 const fmt = (v: string) => new Date(v).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' })
 

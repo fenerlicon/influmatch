@@ -21,7 +21,7 @@ import {
   type ContentPlanResult,
   type ContentSeries,
   type ContentStatus,
-} from '@/lib/content-plan-shared'
+} from '@/lib/content-plan/content-plan-shared'
 
 type View = 'calendar' | 'list' | 'series' | 'ideas'
 type ItemDraft = Partial<ContentItem>

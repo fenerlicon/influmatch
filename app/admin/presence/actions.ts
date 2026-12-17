@@ -1,16 +1,11 @@
 'use server'
 
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { getViewer } from '@/lib/viewer-role'
-import { loadLastSeen } from '@/lib/presence'
+import { requireAdminPermission } from '@/lib/admin/access'
+import { loadLastSeen } from '@/lib/messaging/presence'
 
-/** Admin paneli çevrimiçi göstergelerini dakikada bir bununla tazeler. */
+/** Admin paneli çevrimiçi göstergelerini dakikada bir bununla tazeler (Kullanıcılar yetkisi). */
 export async function getLastSeenMap(): Promise<{ lastSeen?: Record<string, string>; error?: string }> {
-  const viewer = await getViewer()
-  if (!viewer || viewer.role !== 'admin') return { error: 'Bu işlem için yetkiniz yok.' }
-
-  const admin = createSupabaseAdminClient()
-  if (!admin) return { error: 'Sistem yapılandırma hatası.' }
-
-  return { lastSeen: await loadLastSeen(admin) }
+  const auth = await requireAdminPermission('users')
+  if ('error' in auth) return { error: auth.error }
+  return { lastSeen: await loadLastSeen(auth.supabaseAdmin) }
 }

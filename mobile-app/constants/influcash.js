@@ -1,4 +1,4 @@
-// Influcash (2026-11-23). Web'deki lib/influcash-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler).
+// Influcash (2026-11-23). Web'deki lib/influcash/influcash-shared.ts ile aynı tutulmalı (tests/mobile-parity.test.ts denetler).
 // Kurallar sunucuda; burada yalnızca ekran metinleri.
 
 export const INFLUCASH_RULE_NOTE = 'Influcash puanı paraya çevrilemez ve başka hesaba devredilemez.';

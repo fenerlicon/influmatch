@@ -18,8 +18,8 @@ import {
   proofExtension,
   validatePaymentDueDate,
   workFinishedAt,
-} from '@/lib/collaboration-trust-shared'
-import { escapeHtml, renderCollaborationRecordHtml, type CollaborationRecord } from '@/lib/collaboration-record'
+} from '@/lib/collaborations/collaboration-trust-shared'
+import { escapeHtml, renderCollaborationRecordHtml, type CollaborationRecord } from '@/lib/collaborations/collaboration-record'
 
 const day = (iso: string, plusDays = 0, hour = 9) => new Date(Date.parse(`${iso}T00:00:00Z`) + plusDays * 86_400_000 + hour * 3_600_000)
 

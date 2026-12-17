@@ -1,4 +1,4 @@
-// Müsaitlik sabitleri (3.19); web lib/availability-shared.ts ile aynı tutulmalı.
+// Müsaitlik sabitleri (3.19); web lib/profile/availability-shared.ts ile aynı tutulmalı.
 // Sunucu her yanıtta geçerli durumu (bitiş tarihi geçmiş "dolu" = "iş alıyorum") hesaplayıp gönderir.
 
 export const AVAILABILITY_NOTE_MAX = 140;

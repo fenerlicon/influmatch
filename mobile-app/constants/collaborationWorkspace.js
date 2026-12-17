@@ -1,4 +1,4 @@
-// İş birliği takip alanı sabitleri; web lib/collaboration-workspace-shared.ts ile aynı tutulmalı.
+// İş birliği takip alanı sabitleri; web lib/collaborations/collaboration-workspace-shared.ts ile aynı tutulmalı.
 
 export const DELIVERABLE_KINDS = [
     { value: 'story', label: 'Story' },
@@ -38,7 +38,7 @@ export const LICENSE_DOC_OK = 'İmzalı lisans belgesi yüklendi. Kullanım, bel
 export const AGREEMENT_SUMMARY_NOTE =
     'Bu özet iki tarafın uygulamada onayladığı bilgileri gösterir. İki taraf onaylayınca kesinleşir; onaylanan sürümü indirebilirsiniz.';
 
-// Lisans koşulları (14.8-S9); web lib/collaboration-workspace-shared.ts ile aynı.
+// Lisans koşulları (14.8-S9); web lib/collaborations/collaboration-workspace-shared.ts ile aynı.
 export const LICENSE_CHANNELS = ['creator_account', 'brand_social', 'brand_web', 'print_outdoor'];
 export const LICENSE_CHANNEL_LABELS = {
     creator_account: 'Yalnızca içerik üreticinin hesabında',

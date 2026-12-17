@@ -11,11 +11,11 @@ import {
   type AdvertStatus,
   type ApplicationStatus,
   type SaveAdvertInput,
-} from '@/lib/adverts'
+} from '@/lib/adverts/adverts'
 
 export type { AdvertStatus }
 
-// İlan ve başvuru kuralları lib/adverts.ts'te (mobil uçlar da aynı kodu kullanır).
+// İlan ve başvuru kuralları lib/adverts/adverts.ts'te (mobil uçlar da aynı kodu kullanır).
 
 async function currentUser() {
   const supabase = createSupabaseServerClient()

@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { applyToAdvertAs } from '@/lib/adverts'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { applyToAdvertAs } from '@/lib/adverts/adverts'
 
 export const dynamic = 'force-dynamic'
 

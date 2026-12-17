@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getTotalUnreadCount } from '@/app/dashboard/messages/actions'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
-import { ROOM_READ_EVENT } from '@/lib/room-reads'
+import { ROOM_READ_EVENT } from '@/lib/messaging/room-reads'
 
 // Okunmamış mesaj sayısı kenar çubuğunda tek yerden izlenir (dikey ve yatay menü
 // aynı değeri kullanır; önceden her bağlantı aynı adlı ayrı bir kanal açıyordu).
@@ -23,7 +23,7 @@ export function useUnreadMessageCount() {
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, fetchCount)
             .subscribe()
 
-        // Bir oda okundu işaretlenince (lib/room-reads.ts) ve oturum açılınca yenilenir.
+        // Bir oda okundu işaretlenince (lib/messaging/room-reads.ts) ve oturum açılınca yenilenir.
         window.addEventListener(ROOM_READ_EVENT, fetchCount)
         const {
             data: { subscription: authSub },

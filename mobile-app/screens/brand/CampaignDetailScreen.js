@@ -17,7 +17,7 @@ import {
 } from '../../components/ui';
 
 // Kampanya panosu (3.19): profiller, teklif / iş birliği / teslimat / ödeme durumu, bütçe özeti, toplu davet ve bağlama.
-// Bütün kurallar sunucuda (/api/mobile/campaigns/[id] → lib/campaigns.ts); davetler lib/offers.ts createOfferAs ile gider.
+// Bütün kurallar sunucuda (/api/mobile/campaigns/[id] → lib/campaigns/campaigns.ts); davetler lib/offers/offers.ts createOfferAs ile gider.
 
 const RESULTS_PRO_TEXT = 'Kampanya sonuç raporu Spotlight Pro markalara özel. Her gönderinin ölçümlerini iş birliği ekranında görmeye devam edersin.';
 const PRO_TEXT = 'Kampanya önerileri ve toplu davet Spotlight Pro markalara özel. Profilleri tek tek ekleyebilirsin: keşifte bir profil aç, teklif formunda bu kampanyayı seç.';

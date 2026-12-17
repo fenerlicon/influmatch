@@ -4,16 +4,16 @@ import { ArrowRight, Briefcase, Eye, Inbox, Megaphone } from 'lucide-react'
 import AccountStatusCard, { type StatusStep } from '@/components/dashboard/AccountStatusCard'
 import OfferActionButtons from '@/components/dashboard/OfferActionButtons'
 import { Avatar, ButtonLink, Card, CardHeader, Chip, EmptyState, ListRow, PageHeader, StatCard, VerifiedTick } from '@/components/ui'
-import { BLUE_TICK_BADGE_ID, evaluateBlueTick, type BlueTickAccount } from '@/lib/blue-tick-rules'
-import { loadOwnBlueTickPromo } from '@/lib/tasks'
-import { listCollaborationsFor } from '@/lib/collaborations'
-import { COLLABORATION_STATUS_LABELS } from '@/lib/collaboration-shared'
-import { getFirstStepsStatus } from '@/lib/first-steps'
-import { OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offer-shared'
-import { getProfileViewStats } from '@/lib/profile-views'
-import { refreshIfStale } from '@/lib/social-stats'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { ACTIVE_COLLAB_STATUSES, COLLABORATION_TONES, collaborationNextStep, countWorks, greetingFor, loadIncomingOffers, worksHref } from '@/lib/works'
+import { BLUE_TICK_BADGE_ID, evaluateBlueTick, type BlueTickAccount } from '@/lib/badges/blue-tick-rules'
+import { loadOwnBlueTickPromo } from '@/lib/tasks/tasks'
+import { listCollaborationsFor } from '@/lib/collaborations/collaborations'
+import { COLLABORATION_STATUS_LABELS } from '@/lib/collaborations/collaboration-shared'
+import { getFirstStepsStatus } from '@/lib/account/first-steps'
+import { OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offers/offer-shared'
+import { getProfileViewStats } from '@/lib/profile/profile-views'
+import { refreshIfStale } from '@/lib/profile/social-stats'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { ACTIVE_COLLAB_STATUSES, COLLABORATION_TONES, collaborationNextStep, countWorks, greetingFor, loadIncomingOffers, worksHref } from '@/lib/offers/works'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { advertCategoryLabel, advertFitsCategory, getCategoryLabel } from '@/utils/categories'
@@ -74,7 +74,7 @@ export default async function InfluencerDashboardPage() {
   const adminClient = spotlightActive ? createSupabaseAdminClient() : null
   const viewStats = adminClient ? await getProfileViewStats(adminClient, user.id) : null
 
-  // Mavi tik: Spotlight + performans + güven kuralı (lib/blue-tick-rules.ts); güven skoru da buradan.
+  // Mavi tik: Spotlight + performans + güven kuralı (lib/badges/blue-tick-rules.ts); güven skoru da buradan.
   const blueTick = evaluateBlueTick(
     {
       id: user.id,
@@ -87,7 +87,7 @@ export default async function InfluencerDashboardPage() {
     },
     (accounts ?? []) as BlueTickAccount[],
     Date.now(),
-    // 0₺ dönemi: tanıtım görevi + tamamlanan iş birliği şartı (lib/tasks-promo.ts); kapalıyken null.
+    // 0₺ dönemi: tanıtım görevi + tamamlanan iş birliği şartı (lib/tasks/tasks-promo.ts); kapalıyken null.
     await loadOwnBlueTickPromo(user.id),
   )
 

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { saveRateCard } from '@/app/dashboard/influencer/profile/actions'
-import { RATE_CARD_ITEMS, type RateCard, type RateCardKey } from '@/lib/rate-card-shared'
+import { RATE_CARD_ITEMS, type RateCard, type RateCardKey } from '@/lib/profile/rate-card-shared'
 import { toast } from 'sonner'
 import { Button, Card, CardBody, CardHeader, Field, Input, Switch } from '@/components/ui'
 

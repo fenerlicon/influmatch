@@ -1,4 +1,4 @@
-import { BADGE_DISCLAIMER } from '@/lib/collaboration-trust-shared'
+import { BADGE_DISCLAIMER } from '@/lib/collaborations/collaboration-trust-shared'
 import LandingHeader from '@/components/landing/LandingHeader'
 import LandingFooter from '@/components/landing/LandingFooter'
 import BadgeCatalog from '@/components/badges/BadgeCatalog'

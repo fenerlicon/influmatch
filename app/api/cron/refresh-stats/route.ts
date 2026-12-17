@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { refreshStaleAccounts } from '@/lib/social-stats'
+import { refreshStaleAccounts } from '@/lib/profile/social-stats'
 
 // Vercel Hobby fonksiyon sınırı.
 export const maxDuration = 60

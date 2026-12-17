@@ -1,4 +1,4 @@
-// İlan alarmı sabitleri. Web karşılığı lib/advert-alerts-shared.ts ile aynı tutulmalı (kurallar sunucuda).
+// İlan alarmı sabitleri. Web karşılığı lib/adverts/advert-alerts-shared.ts ile aynı tutulmalı (kurallar sunucuda).
 import { INFLUENCER_CATEGORIES } from './categories';
 
 export const ADVERT_ALERT_LIMIT = 5;

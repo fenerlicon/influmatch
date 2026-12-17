@@ -6,8 +6,8 @@ import { validateInstagram, validateTikTok, validateYouTube, validateWebsite } f
 import { validateUsername } from '@/utils/usernameValidation'
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { TURKISH_CITIES } from '@/utils/turkishCities'
-import { validateTaxNumber } from '@/lib/tax-id'
-import { validateCorporateEmail } from '@/lib/corporate-email'
+import { validateTaxNumber } from '@/lib/verification/tax-id'
+import { validateCorporateEmail } from '@/lib/verification/corporate-email'
 import { Field, Input, Select } from '@/components/ui'
 
 export interface BrandFormState {

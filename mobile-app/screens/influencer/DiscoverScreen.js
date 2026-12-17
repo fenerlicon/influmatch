@@ -14,12 +14,12 @@ import {
     SelectField, OptionSheet, Button, EmptyState, Notice, colors, ICON_STROKE,
 } from '../../components/ui';
 
-// Keşfet (marka sekmesi) / Vitrin (influencer, profilden açılır). Liste web sunucusundan gelir (lib/profile-reads.ts):
+// Keşfet (marka sekmesi) / Vitrin (influencer, profilden açılır). Liste web sunucusundan gelir (lib/profile/profile-reads.ts):
 // onaysız marka profil görmez; ücretsiz markada (sınırlar açıkken) yalnızca güncel keşif çarkındaki profiller listelenir.
-// Favoriler /api/mobile/favorites (lib/favorites.ts). Fiyat kartlarını RLS yalnızca doğrulanmış markaya döndürür.
+// Favoriler /api/mobile/favorites (lib/discovery/favorites.ts). Fiyat kartlarını RLS yalnızca doğrulanmış markaya döndürür.
 
 // Keşif filtreleri (web keşif ızgarasıyla aynı: platform, üretici türü, şehir, takipçi ve etkileşim aralığı, sıralama,
-// Spotlight Pro'da "Verisi olanlar" / "Mavi tikli"). Sunucuda uygulanır (/api/mobile/discover → lib/discover-filters.ts);
+// Spotlight Pro'da "Verisi olanlar" / "Mavi tikli"). Sunucuda uygulanır (/api/mobile/discover → lib/discovery/discover-filters.ts);
 // keşif çarkı açıkken yalnızca çarktaki profiller içinde süzer.
 const EMPTY_FILTERS = {
     platform: '', creatorType: '', sort: '', city: '',

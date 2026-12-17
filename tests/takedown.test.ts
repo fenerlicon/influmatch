@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateTakedown } from '@/lib/takedown'
+import { validateTakedown } from '@/lib/moderation/takedown'
 
 describe('bildirim-kaldırma kaydı (S4.2)', () => {
   it('zorunlu alanlar', () => {

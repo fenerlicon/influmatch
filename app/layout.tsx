@@ -1,4 +1,6 @@
 import './globals.css'
+import type { Metadata } from 'next'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLdGraph, organizationJsonLd, websiteJsonLd } from '@/lib/platform/seo'
 import { Instrument_Serif } from 'next/font/google'
 import { GeistSans } from 'geist/font/sans'
 import { Toaster } from 'sonner'
@@ -14,42 +16,53 @@ const display = Instrument_Serif({
   display: 'swap',
 })
 
-export const metadata = {
-  title: 'Influmatch | Ücretsiz Influencer Bulma Platformu & Arama Motoru',
-  description: "Ücretsiz influencer bulma platformu. Markanız için uygun Instagram ve TikTok içerik üreticilerini, UGC kreatörlerini ücretsiz keşfedin, teklif gönderin.",
+// SEO / GEO (2026-12-17): ortak tanımlar lib/platform/seo.ts. Sayfalar kendi başlığını template ile yazar ("… | Influmatch").
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Influmatch | Influencer Bulma ve UGC İş Birliği Platformu',
+    template: '%s | Influmatch',
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     'influencer bulma platformu',
-    'ücretsiz influencer arama',
+    'influencer arama',
     'ugc içerik üreticisi bul',
-    'influencer arama motoru',
+    'ugc creator',
     'influencer marketing platformu',
+    'marka iş birliği',
+    'program sponsorluğu',
+    'youtube sponsorluk',
+    'podcast sponsorluğu',
+    'yönetilen influencer kampanyası',
     'türkiye influencer platformu',
-    'sosyal medya işbirliği',
-    'reklam işbirliği platformu',
-    'istanbul influencer',
-    'ankara influencer',
-    'izmir influencer'
   ],
+  openGraph: {
+    type: 'website',
+    locale: 'tr_TR',
+    siteName: SITE_NAME,
+    title: 'Influmatch | Influencer Bulma ve UGC İş Birliği Platformu',
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Influmatch | Influencer Bulma ve UGC İş Birliği Platformu',
+    description: SITE_DESCRIPTION,
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+  // Arama konsolu doğrulama kodları ortam değişkeninden (yoksa yazılmaz): docs/SEO_GEO.md.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   other: {
     'geo.region': 'TR',
-    'geo.placename': 'Turkey',
-    'geo.position': '38.963745;35.243322', // Türkiye genel koordinatları
-    'ICBM': '38.963745, 35.243322',
-  }
+    'geo.placename': 'Türkiye',
+  },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  'name': 'Influmatch',
-  'url': 'https://influmatch.net',
-  'logo': 'https://influmatch.net/icon.png',
-  'description': 'Ücretsiz influencer bulma platformu ve arama motoru. Markalar ve influencerlar ajanssız doğrudan buluşur.',
-  'address': {
-    '@type': 'PostalAddress',
-    'addressCountry': 'TR'
-  }
-}
+const jsonLd = jsonLdGraph(organizationJsonLd(), websiteJsonLd())
 
 export default function RootLayout({
   children,
@@ -61,7 +74,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
       </head>
       <body className="font-sans">

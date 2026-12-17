@@ -2,12 +2,12 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { acceptCommitment } from '@/lib/collaboration-trust'
-import { createClaimProofUploadUrlAs, createProofUploadUrlAs, proofUrlFor } from '@/lib/collaboration-disputes'
-import { logPrivacyAccess } from '@/lib/privacy-audit'
+import { acceptCommitment } from '@/lib/collaborations/collaboration-trust'
+import { createClaimProofUploadUrlAs, createProofUploadUrlAs, proofUrlFor } from '@/lib/collaborations/collaboration-disputes'
+import { logPrivacyAccess } from '@/lib/account/privacy-audit'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
-// Güvenli iş birliği (2026-11-23) web aksiyonları. Yetki ortak kodda (lib/collaboration-trust.ts, lib/collaboration-disputes.ts).
+// Güvenli iş birliği (2026-11-23) web aksiyonları. Yetki ortak kodda (lib/collaborations/collaboration-trust.ts, lib/collaborations/collaboration-disputes.ts).
 
 async function currentUserId() {
   const supabase = createSupabaseServerClient()

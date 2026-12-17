@@ -1,7 +1,7 @@
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { recordConsent, latestConsent } from '@/lib/consent'
-import { COOKIE_POLICY_VERSION } from '@/lib/consent-shared'
+import { recordConsent, latestConsent } from '@/lib/account/consent'
+import { COOKIE_POLICY_VERSION } from '@/lib/account/consent-shared'
 
 export const dynamic = 'force-dynamic'
 

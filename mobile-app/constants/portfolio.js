@@ -1,4 +1,4 @@
-// Portföyde iş birliği sonuçları (4.3-S7); web lib/portfolio-results-shared.ts metinleriyle aynı tutulmalı.
+// Portföyde iş birliği sonuçları (4.3-S7); web lib/collaborations/portfolio-results-shared.ts metinleriyle aynı tutulmalı.
 
 export const PORTFOLIO_TITLE = 'Sonuçlar';
 export const PORTFOLIO_DESCRIPTION = 'Tamamlanan iş birliklerindeki gönderilerin ölçülen sonuçları.';

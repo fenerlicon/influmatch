@@ -1,0 +1,31 @@
+# Influmatch
+
+> Influmatch (https://influmatch.net), markaları doğrulanmış influencer ve UGC (kullanıcı üretimi içerik) üreticileriyle buluşturan, Türkiye merkezli bir iş birliği platformudur. Markalar profilleri keşfeder, teklif gönderir ya da ilan açar; iş birliği anlaşmadan yayına kadar tek yerden takip edilir. Program sponsorluğu ve yönetilen kampanyalar için ayrıca Influmatch Sponsorluk hizmeti vardır.
+
+## Platform
+
+- Kayıt ve temel kullanım ücretsizdir. Spotlight isteğe bağlı, ücretli bir görünürlük paketidir (fiyatlar KDV hariç, Spotlight sayfasında).
+- Platformda kendi kurulan iş birliklerinden komisyon alınmaz; ödeme marka ile içerik üreticisi arasında yapılır, platform üzerinden geçmez.
+- İçerik üreticileri hesaplarını, panelde verilen kodu sosyal medya biyografilerine ekleyerek doğrular. Influmatch sosyal medya şifresi istemez.
+- Markalar vergi levhası, kurumsal kimlik ve şirket alan adlı kurumsal e-postayla doğrulanır.
+- Keşfet'te yalnızca doğrulanmış profiller listelenir; profiller yalnızca giriş yapmış kullanıcılara görünür.
+- İş birliği akışı: teklif → anlaşma özeti → içerik ve teslimatlar → yayın linki → sonuç raporu (beğeni, yorum, izlenme ve 1000 izlenme başı maliyet).
+- Influencer içeriği kendi hesabında paylaşır; UGC üreticisi markanın kendi hesaplarında ya da reklamlarında kullanacağı içeriği üretir.
+
+## Influmatch Sponsorluk
+
+- Sponsor arayan YouTube programlarını, podcast'leri ve yayıncıları markalarla buluşturur; UGC ve influencer kampanyalarını markalar adına yönetir.
+- Ücretli bir hizmettir; kapsam ve bedel görüşmede belirlenir, ayrı hizmet sözleşmesiyle yürür. İçerik üreticilerinden ücret alınmaz.
+- Görüşme talebi: https://influmatch.net/sponsorluk adresindeki formdan uygun gün ve saat seçilerek bırakılır.
+
+## Sayfalar
+
+- [Ana sayfa ve sık sorulan sorular](https://influmatch.net/#sss)
+- [Influmatch Sponsorluk](https://influmatch.net/sponsorluk)
+- [Spotlight paketleri](https://influmatch.net/spotlight)
+- [Rozetler](https://influmatch.net/badges)
+- [Yasal metinler](https://influmatch.net/legal)
+
+## İletişim
+
+- E-posta: info@influmatch.net

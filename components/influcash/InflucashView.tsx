@@ -6,8 +6,8 @@ import { toast } from 'sonner'
 import { Coins, Gift, History, Sparkles } from 'lucide-react'
 import { Button, Card, CardBody, CardHeader, Chip, ConfirmDialog, EmptyState, Notice, PageHeader, StatCard } from '@/components/ui'
 import { redeemInflucashAction } from '@/app/dashboard/influcash/actions'
-import { INFLUCASH_REWARD_LABELS, INFLUCASH_RULE_NOTE } from '@/lib/influcash-shared'
-import type { InflucashOverview } from '@/lib/influcash'
+import { INFLUCASH_REWARD_LABELS, INFLUCASH_RULE_NOTE } from '@/lib/influcash/influcash-shared'
+import type { InflucashOverview } from '@/lib/influcash/influcash'
 
 const fmtDate = (value: string) => new Date(value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 const pts = (n: number) => n.toLocaleString('tr-TR')

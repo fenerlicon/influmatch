@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { AGE_UNDERAGE_ERROR, birthYearOptions, checkAge } from '@/lib/age-shared'
+import { AGE_UNDERAGE_ERROR, birthYearOptions, checkAge } from '@/lib/account/age-shared'
 import * as mobileAge from '@/mobile-app/constants/age.js'
-import * as webAge from '@/lib/age-shared'
+import * as webAge from '@/lib/account/age-shared'
 
 const NOW = new Date('2026-12-07T12:00:00Z')
 

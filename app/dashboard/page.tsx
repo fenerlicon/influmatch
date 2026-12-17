@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { dashboardHomeFor, getViewer } from '@/lib/viewer-role'
+import { dashboardHomeFor, getViewer } from '@/lib/account/viewer-role'
 
 export default async function DashboardPage() {
   const viewer = await getViewer()

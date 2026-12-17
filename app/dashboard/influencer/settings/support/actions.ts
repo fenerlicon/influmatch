@@ -1,7 +1,7 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupportTicketAs, type CreateSupportTicketPayload, type CreateSupportTicketResult } from '@/lib/support'
+import { createSupportTicketAs, type CreateSupportTicketPayload, type CreateSupportTicketResult } from '@/lib/moderation/support'
 import { revalidatePath } from 'next/cache'
 
 export async function createSupportTicket(payload: CreateSupportTicketPayload): Promise<CreateSupportTicketResult> {
@@ -16,7 +16,7 @@ export async function createSupportTicket(payload: CreateSupportTicketPayload): 
       return { success: false, error: 'Oturum açmanız gerekiyor' }
     }
 
-    // Doğrulama ve kayıt ortak kodda (lib/support.ts); mobil uç da aynısını kullanır.
+    // Doğrulama ve kayıt ortak kodda (lib/moderation/support.ts); mobil uç da aynısını kullanır.
     const result = await createSupportTicketAs(supabase, user.id, payload)
     if (!result.success) return result
 

@@ -2,9 +2,9 @@
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { areFavoritesLocked, createListAs, deleteListAs, toggleInListAs } from '@/lib/favorites'
+import { areFavoritesLocked, createListAs, deleteListAs, toggleInListAs } from '@/lib/discovery/favorites'
 
-// Yazımlar ortak kodda (lib/favorites.ts): doğrulanmış marka + ücretsiz markada (bayrak açıkken) kilit.
+// Yazımlar ortak kodda (lib/discovery/favorites.ts): doğrulanmış marka + ücretsiz markada (bayrak açıkken) kilit.
 
 export async function createList(name: string) {
     const supabase = createSupabaseServerClient()

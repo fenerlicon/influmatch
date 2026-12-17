@@ -1,7 +1,7 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getOfferQuota, offerQuotaError, offerQuotaSummary } from '@/lib/brand-limits'
-import { listOpenCampaignOptionsAs } from '@/lib/campaigns'
-import { deleteOfferTemplateAs, lastOfferDraftAs, listOfferTemplatesAs, saveOfferTemplateAs } from '@/lib/offer-templates'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getOfferQuota, offerQuotaError, offerQuotaSummary } from '@/lib/discovery/brand-limits'
+import { listOpenCampaignOptionsAs } from '@/lib/campaigns/campaigns'
+import { deleteOfferTemplateAs, lastOfferDraftAs, listOfferTemplatesAs, saveOfferTemplateAs } from '@/lib/offers/offer-templates'
 
 export const dynamic = 'force-dynamic'
 

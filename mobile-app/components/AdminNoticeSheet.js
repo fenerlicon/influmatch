@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase';
 import { apiRequest } from '../lib/api';
 import { Sheet, Text, Button, colors } from './ui';
 
-// Admin duyurusu (web lib/admin-notices-shared.ts ile aynı kural): bağlantısında "duyuru=" olan okunmamış bildirim,
+// Admin duyurusu (web lib/moderation/admin-notices-shared.ts ile aynı kural): bağlantısında "duyuru=" olan okunmamış bildirim,
 // ana sayfaya girişte pencere olarak açılır; "Anladım" okundu işaretler (web ile aynı uç), bir daha açılmaz.
 const ADMIN_NOTICE_PARAM = 'duyuru';
 

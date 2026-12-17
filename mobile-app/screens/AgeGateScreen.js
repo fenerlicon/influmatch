@@ -1,4 +1,4 @@
-// 18 yaş onayı (2026-12-07; web /onboarding/age ile aynı, sunucu lib/age.ts): influencer / UGC / marka panele girmeden
+// 18 yaş onayı (2026-12-07; web /onboarding/age ile aynı, sunucu lib/account/age.ts): influencer / UGC / marka panele girmeden
 // önce bir kez doğum yılı + beyan. Doğum bilgisi saklanmaz; sınır yılda ay ve gün de sorulur (avukat T3.d).
 import React, { useMemo, useState } from 'react';
 import { View, Alert } from 'react-native';

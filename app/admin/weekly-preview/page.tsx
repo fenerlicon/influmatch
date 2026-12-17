@@ -1,9 +1,9 @@
 export const revalidate = 0
 
 import { redirect } from 'next/navigation'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { buildWeeklyCreatorSummary, renderWeeklyCreatorEmail } from '@/lib/weekly-summary'
+import { buildWeeklyCreatorSummary, renderWeeklyCreatorEmail } from '@/lib/notifications/weekly-summary'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -12,13 +12,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  * ?user=<kimlik ya da kullanıcı adı>, &pro=1 Pro olmayan hesapta detaylı bölümü dener.
  */
 export default async function WeeklyPreviewPage({ searchParams }: { searchParams?: { user?: string; pro?: string } }) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
-  const { data: adminProfile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (adminProfile?.role !== 'admin') redirect('/dashboard')
+  await requireAdminPage('weekly-preview')
 
   const query = typeof searchParams?.user === 'string' ? searchParams.user.trim().replace(/^@/, '') : ''
   const forcePro = searchParams?.pro === '1'

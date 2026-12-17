@@ -1,36 +1,18 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 import { revalidatePath } from 'next/cache'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 
 export async function updateFeedbackStatus(
   feedbackId: string,
   status: 'pending' | 'reviewed' | 'resolved' | 'archived'
 ) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const auth = await requireAdminPermission('feedback')
+  if ('error' in auth) return { error: auth.error }
+  const { user, supabaseAdmin } = auth
 
-  if (!user) {
-    return { error: 'Oturum bulunamadı.' }
-  }
-
-  // Check if user is admin
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    return { error: 'Bu işlem için yetkiniz yok.' }
-  }
-
-  const { error } = await supabase
+  const { error } = await supabaseAdmin
     .from('feedback_submissions')
     .update({ status })
     .eq('id', feedbackId)
@@ -46,19 +28,14 @@ export async function updateFeedbackStatus(
 
 
 export async function updateFeedbackNote(feedbackId: string, note: string) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { error: 'Oturum bulunamadı.' }
-
-  const { data: adminProfile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (adminProfile?.role !== 'admin') return { error: 'Bu işlem için yetkiniz yok.' }
+  const auth = await requireAdminPermission('feedback')
+  if ('error' in auth) return { error: auth.error }
+  const { user, supabaseAdmin } = auth
 
   const cleanNote = note.trim()
   if (cleanNote.length > 2000) return { error: 'Not en fazla 2000 karakter olabilir.' }
 
-  const { error } = await supabase
+  const { error } = await supabaseAdmin
     .from('feedback_submissions')
     .update({ admin_notes: cleanNote || null })
     .eq('id', feedbackId)

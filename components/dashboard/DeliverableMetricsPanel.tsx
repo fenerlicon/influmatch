@@ -12,7 +12,7 @@ import {
   formatCount,
   formatPercent,
   type DeliverableMetrics,
-} from '@/lib/post-metrics-shared'
+} from '@/lib/collaborations/post-metrics-shared'
 
 const formatDateTime = (value: string | null | undefined) =>
   value ? new Date(value).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'

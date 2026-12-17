@@ -1,6 +1,6 @@
 'use client'
 
-import { compressImage } from '@/lib/image-compress'
+import { compressImage } from '@/lib/platform/image-compress'
 import Image from 'next/image'
 import { useMemo, useState, useTransition, type ChangeEvent, type FormEvent } from 'react'
 import { ImagePlus, Plus, Trash2 } from 'lucide-react'
@@ -8,7 +8,7 @@ import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import { saveBrandAdvert, type AdvertStatus } from '@/app/dashboard/brand/advert/actions'
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges'
 import { Button, Field, Input, Modal, Select, Textarea } from '@/components/ui'
-import { isQuestionRequired, type AdvertProject, type AdvertQuestion } from '@/lib/adverts-shared'
+import { isQuestionRequired, type AdvertProject, type AdvertQuestion } from '@/lib/adverts/adverts-shared'
 import { ADVERT_GENERAL_CATEGORY, INFLUENCER_CATEGORIES, INFLUENCER_CATEGORY_KEYS, isAdvertCategoryKey, isGeneralAdvertCategory } from '@/utils/categories'
 import { handleCommitmentError } from '@/components/trust/CommitmentDialog'
 
@@ -53,7 +53,7 @@ interface Props {
   onSaved: (message: string) => void
 }
 
-/** Yeni ilan / ilan düzenleme penceresi. Kurallar sunucuda (lib/adverts.ts saveAdvertAs). */
+/** Yeni ilan / ilan düzenleme penceresi. Kurallar sunucuda (lib/adverts/adverts.ts saveAdvertAs). */
 export default function AdvertForm({ open, onClose, project, onSaved }: Props) {
   const supabase = useSupabaseClient()
   const start = useMemo(() => initialValues(project), [project])

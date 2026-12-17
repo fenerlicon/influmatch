@@ -6,10 +6,10 @@ import { toast } from 'sonner'
 import { toggleShowcaseVisibility } from '@/app/dashboard/influencer/actions'
 import { Button, ButtonLink, Card, Chip, Eyebrow, Modal, Switch, VerifiedTick } from '@/components/ui'
 import { cn } from '@/utils/cn'
-import { firstStepsLabel } from '@/lib/first-steps-shared'
+import { firstStepsLabel } from '@/lib/account/first-steps-shared'
 
 // Hesap durumu: eski "Profil doluluk", "İlk adımlar", "Güven skoru", "Mavi tik" ve vitrin anahtarı tek kartta
-// (docs/REDESIGN.md). Adımlar lib/first-steps.ts'ten gelir; isteğe bağlı adımlar yüzdeye katılmaz.
+// (docs/REDESIGN.md). Adımlar lib/account/first-steps.ts'ten gelir; isteğe bağlı adımlar yüzdeye katılmaz.
 
 export interface StatusStep {
   key: string

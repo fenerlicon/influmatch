@@ -14,7 +14,7 @@ import {
 } from '../../components/ui';
 
 // İlanlar: açık ilanlar, kayıtlılar, başvurularım ve ilan alarmları (design/mobile/influencer.html "İlanlar").
-// Başvuru lib/adverts.ts (/api/mobile/applications), kayıt ve alarm /api/mobile/saved-adverts, /api/mobile/advert-alerts.
+// Başvuru lib/adverts/adverts.ts (/api/mobile/applications), kayıt ve alarm /api/mobile/saved-adverts, /api/mobile/advert-alerts.
 
 const APP_STATUS = {
     pending: { label: 'Bekliyor', tone: 'warning' },
@@ -30,7 +30,7 @@ const SEGMENTS = [
     { key: 'alerts', label: 'Alarmlar' },
 ];
 
-// Markanın soruları (web lib/adverts-shared.ts ile aynı): required alanı yoksa zorunlu.
+// Markanın soruları (web lib/adverts/adverts-shared.ts ile aynı): required alanı yoksa zorunlu.
 const questionsOf = (project) => (Array.isArray(project?.custom_questions) ? project.custom_questions : []).filter((q) => q && q.question && q.question.trim());
 const isRequired = (q) => q.required !== false;
 const optionsOf = (q) => (Array.isArray(q.options) ? q.options : []).filter((o) => o && o.trim());
@@ -222,7 +222,7 @@ export default function ProposalsScreen({ route, navigation }) {
         }
         setIsApplying(true);
         try {
-            // Başvuru web'in sunucu kodundan geçer (lib/adverts.ts): ilan açık mı, mükerrer mi, bildirim.
+            // Başvuru web'in sunucu kodundan geçer (lib/adverts/adverts.ts): ilan açık mı, mükerrer mi, bildirim.
             const result = await apiRequest('applications', {
                 method: 'POST',
                 body: {

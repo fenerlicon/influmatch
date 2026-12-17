@@ -1,5 +1,5 @@
-// Teklif / başvuru listelerinde iş birliği aşaması (3.14-S1). Web lib/collaboration-shared.ts
-// COLLABORATION_STAGE_SHORT_LABELS ve lib/works.ts COLLABORATION_TONES ile aynı tutulur.
+// Teklif / başvuru listelerinde iş birliği aşaması (3.14-S1). Web lib/collaborations/collaboration-shared.ts
+// COLLABORATION_STAGE_SHORT_LABELS ve lib/offers/works.ts COLLABORATION_TONES ile aynı tutulur.
 import { supabase } from '../lib/supabase';
 
 export const COLLAB_STAGE_SHORT = {

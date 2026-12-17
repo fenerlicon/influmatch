@@ -6,10 +6,10 @@ import FavoritesLockedCard from '@/components/dashboard/FavoritesLockedCard'
 import BrandDiscoverHeader from '@/components/discover/BrandDiscoverHeader'
 import DiscoverGrid from '@/components/discover/DiscoverGrid'
 import ListsManager from '@/components/discover/ListsManager'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { areFavoritesLocked } from '@/lib/favorites'
-import { visibleMinPrices } from '@/lib/rate-card'
-import { completedCollaborationCounts } from '@/lib/collaborations'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { areFavoritesLocked } from '@/lib/discovery/favorites'
+import { visibleMinPrices } from '@/lib/profile/rate-card'
+import { completedCollaborationCounts } from '@/lib/collaborations/collaborations'
 
 export const revalidate = 0
 

@@ -5,8 +5,8 @@ import { createSupabaseServerClient } from '@/utils/supabase/server'
 import SettingsTabs from '@/components/settings/SettingsTabs'
 import BillingSettings from '@/components/settings/BillingSettings'
 import AvailabilitySettings from '@/components/settings/AvailabilitySettings'
-import { getOwnAvailability } from '@/lib/availability'
-import { getOwnPortfolioAs } from '@/lib/portfolio-results'
+import { getOwnAvailability } from '@/lib/profile/availability'
+import { getOwnPortfolioAs } from '@/lib/collaborations/portfolio-results'
 import PortfolioResults from '@/components/profile/PortfolioResults'
 
 export default async function InfluencerSettingsPage({ searchParams }: { searchParams: { bolum?: string; kart?: string } }) {

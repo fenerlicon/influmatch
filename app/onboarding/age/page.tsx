@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import OnboardingShell from '@/components/onboarding/OnboardingShell'
 import AgeForm from '@/components/onboarding/AgeForm'
-import { needsAgeConfirmation } from '@/lib/age'
+import { needsAgeConfirmation } from '@/lib/account/age'
 
 export const dynamic = 'force-dynamic'
 

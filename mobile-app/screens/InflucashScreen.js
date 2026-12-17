@@ -12,7 +12,7 @@ const pts = (n) => Number(n || 0).toLocaleString('tr-TR');
 
 /**
  * Influcash (2026-11-23; web /dashboard/influcash ile aynı): bakiye, ödül kataloğu, nasıl kazanılır, alınan ödüller, geçmiş.
- * Bütün kurallar sunucuda (/api/mobile/influcash, lib/influcash.ts). Özellik kapalıysa ekran bunu söyler.
+ * Bütün kurallar sunucuda (/api/mobile/influcash, lib/influcash/influcash.ts). Özellik kapalıysa ekran bunu söyler.
  */
 export default function InflucashScreen({ navigation }) {
     const [data, setData] = useState(null);

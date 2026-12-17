@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
-import { dashboardHomeFor, getViewer } from '@/lib/viewer-role'
+import { dashboardHomeFor, getViewer } from '@/lib/account/viewer-role'
 
 // Influencer paneli yalnızca DB rolü influencer (veya admin) olan hesaplara açıktır.
 export default async function InfluencerDashboardLayout({ children }: { children: ReactNode }) {

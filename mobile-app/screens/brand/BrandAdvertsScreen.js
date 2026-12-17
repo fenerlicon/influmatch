@@ -15,7 +15,7 @@ import {
     Segment, SearchBar, TextField, Sheet, EmptyState, SelectField, OptionSheet, Checkbox, KeyValue, colors, ICON_STROKE,
 } from '../../components/ui';
 
-// Başvuru ve ilan durumları (lib/adverts.ts)
+// Başvuru ve ilan durumları (lib/adverts/adverts.ts)
 const STATUS_CFG = {
     pending: { label: 'Bekliyor', tone: 'warning' },
     shortlisted: { label: 'Kısa liste', tone: 'info' },
@@ -30,7 +30,7 @@ const ADV_STATUS_CFG = {
     draft: { label: 'Taslak', tone: 'neutral' },
 };
 
-// İlan formu web ile aynı alanları taşır (components/adverts/AdvertForm.tsx); kurallar sunucuda (lib/adverts.ts saveAdvertAs).
+// İlan formu web ile aynı alanları taşır (components/adverts/AdvertForm.tsx); kurallar sunucuda (lib/adverts/adverts.ts saveAdvertAs).
 const MAX_QUESTIONS = 5;
 const EMPTY_FORM = {
     title: '', summary: '', category: ADVERT_GENERAL_CATEGORY, location: 'Uzaktan', platforms: '', deliverables: '',
@@ -126,7 +126,7 @@ export default function BrandAdvertsScreen({ navigation, route }) {
     const fetchAllProjects = async () => {
         setLoadingAll(true);
         try {
-            // Açık ilanlar ve ilan sahibi marka kartları web sunucusundan (lib/profile-reads.ts): başka hesapların
+            // Açık ilanlar ve ilan sahibi marka kartları web sunucusundan (lib/profile/profile-reads.ts): başka hesapların
             // satırları istemciden okunamaz.
             const result = await apiRequest('adverts?limit=40');
             if (result.error) {
@@ -225,7 +225,7 @@ export default function BrandAdvertsScreen({ navigation, route }) {
     };
 
     const updateAppStatus = async (appId, newStatus) => {
-        // Durum değişikliği sunucudan geçer (lib/adverts.ts): yetki ve influencer bildirimi web ile aynı.
+        // Durum değişikliği sunucudan geçer (lib/adverts/adverts.ts): yetki ve influencer bildirimi web ile aynı.
         const result = await apiRequest(`applications/${appId}`, { method: 'PATCH', body: { status: newStatus } });
         if (result.error) {
             Alert.alert('Hata', result.error);
@@ -374,7 +374,7 @@ export default function BrandAdvertsScreen({ navigation, route }) {
         }
         setSaving(true);
         try {
-            // Rol, onay, kapak görseli, bütçe, soru ve aktif ilan kuralları sunucuda (lib/adverts.ts) web ile aynı uygulanır.
+            // Rol, onay, kapak görseli, bütçe, soru ve aktif ilan kuralları sunucuda (lib/adverts/adverts.ts) web ile aynı uygulanır.
             const cash = form.paymentType === 'cash';
             const body = {
                 title: form.title.trim(),

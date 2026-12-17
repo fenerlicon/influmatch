@@ -1,9 +1,9 @@
-import { getBearerUser, mobileJson } from '@/lib/mobile-auth'
-import { createTaskProofUploadUrlAs, getTasksOverviewAs, submitTaskAs } from '@/lib/tasks'
+import { getBearerUser, mobileJson } from '@/lib/account/mobile-auth'
+import { createTaskProofUploadUrlAs, getTasksOverviewAs, submitTaskAs } from '@/lib/tasks/tasks'
 
 export const dynamic = 'force-dynamic'
 
-/** Görevler ekranı: { overview } (görevler + ilerleme, davet kodu, ödüller). Kurallar web ile aynı (lib/tasks.ts). */
+/** Görevler ekranı: { overview } (görevler + ilerleme, davet kodu, ödüller). Kurallar web ile aynı (lib/tasks/tasks.ts). */
 export async function GET(request: Request) {
   const user = await getBearerUser(request)
   if (!user) return mobileJson({ error: 'Oturum gerekli.' }, 401)

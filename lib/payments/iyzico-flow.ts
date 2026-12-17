@@ -9,7 +9,7 @@
 
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { sendAdminAlertEmail } from '@/lib/email'
+import { sendAdminAlertEmail } from '@/lib/notifications/email'
 import {
   PENDING_CHECKOUT_TTL_MINUTES,
   PLAN_LABELS,

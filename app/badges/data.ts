@@ -12,7 +12,7 @@ export interface Badge {
   highlight?: boolean
 }
 
-/** Kurucu Üye (2026-10-26 kararı): iki rolde de aynı rozet; 0₺ kampanyasından önce doğrulanan hesaplara kalıcı (lib/founder-badge.ts). */
+/** Kurucu Üye (2026-10-26 kararı): iki rolde de aynı rozet; 0₺ kampanyasından önce doğrulanan hesaplara kalıcı (lib/badges/founder-badge.ts). */
 const founderBadge: Badge = {
   id: 'founder-member',
   name: 'Kurucu Üye',

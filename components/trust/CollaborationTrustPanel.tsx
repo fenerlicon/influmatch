@@ -16,9 +16,9 @@ import {
   proofExtension,
   type DisputeStatus,
   type PaymentProgress,
-} from '@/lib/collaboration-trust-shared'
-import type { WorkspaceTrust } from '@/lib/collaboration-workspace'
-import type { DisputeView } from '@/lib/collaboration-disputes'
+} from '@/lib/collaborations/collaboration-trust-shared'
+import type { WorkspaceTrust } from '@/lib/collaborations/collaboration-workspace'
+import type { DisputeView } from '@/lib/collaborations/collaboration-disputes'
 
 const PROGRESS_TONE: Record<PaymentProgress, ChipTone> = { none: 'neutral', awaiting_brand: 'warning', awaiting_influencer: 'info', confirmed: 'success' }
 const DISPUTE_TONE: Record<DisputeStatus, ChipTone> = {
@@ -59,7 +59,7 @@ export function PaymentProgressRow({ trust }: { trust: WorkspaceTrust }) {
 
 /**
  * Güvenli iş birliği bölümü (2026-11-23): hatırlatma geçmişi, bildirimler (anlaşmazlıklar) ve işlemleri, iş birliği kaydını indirme.
- * Yetki sunucuda (lib/collaboration-disputes.ts); düğmeler sunucunun verdiği izin listesine göre görünür.
+ * Yetki sunucuda (lib/collaborations/collaboration-disputes.ts); düğmeler sunucunun verdiği izin listesine göre görünür.
  */
 export default function CollaborationTrustPanel({ collaborationId, trust }: { collaborationId: string; trust: WorkspaceTrust }) {
   return (

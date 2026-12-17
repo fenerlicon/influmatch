@@ -1,37 +1,17 @@
 export const revalidate = 0
 
 import { redirect } from 'next/navigation'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import SupportTicketsPanel from '@/components/admin/SupportTicketsPanel'
 import DeletionRequestsPanel from '@/components/admin/DeletionRequestsPanel'
-import { listDeletionRequests } from '@/lib/public-deletion-request'
+import { listDeletionRequests } from '@/lib/account/public-deletion-request'
 import TakedownRegisterPanel from '@/components/admin/TakedownRegisterPanel'
-import { listTakedowns } from '@/lib/takedown'
+import { listTakedowns } from '@/lib/moderation/takedown'
 
 
 export default async function AdminSupportPage() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    redirect('/login')
-  }
-
-  // Check if user is admin
-  const { data: adminProfile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle()
-
-  const isAdmin = adminProfile?.role === 'admin'
-
-  if (!isAdmin) {
-    redirect('/dashboard')
-  }
+  await requireAdminPage('support')
 
   // Fetch all support tickets with user information
   // Kullanıcı e-postaları istemci rollerine kapalı; admin ekranı service role ile okur.

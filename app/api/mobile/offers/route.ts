@@ -1,9 +1,9 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createOfferAs } from '@/lib/offers'
-import { fetchAccountRole } from '@/lib/viewer-role'
-import { effectiveOfferStatus } from '@/lib/offer-shared'
-import { brandReliability } from '@/lib/collaboration-workspace'
-import { briefsForOffers } from '@/lib/campaigns'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createOfferAs } from '@/lib/offers/offers'
+import { fetchAccountRole } from '@/lib/account/viewer-role'
+import { effectiveOfferStatus } from '@/lib/offers/offer-shared'
+import { brandReliability } from '@/lib/collaborations/collaboration-workspace'
+import { briefsForOffers } from '@/lib/campaigns/campaigns'
 
 export const dynamic = 'force-dynamic'
 

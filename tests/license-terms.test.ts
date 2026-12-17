@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_LICENSE_TERMS, normalizeLicenseTerms } from '@/lib/collaboration-workspace-shared'
+import { DEFAULT_LICENSE_TERMS, normalizeLicenseTerms } from '@/lib/collaborations/collaboration-workspace-shared'
 
 describe('lisans koşulları (14.8-S9)', () => {
   it('boşsa varsayılan: yalnızca üreticinin hesabı', () => {

@@ -1,4 +1,4 @@
-// Teslimat taslak dosyası kuralları (web lib/deliverable-files-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts kontrol eder).
+// Teslimat taslak dosyası kuralları (web lib/collaborations/deliverable-files-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts kontrol eder).
 export const DELIVERABLE_VIDEO_MAX_BYTES = 200 * 1024 * 1024;
 export const DELIVERABLE_IMAGE_MAX_BYTES = 15 * 1024 * 1024;
 

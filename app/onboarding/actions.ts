@@ -2,17 +2,17 @@
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { saveOnboarding, type OnboardingPayload, type OnboardingResult } from '@/lib/onboarding'
-import { needsSignupConsent } from '@/lib/oauth-signup'
-import { getOwnContact, saveOwnContact } from '@/lib/user-contact'
-import { confirmAgeAs } from '@/lib/age'
+import { saveOnboarding, type OnboardingPayload, type OnboardingResult } from '@/lib/account/onboarding'
+import { needsSignupConsent } from '@/lib/account/oauth-signup'
+import { getOwnContact, saveOwnContact } from '@/lib/account/user-contact'
+import { confirmAgeAs } from '@/lib/account/age'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 
 interface SaveOnboardingPayload extends OnboardingPayload {
   userId: string
 }
 
-// Doğrulama ve kayıt lib/onboarding.ts'de; mobil /api/mobile/onboarding aynı kodu kullanır.
+// Doğrulama ve kayıt lib/account/onboarding.ts'de; mobil /api/mobile/onboarding aynı kodu kullanır.
 export async function saveOnboardingProfile(payload: SaveOnboardingPayload): Promise<OnboardingResult> {
   const supabase = createSupabaseServerClient()
 
@@ -34,7 +34,7 @@ export async function saveOnboardingProfile(payload: SaveOnboardingPayload): Pro
   return result
 }
 
-/** Google ile gelen yeni hesapta onboarding'de Kullanım Koşulları onayı ve davet kodu sorulmalı mı (lib/oauth-signup.ts). */
+/** Google ile gelen yeni hesapta onboarding'de Kullanım Koşulları onayı ve davet kodu sorulmalı mı (lib/account/oauth-signup.ts). */
 export async function getSignupRequirements(): Promise<{ needsConsent: boolean }> {
   const supabase = createSupabaseServerClient()
   const {
@@ -69,7 +69,7 @@ export async function getOwnPhoneAction(): Promise<{ phone: string | null; marke
   return { phone: contact?.phone ?? null, marketingSms: !!contact?.marketingSms }
 }
 
-/** 18 yaş onayı (panel kapısı /onboarding/age; lib/age.ts). Doğum yılı saklanmaz. */
+/** 18 yaş onayı (panel kapısı /onboarding/age; lib/account/age.ts). Doğum yılı saklanmaz. */
 export async function confirmAgeAction(input: { birthYear: number | string; birthMonth?: number | string; birthDay?: number | string; confirmed: boolean }): Promise<{ success: true } | { success: false; error: string }> {
   const supabase = createSupabaseServerClient()
   const {

@@ -1,11 +1,11 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getInflucashOverview, influcashChip, redeemItem } from '@/lib/influcash'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getInflucashOverview, influcashChip, redeemItem } from '@/lib/influcash/influcash'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * Influcash (2026-11-23). GET: { enabled, overview } (bakiye, geçmiş, katalog, alınan ödüller, kurallar). Özellik kapalıysa
- * { enabled: false } (ekran gizlenir). POST { itemId }: ödülü al (tek veritabanı işlemi; kurallar lib/influcash.ts).
+ * { enabled: false } (ekran gizlenir). POST { itemId }: ödülü al (tek veritabanı işlemi; kurallar lib/influcash/influcash.ts).
  */
 export async function GET(request: Request) {
   const ctx = await getBearerContext(request)

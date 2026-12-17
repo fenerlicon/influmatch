@@ -1,10 +1,10 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { confirmAgeAs, needsAgeConfirmation } from '@/lib/age'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { confirmAgeAs, needsAgeConfirmation } from '@/lib/account/age'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * 18 yaş onayı (2026-12-07; web /onboarding/age ile aynı kod, lib/age.ts). Doğum yılı saklanmaz.
+ * 18 yaş onayı (2026-12-07; web /onboarding/age ile aynı kod, lib/account/age.ts). Doğum yılı saklanmaz.
  * GET → { success, required }  ·  POST { birthYear, birthMonth?, birthDay?, confirmed } → { success }
  */
 export async function GET(request: Request) {

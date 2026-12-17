@@ -2,9 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { setBrandPortfolioSettingAs, setPortfolioItemHiddenAs } from '@/lib/portfolio-results'
+import { setBrandPortfolioSettingAs, setPortfolioItemHiddenAs } from '@/lib/collaborations/portfolio-results'
 
-// Portföy sonuçları (4.3-S7): yazımlar lib/portfolio-results.ts'te (mobil /api/mobile/portfolio aynı kodu çağırır).
+// Portföy sonuçları (4.3-S7): yazımlar lib/collaborations/portfolio-results.ts'te (mobil /api/mobile/portfolio aynı kodu çağırır).
 
 export async function setPortfolioItemHidden(collaborationId: string, hidden: boolean) {
   const supabase = createSupabaseServerClient()

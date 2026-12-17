@@ -1,7 +1,7 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { acceptCommitment, getCommitmentStatus } from '@/lib/collaboration-trust'
-import { holdNoticeFor } from '@/lib/collaboration-disputes'
-import { COMMITMENT_TEXT } from '@/lib/collaboration-trust-shared'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { acceptCommitment, getCommitmentStatus } from '@/lib/collaborations/collaboration-trust'
+import { holdNoticeFor } from '@/lib/collaborations/collaboration-disputes'
+import { COMMITMENT_TEXT } from '@/lib/collaborations/collaboration-trust-shared'
 
 export const dynamic = 'force-dynamic'
 

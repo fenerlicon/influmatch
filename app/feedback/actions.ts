@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { submitFeedbackAs, type SubmitFeedbackPayload } from '@/lib/feedback'
+import { submitFeedbackAs, type SubmitFeedbackPayload } from '@/lib/moderation/feedback'
 
 export async function submitFeedback(payload: SubmitFeedbackPayload) {
   const supabase = createSupabaseServerClient()
@@ -15,7 +15,7 @@ export async function submitFeedback(payload: SubmitFeedbackPayload) {
     return { error: 'Oturum bulunamadı. Lütfen yeniden giriş yapın.' }
   }
 
-  // Doğrulama ve kayıt ortak kodda (lib/feedback.ts); mobil uç da aynısını kullanır.
+  // Doğrulama ve kayıt ortak kodda (lib/moderation/feedback.ts); mobil uç da aynısını kullanır.
   const result = await submitFeedbackAs(supabase, user.id, payload)
   if (result.error) return { error: result.error }
 

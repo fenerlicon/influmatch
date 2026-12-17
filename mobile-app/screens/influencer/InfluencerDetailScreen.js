@@ -22,7 +22,7 @@ const BADGES_BY_ID = Object.fromEntries(influencerBadges.map((b) => [b.id, b]));
 
 export default function InfluencerDetailScreen({ navigation, route }) {
     // Listeden gelen kart hemen gösterilir; ayrıntı (sosyal hesap istatistikleri) web sunucusundan yüklenir
-    // (/api/mobile/profiles/:id, lib/profile-reads.ts: başka hesapların satırları istemciden okunamaz, çark kuralı orada).
+    // (/api/mobile/profiles/:id, lib/profile/profile-reads.ts: başka hesapların satırları istemciden okunamaz, çark kuralı orada).
     const baseInfluencer = route.params.influencer;
     const [detail, setDetail] = useState(null);
     const influencer = useMemo(() => (detail ? { ...baseInfluencer, ...detail } : baseInfluencer), [baseInfluencer, detail]);
@@ -33,7 +33,7 @@ export default function InfluencerDetailScreen({ navigation, route }) {
     // Avatar adresi tam URL olarak saklanır (avatars kovası).
     const resolveAvatar = (url) => (url && url.startsWith('http') ? url : null);
 
-    // Teklif formu (yalnızca onaylı markalar; kurallar sunucuda, lib/offers.ts)
+    // Teklif formu (yalnızca onaylı markalar; kurallar sunucuda, lib/offers/offers.ts)
     const [offerVisible, setOfferVisible] = useState(false);
     const [sending, setSending] = useState(false);
     const [existingRoomId, setExistingRoomId] = useState(null);
@@ -41,7 +41,7 @@ export default function InfluencerDetailScreen({ navigation, route }) {
     const [completedCount, setCompletedCount] = useState(0);
     const [rateCard, setRateCard] = useState(null);
     const [form, setForm] = useState({ campaignName: '', campaignType: '', paymentType: 'cash', budget: '', message: '' });
-    // Teklif şablonları ve son teklif (web ile aynı uç: /api/mobile/offer-templates, lib/offer-templates.ts)
+    // Teklif şablonları ve son teklif (web ile aynı uç: /api/mobile/offer-templates, lib/offers/offer-templates.ts)
     const [templates, setTemplates] = useState(null);
     const [lastOffer, setLastOffer] = useState(null);
     const [templateName, setTemplateName] = useState('');
@@ -318,7 +318,7 @@ export default function InfluencerDetailScreen({ navigation, route }) {
                 <Text variant="caption" tone="fg3" style={{ textAlign: 'center' }}>Sohbet, teklif yanıtlanınca açılır.</Text>
             ) : null}
 
-            {/* Teklif formu (yalnızca onaylı markalar; kurallar sunucuda, lib/offers.ts) */}
+            {/* Teklif formu (yalnızca onaylı markalar; kurallar sunucuda, lib/offers/offers.ts) */}
             <Sheet
                 visible={offerVisible}
                 onClose={() => setOfferVisible(false)}

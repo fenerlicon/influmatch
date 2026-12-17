@@ -2,10 +2,10 @@
 // Anahtarların kendisi (secret) asla istemciye gönderilmez; sadece maskeli hali gider.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getEnvApiKey, getSystemState, listApiKeys, maskSecret, type ApiKeyRow, type ApiProvider } from '@/lib/api-keys'
-import { LAST_RUN_STATE_KEY } from '@/lib/api-key-health'
-import { isAlertEmailConfigured, resolveAlertRecipients } from '@/lib/email'
-import { getResendStatus, type ResendStatus } from '@/lib/resend-status'
+import { getEnvApiKey, getSystemState, listApiKeys, maskSecret, type ApiKeyRow, type ApiProvider } from '@/lib/platform/api-keys'
+import { LAST_RUN_STATE_KEY } from '@/lib/platform/api-key-health'
+import { isAlertEmailConfigured, resolveAlertRecipients } from '@/lib/notifications/email'
+import { getResendStatus, type ResendStatus } from '@/lib/notifications/resend-status'
 
 export type ApiKeyView = Omit<ApiKeyRow, 'secret'> & { masked: string }
 

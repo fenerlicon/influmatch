@@ -8,13 +8,13 @@ import { Check, ExternalLink, History, MessageCircle, Pencil, Plus, Send, X } fr
 import CampaignBriefView from '@/components/campaigns/CampaignBriefView'
 import DeliverableMetricsPanel from '@/components/dashboard/DeliverableMetricsPanel'
 import { DeliverableFilePreview, DeliverableFileUpload } from '@/components/dashboard/DeliverableFile'
-import { isDeliverableFileRef } from '@/lib/deliverable-files-shared'
-import { r2Ref } from '@/lib/r2-shared'
+import { isDeliverableFileRef } from '@/lib/collaborations/deliverable-files-shared'
+import { r2Ref } from '@/lib/platform/r2-shared'
 import { Avatar, Button, ButtonLink, Card, CardBody, CardHeader, Chip, Field, Input, Notice, Select, Textarea, type ChipTone } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
 import { workspaceAction } from '@/app/dashboard/collaborations/[id]/actions'
 import { collaborationAction } from '@/app/dashboard/collaborations/actions'
-import { AUTO_COMPLETE_DAYS, COLLABORATION_STATUS_LABELS, type CollaborationAction, type CollaborationStatus } from '@/lib/collaboration-shared'
+import { AUTO_COMPLETE_DAYS, COLLABORATION_STATUS_LABELS, type CollaborationAction, type CollaborationStatus } from '@/lib/collaborations/collaboration-shared'
 import {
   AGREEMENT_LIMITS,
   AGREEMENT_SUMMARY_NOTE,
@@ -40,12 +40,12 @@ import {
   type DeliverableKind,
   type DeliverableStatus,
   NONPAYMENT_REPORT_DAYS,
-} from '@/lib/collaboration-workspace-shared'
-import type { CollaborationWorkspace, DeliverableView } from '@/lib/collaboration-workspace'
+} from '@/lib/collaborations/collaboration-workspace-shared'
+import type { CollaborationWorkspace, DeliverableView } from '@/lib/collaborations/collaboration-workspace'
 import CollaborationTrustPanel, { PaymentProgressRow } from '@/components/trust/CollaborationTrustPanel'
 import PaymentClaimForm from '@/components/trust/PaymentClaimForm'
 import ShippingCard from '@/components/dashboard/ShippingCard'
-import { COMMITMENT_SHORT, lateCountText } from '@/lib/collaboration-trust-shared'
+import { COMMITMENT_SHORT, lateCountText } from '@/lib/collaborations/collaboration-trust-shared'
 
 interface Props {
   workspace: CollaborationWorkspace

@@ -2,9 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { editOfferAs, withdrawOfferAs, type CreateOfferInput } from '@/lib/offers'
+import { editOfferAs, withdrawOfferAs, type CreateOfferInput } from '@/lib/offers/offers'
 
-// Marka bekleyen teklifini geri çeker ya da düzenler (2026-10-14). Kurallar ve bildirimler lib/offers.ts'te;
+// Marka bekleyen teklifini geri çeker ya da düzenler (2026-10-14). Kurallar ve bildirimler lib/offers/offers.ts'te;
 // mobil aynı fonksiyonları /api/mobile/offers/[id] ucundan çağırır.
 
 async function sessionUser() {

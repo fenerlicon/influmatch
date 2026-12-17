@@ -8,7 +8,7 @@ import { deleteAdvert, updateAdvertStatus, type AdvertStatus } from '@/app/dashb
 import AdvertPerformanceChart from '@/components/dashboard/AdvertPerformanceChart'
 import { Button, Card, Chip, ConfirmDialog, EmptyState, Notice, PageHeader, Tabs } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
-import { ADVERT_STATUS, formatAdvertBudget, formatDay, type AdvertApplication, type AdvertProject } from '@/lib/adverts-shared'
+import { ADVERT_STATUS, formatAdvertBudget, formatDay, type AdvertApplication, type AdvertProject } from '@/lib/adverts/adverts-shared'
 import { cn } from '@/utils/cn'
 import AdvertBrowser from './AdvertBrowser'
 import AdvertForm from './AdvertForm'

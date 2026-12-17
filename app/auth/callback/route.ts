@@ -6,7 +6,7 @@ import {
   RECOVERY_MAX_AGE,
   RESET_REQUEST_COOKIE,
   recoveryCookieOptions,
-} from '@/lib/password-recovery'
+} from '@/lib/account/password-recovery'
 
 // Route Handler istemcisi oturum çerezlerini yazar; şifre sıfırlamada kullanıcı oturum açık
 // olarak yeni şifre ekranına geçer (createSupabaseServerClient çerez yazamaz).
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
     // PKCE kodu kayıt doğrulamasıyla aynı biçimde gelir; sıfırlama talebini talep anında
-    // bırakılan çerezden anlarız (bkz. lib/password-recovery.ts).
+    // bırakılan çerezden anlarız (bkz. lib/account/password-recovery.ts).
     if (!error && data.user && request.cookies.get(RESET_REQUEST_COOKIE)) {
       return redirectToPasswordUpdate(requestUrl.origin, data.user.id)
     }

@@ -1,6 +1,6 @@
 // Barter teslimat adresi (2026-11-24; web components/dashboard/ShippingCard.tsx ile aynı kurallar).
 // Influencer girer; marka yalnızca anlaşma özeti iki tarafça onaylandıktan sonra, iş birliği aktifken ve ürünü "gönderildi"
-// işaretleyene kadar görür (2026-12-07; sunucu: lib/collaboration-shipping.ts).
+// işaretleyene kadar görür (2026-12-07; sunucu: lib/collaborations/collaboration-shipping.ts).
 import React, { useState } from 'react';
 import { View, Alert, Linking } from 'react-native';
 import { MapPin, Truck } from 'lucide-react-native';

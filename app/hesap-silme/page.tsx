@@ -3,7 +3,7 @@ import Link from 'next/link'
 import LandingHeader from '@/components/landing/LandingHeader'
 import { Card, CardBody, Eyebrow } from '@/components/ui'
 import DeletionRequestForm from './DeletionRequestForm'
-import { DELETION_INFO_URL, PUBLIC_DELETION_LINK_TEXT, PUBLIC_DELETION_NOTICE } from '@/lib/account-deletion-notes'
+import { DELETION_INFO_URL, PUBLIC_DELETION_LINK_TEXT, PUBLIC_DELETION_NOTICE } from '@/lib/account/account-deletion-notes'
 
 export const metadata: Metadata = {
   title: 'Hesap silme talebi · Influmatch',

@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { deletionPreviewFor } from '@/lib/account-deletion-preview'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { deletionPreviewFor } from '@/lib/account/account-deletion-preview'
 
 export const dynamic = 'force-dynamic'
 

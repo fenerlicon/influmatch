@@ -16,7 +16,7 @@ import {
   type CampaignPlatform,
   type CampaignRow,
   type DeliverableKind,
-} from '@/lib/campaigns-shared'
+} from '@/lib/campaigns/campaigns-shared'
 import { cn } from '@/utils/cn'
 import WizardSteps from './WizardSteps'
 

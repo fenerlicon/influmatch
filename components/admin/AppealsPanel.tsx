@@ -8,7 +8,7 @@ import { Check, ExternalLink, Gavel, Paperclip, X } from 'lucide-react'
 import { getAppealAttachment, resolveAppeal } from '@/app/admin/appeals/actions'
 import { Button, Card, CardBody, CardHeader, Chip, ConfirmDialog, EmptyState, Field, PageHeader, Segmented, Tabs, Textarea, type ChipTone } from '@/components/ui'
 import { cn } from '@/utils/cn'
-import type { AdminAppealView } from '@/lib/moderation'
+import type { AdminAppealView } from '@/lib/moderation/moderation'
 import {
   APPEAL_RESPONSE_MAX,
   APPEAL_STATUS_LABELS,
@@ -16,7 +16,7 @@ import {
   MODERATION_SUBJECT_TYPES,
   type AppealStatus,
   type ModerationSubjectType,
-} from '@/lib/moderation-shared'
+} from '@/lib/moderation/moderation-shared'
 
 const STATUS_TONE: Record<AppealStatus, ChipTone> = { open: 'warning', accepted: 'success', rejected: 'danger' }
 const OUTCOME_TEXT: Record<string, string> = {

@@ -1,10 +1,10 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createDeliverableUploadAs, deliverableFileUrlAs, deliverableFilesEnabled } from '@/lib/deliverable-files'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createDeliverableUploadAs, deliverableFileUrlAs, deliverableFilesEnabled } from '@/lib/collaborations/deliverable-files'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Teslimat taslak dosyaları (R2, teslim kilidi; lib/deliverable-files.ts). Web ile aynı kurallar.
+ * Teslimat taslak dosyaları (R2, teslim kilidi; lib/collaborations/deliverable-files.ts). Web ile aynı kurallar.
  * Gövde:
  *   { action: 'status' } → { enabled }  (dosya yükleme açık mı)
  *   { action: 'upload-url', deliverableId, extension, size } → { uploadUrl, ref, contentType }: dosya uploadUrl'e PUT edilir

@@ -1,9 +1,9 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createSupportTicketAs } from '@/lib/support'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createSupportTicketAs } from '@/lib/moderation/support'
 
 export const dynamic = 'force-dynamic'
 
-/** Destek talebi (web ile aynı kod, lib/support.ts). Gövde: { subject, priority, message, fileUrl? } */
+/** Destek talebi (web ile aynı kod, lib/moderation/support.ts). Gövde: { subject, priority, message, fileUrl? } */
 export async function POST(request: Request) {
   const ctx = await getBearerContext(request)
   if (!ctx) return mobileJson({ success: false, error: 'Oturum açmanız gerekiyor' }, 401)

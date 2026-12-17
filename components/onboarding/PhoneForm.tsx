@@ -1,14 +1,14 @@
 'use client'
 
 // Telefon numarası formu (Ayarlar; eski panel kapısı /onboarding/phone). İsteğe bağlı (avukat T3.a): boş kayıt numarayı siler.
-// Yalnızca platform görür (lib/user-contact.ts). Pazarlama izni ayrı kanal kutularıyla sonra eklenecek.
+// Yalnızca platform görür (lib/account/user-contact.ts). Pazarlama izni ayrı kanal kutularıyla sonra eklenecek.
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { Button, Card, CardBody, Field, Input, Notice } from '@/components/ui'
 import { savePhoneAction } from '@/app/onboarding/actions'
-import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizeOptionalPhone } from '@/lib/phone-shared'
+import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, formatPhone, normalizeOptionalPhone } from '@/lib/account/phone-shared'
 
 export default function PhoneForm({
   initialPhone = null,

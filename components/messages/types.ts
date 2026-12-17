@@ -1,4 +1,4 @@
-import type { ConversationJob } from '@/lib/conversation-jobs'
+import type { ConversationJob } from '@/lib/messaging/conversation-jobs'
 
 export interface Participant {
   id: string

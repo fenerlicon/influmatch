@@ -1,6 +1,6 @@
 'use client'
 
-import { compressImage } from '@/lib/image-compress'
+import { compressImage } from '@/lib/platform/image-compress'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import Image from 'next/image'
 import { useState, useTransition, useEffect, useCallback } from 'react'

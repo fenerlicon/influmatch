@@ -2,7 +2,7 @@
 import { getTikTokAuthUrl } from '@/utils/tiktok-service'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { NextResponse } from 'next/server'
-import { createOAuthState } from '@/lib/oauth-state'
+import { createOAuthState } from '@/lib/account/oauth-state'
 
 /**
  * Initiates the TikTok OAuth login flow

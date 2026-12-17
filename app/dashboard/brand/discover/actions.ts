@@ -2,9 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { spinWheel } from '@/lib/discovery-wheel'
+import { spinWheel } from '@/lib/discovery/discovery-wheel'
 
-// Keşif çarkı (lib/discovery-wheel.ts). Rol, onay, bayrak ve plan kontrolü orada yapılır.
+// Keşif çarkı (lib/discovery/discovery-wheel.ts). Rol, onay, bayrak ve plan kontrolü orada yapılır.
 export async function spinDiscoveryWheel() {
   const supabase = createSupabaseServerClient()
   const {

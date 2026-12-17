@@ -3,7 +3,7 @@ import DiscoverGrid from '@/components/discover/DiscoverGrid'
 import { PageHeader } from '@/components/ui'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 import { getEnrichedInfluencers } from '@/utils/fetchInfluencers'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
 
 // "Vitrinde görünmüyorsun" uyarısı kaldırıldı: influencer paneli doğrulanmış sosyal hesabı olmayanı zaten almıyor (ölü arayüz).
 export default async function InfluencerDiscoverPage() {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_PLATFORM_SETTINGS, normalizePlatformSettings, validatePlatformSettingsInput } from '@/lib/platform-settings-shared'
-import { campaignBudgetPerCreator, deliverablesText } from '@/lib/campaigns-shared'
+import { DEFAULT_PLATFORM_SETTINGS, normalizePlatformSettings, validatePlatformSettingsInput } from '@/lib/platform/platform-settings-shared'
+import { campaignBudgetPerCreator, deliverablesText } from '@/lib/campaigns/campaigns-shared'
 import { validateUsername } from '@/utils/usernameValidation'
-import { categoryMatchLevel, influencerCategoriesForBrand, normalizeInfluencerCategory } from '@/lib/category-map'
+import { categoryMatchLevel, influencerCategoriesForBrand, normalizeInfluencerCategory } from '@/lib/discovery/category-map'
 
 describe('platform ayarları (ücretsiz marka sınırları)', () => {
   it('bayrak varsayılan olarak kapalı', () => {

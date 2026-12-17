@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { createChatUploadUrlAs } from '@/lib/chat-upload'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { createChatUploadUrlAs } from '@/lib/messaging/chat-upload'
 
 export const dynamic = 'force-dynamic'
 

@@ -6,7 +6,7 @@ import { createSupportTicket } from '@/app/dashboard/influencer/settings/support
 import { Upload, X } from 'lucide-react'
 import { Button, Card, CardBody, CardHeader, Field, Notice, Select, Textarea } from '@/components/ui'
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import { INFRINGEMENT_SUBJECT_HINT, KVKK_SUBJECT_HINT, type SUPPORT_SUBJECTS } from '@/lib/support'
+import { INFRINGEMENT_SUBJECT_HINT, KVKK_SUBJECT_HINT, type SUPPORT_SUBJECTS } from '@/lib/moderation/support'
 
 interface SupportTicket {
   id: string

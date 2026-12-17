@@ -1,11 +1,10 @@
 'use server'
 
+import { requireAdminPermission } from '@/lib/admin/access'
 // Admin: ödemeler ve abonelikler. Rol her çağrıda DB'den kontrol edilir; yazımlar service role ile.
 
 import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import { isPaidSource, isPlanCode, planMatchesRole, DAY_MS } from '@/lib/payments/billing-shared'
 import {
   endFreeSubscriptions,
@@ -23,16 +22,9 @@ import { sweepPromoGrants, updatePromoEnd } from '@/lib/payments/billing-jobs'
 type Result = { ok: true; message?: string } | { ok: false; error: string }
 
 async function requireAdmin() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return null
-  const { data: profile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') return null
-  const admin = createSupabaseAdminClient()
-  if (!admin) return null
-  return { adminUserId: user.id, admin }
+  const auth = await requireAdminPermission('billing')
+  if ('error' in auth) return null
+  return { adminUserId: auth.user.id, admin: auth.supabaseAdmin }
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

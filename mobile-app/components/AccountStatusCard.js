@@ -7,7 +7,7 @@ import { apiRequest } from '../lib/api';
 import { Text, Button, Card, Chip, Ring, StepBar } from './ui';
 
 // "Hesap durumu": ilk adımlar tek kartta, yalnızca sıradaki adım (design/mobile). Durum web ile aynı sunucu
-// hesabından gelir (/api/mobile/first-steps → lib/first-steps.ts). "Gizle" tercihi yalnızca bu cihazda, kullanıcıya özel.
+// hesabından gelir (/api/mobile/first-steps → lib/account/first-steps.ts). "Gizle" tercihi yalnızca bu cihazda, kullanıcıya özel.
 const HIDDEN_KEY_PREFIX = 'first_steps_hidden:';
 
 // Adım anahtarı → mobil ekran (web'deki href'in karşılığı)

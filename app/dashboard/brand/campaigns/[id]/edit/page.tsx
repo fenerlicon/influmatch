@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { ButtonLink, PageHeader } from '@/components/ui'
 import CampaignForm from '@/components/campaigns/CampaignForm'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { getCampaignAs } from '@/lib/campaigns'
+import { getCampaignAs } from '@/lib/campaigns/campaigns'
 
 export const revalidate = 0
 

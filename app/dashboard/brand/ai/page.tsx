@@ -6,11 +6,11 @@ import BrandLockScreen from '@/components/dashboard/BrandLockScreen'
 import BrandDiscoverHeader from '@/components/discover/BrandDiscoverHeader'
 import DiscoverGrid from '@/components/discover/DiscoverGrid'
 import { ButtonLink, Card, EmptyState } from '@/components/ui'
-import { hasActiveSpotlight } from '@/lib/spotlight-access'
-import { brandCategoryLabel } from '@/lib/category-map'
-import { visibleMinPrices } from '@/lib/rate-card'
-import { completedCollaborationCounts } from '@/lib/collaborations'
-import { areFavoritesLocked } from '@/lib/favorites'
+import { hasActiveSpotlight } from '@/lib/spotlight/spotlight-access'
+import { brandCategoryLabel } from '@/lib/discovery/category-map'
+import { visibleMinPrices } from '@/lib/profile/rate-card'
+import { completedCollaborationCounts } from '@/lib/collaborations/collaborations'
+import { areFavoritesLocked } from '@/lib/discovery/favorites'
 
 export const revalidate = 0
 

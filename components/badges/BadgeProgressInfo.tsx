@@ -6,7 +6,7 @@ import { CheckCircle2, Circle } from 'lucide-react'
 import { Card, CardBody, CardHeader, EmptyState, Progress } from '@/components/ui'
 import type { Badge } from '@/app/badges/data'
 import { influencerBadges, brandBadges } from '@/app/badges/data'
-import { BLUE_TICK_RULES } from '@/lib/blue-tick-rules'
+import { BLUE_TICK_RULES } from '@/lib/badges/blue-tick-rules'
 
 interface BadgeProgressInfoProps {
   userRole: 'influencer' | 'brand'
@@ -77,8 +77,8 @@ export default function BadgeProgressInfo({ userRole }: BadgeProgressInfoProps) 
   const mvpBadges = allBadges.filter((b) => b.phase === 'mvp')
   const futureBadges = allBadges.filter((b) => b.phase !== 'mvp')
 
-  // Kazanma koşulları gerçek kurallarla aynı (lib/blue-tick-rules.ts, utils/badgeAwarding.ts,
-  // lib/official-business.ts, lib/million-club.ts, lib/activity-badges.ts).
+  // Kazanma koşulları gerçek kurallarla aynı (lib/badges/blue-tick-rules.ts, utils/badgeAwarding.ts,
+  // lib/badges/official-business.ts, lib/badges/million-club.ts, lib/badges/activity-badges.ts).
   const getBadgeRequirement = (badge: Badge): string => {
     const automatic = 'Koşulu sağladığınızda saatlik kontrolde otomatik verilir; koşul bozulursa geri alınır.'
     const requirements: Record<string, string> = {

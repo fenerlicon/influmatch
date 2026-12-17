@@ -1,4 +1,4 @@
-// Güvenli iş birliği (2026-11-23). Web'deki lib/collaboration-trust-shared.ts ile aynı tutulmalı
+// Güvenli iş birliği (2026-11-23). Web'deki lib/collaborations/collaboration-trust-shared.ts ile aynı tutulmalı
 // (tests/mobile-parity.test.ts denetler). Kurallar sunucuda; burada yalnızca ekran metinleri ve sınırlar.
 
 export const COMMITMENT_VERSION = '2026-12-07';
@@ -21,7 +21,7 @@ export const BADGE_DISCLAIMER =
 export const COMMITMENT_REQUIRED_ERROR = 'Devam etmeden önce iş birliği taahhüdünü onaylaman gerekiyor.';
 
 export const DISPUTE_RESPONSE_DAYS = 7;
-// Ödeme teyidi süresi (saat; web lib/collaboration-trust-shared.ts ile aynı).
+// Ödeme teyidi süresi (saat; web lib/collaborations/collaboration-trust-shared.ts ile aynı).
 export const PAYMENT_CONFIRM_HOURS = 24;
 export const DISPUTE_PROOF_BUCKET = 'payment-proofs';
 export const DISPUTE_PROOF_MAX_BYTES = 10 * 1024 * 1024;

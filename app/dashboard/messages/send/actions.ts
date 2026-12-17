@@ -1,11 +1,11 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { sendMessageAs } from '@/lib/messages'
-import { markRoomsRead } from '@/lib/room-reads'
-import { createChatUploadUrlAs } from '@/lib/chat-upload'
-import { chatAttachmentDownloadAs, signChatAttachmentsAs } from '@/lib/chat-attachments'
-import { isR2UploadEnabled } from '@/lib/r2'
+import { sendMessageAs } from '@/lib/messaging/messages'
+import { markRoomsRead } from '@/lib/messaging/room-reads'
+import { createChatUploadUrlAs } from '@/lib/messaging/chat-upload'
+import { chatAttachmentDownloadAs, signChatAttachmentsAs } from '@/lib/messaging/chat-attachments'
+import { isR2UploadEnabled } from '@/lib/platform/r2'
 
 export async function sendMessage(roomId: string, content: string) {
   const supabase = createSupabaseServerClient()
@@ -17,7 +17,7 @@ export async function sendMessage(roomId: string, content: string) {
   const result = await sendMessageAs(supabase, user.id, roomId, content)
   if (!result.success) return result
 
-  // Gönderen için oda okundu sayılır (room_reads, lib/room-reads.ts).
+  // Gönderen için oda okundu sayılır (room_reads, lib/messaging/room-reads.ts).
   // revalidatePath yok (2026-10-19): sohbet istemcide anında güncellenir (iyimser gönderim + Realtime); sayfayı her
   // mesajda sunucuda baştan üretmek gönderimi yavaşlatıyordu.
   await markRoomsRead(supabase, user.id, [roomId])

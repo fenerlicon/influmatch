@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react'
 import { useSession, useSessionContext } from '@supabase/auth-helpers-react'
 import type { AuthResponse } from '@supabase/supabase-js'
 import type { UserRole } from '@/types/auth'
-import { LEGAL_CONSENT_VERSION } from '@/lib/consent-shared'
+import { LEGAL_CONSENT_VERSION } from '@/lib/account/consent-shared'
 
 interface SignUpPayload {
   email: string

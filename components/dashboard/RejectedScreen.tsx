@@ -6,7 +6,7 @@ import { Mail, AlertOctagon } from 'lucide-react'
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { Button, ButtonLink, Card } from '@/components/ui'
 import AppealBox from '@/components/appeals/AppealBox'
-import type { DecisionView } from '@/lib/moderation-shared'
+import type { DecisionView } from '@/lib/moderation/moderation-shared'
 
 /**
  * Reddedilmiş hesap. Karar kaydı varsa (2026-10-26) ret nedeni ve itiraz formu burada; yoksa (eski ret ya da tablo henüz yok)

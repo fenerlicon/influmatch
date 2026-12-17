@@ -1,8 +1,8 @@
 'use client'
 
 import { PrivacyNotice, TermsCheckbox } from '@/components/legal/SignupLegal'
-import { TERMS_REQUIRED_ERROR } from '@/lib/consent-shared'
-import { compressImage } from '@/lib/image-compress'
+import { TERMS_REQUIRED_ERROR } from '@/lib/account/consent-shared'
+import { compressImage } from '@/lib/platform/image-compress'
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AvatarUploader from '@/components/onboarding/AvatarUploader'
@@ -13,10 +13,10 @@ import type { UserRole } from '@/types/auth'
 import { validateInstagram, validateTikTok, validateYouTube, validateWebsite } from '@/utils/socialLinkValidation'
 import { getSignupRequirements, saveOnboardingProfile } from './actions'
 import Link from 'next/link'
-import { OAUTH_SIGNUP_STORAGE_KEY, readOAuthSignupIntent } from '@/lib/oauth-signup-shared'
-import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, normalizeOptionalPhone } from '@/lib/phone-shared'
+import { OAUTH_SIGNUP_STORAGE_KEY, readOAuthSignupIntent } from '@/lib/account/oauth-signup-shared'
+import { PHONE_FIELD_LABEL, PHONE_PURPOSE_NOTE, normalizeOptionalPhone } from '@/lib/account/phone-shared'
 import { validateUsername } from '@/utils/usernameValidation'
-import { validateCorporateEmail } from '@/lib/corporate-email'
+import { validateCorporateEmail } from '@/lib/verification/corporate-email'
 import { ArrowRight } from 'lucide-react'
 import OnboardingShell from '@/components/onboarding/OnboardingShell'
 import { Button, Card, CardBody, Field, Input, Notice } from '@/components/ui'
@@ -86,7 +86,7 @@ export default function OnboardingPage() {
   const [brandForm, setBrandForm] = useState<BrandFormState>(defaultBrandForm)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
-  // Google ile gelen yeni hesap: Kullanım Koşulları onayı + davet kodu burada (lib/oauth-signup.ts).
+  // Google ile gelen yeni hesap: Kullanım Koşulları onayı + davet kodu burada (lib/account/oauth-signup.ts).
   const [needsConsent, setNeedsConsent] = useState(false)
   const [legalConsent, setLegalConsent] = useState(false)
   const [inviteCode, setInviteCode] = useState('')

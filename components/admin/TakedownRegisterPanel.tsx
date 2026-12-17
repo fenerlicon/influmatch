@@ -14,7 +14,7 @@ import {
   TAKEDOWN_SOURCES,
   type TakedownInput,
   type TakedownRecord,
-} from '@/lib/takedown-shared'
+} from '@/lib/moderation/takedown-shared'
 
 const fmt = (v: string | null | undefined) => (v ? new Date(v).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '—')
 const toLocalInput = (v: string | null | undefined) => {

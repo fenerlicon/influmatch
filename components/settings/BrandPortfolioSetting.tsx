@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { Card, Switch } from '@/components/ui'
 import { setBrandPortfolioName } from '@/app/actions/portfolio'
-import { BRAND_PORTFOLIO_SETTING_HELP, BRAND_PORTFOLIO_SETTING_LABEL } from '@/lib/portfolio-results-shared'
+import { BRAND_PORTFOLIO_SETTING_HELP, BRAND_PORTFOLIO_SETTING_LABEL } from '@/lib/collaborations/portfolio-results-shared'
 
 /** Marka tercihi (4.3-S7): influencer portföyündeki sonuçlarda markanın adı görünsün mü. Varsayılan kapalı. */
 export default function BrandPortfolioSetting({ initial }: { initial: boolean }) {

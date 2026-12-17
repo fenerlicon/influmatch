@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { ExternalLink, FileText, Megaphone, RefreshCw, Trash2 } from 'lucide-react'
-import { deleteAdvertAdmin, getAllAdverts, getAllApplications } from '@/app/admin/actions'
-import { APPLICATION_STATUS, type ApplicationStatus } from '@/lib/adverts-shared'
+import { deleteAdvertAdmin, getAllAdverts, getAllApplications } from '@/app/admin/_actions/adverts'
+import { APPLICATION_STATUS, type ApplicationStatus } from '@/lib/adverts/adverts-shared'
 import { Avatar, Button, buttonClasses, Card, Chip, ConfirmDialog, EmptyState, PageHeader, Tabs, Field, Textarea } from '@/components/ui'
 
 interface AdminAdvert {

@@ -10,11 +10,11 @@ import OfferCampaignBrief from '@/components/campaigns/OfferCampaignBrief'
 import { dismissOffer } from '@/app/dashboard/influencer/offers/dismiss/actions'
 import { Avatar, Button, ButtonLink, Card, Chip, ConfirmDialog, EmptyState, Eyebrow, Segmented, VerifiedTick, type ChipTone } from '@/components/ui'
 import { cn } from '@/utils/cn'
-import { countUnreadInRoom } from '@/lib/unread-messages'
-import { OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offer-shared'
-import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref, type CollaborationStageRef } from '@/lib/collaboration-shared'
-import { reliabilityText } from '@/lib/collaboration-workspace-shared'
-import { COLLABORATION_TONES } from '@/lib/works'
+import { countUnreadInRoom } from '@/lib/messaging/unread-messages'
+import { OFFER_EXPIRY_DAYS, effectiveOfferStatus } from '@/lib/offers/offer-shared'
+import { COLLABORATION_STAGE_SHORT_LABELS, collaborationDetailHref, type CollaborationStageRef } from '@/lib/collaborations/collaboration-shared'
+import { reliabilityText } from '@/lib/collaborations/collaboration-workspace-shared'
+import { COLLABORATION_TONES } from '@/lib/offers/works'
 
 export interface OfferListItem {
   id: string

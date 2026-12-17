@@ -4,13 +4,13 @@ import { Send } from 'lucide-react-native';
 import { apiRequest } from '../lib/api';
 import { Text, Button, FilterChip, Segment, TextField } from './ui';
 
-// Web'deki destek formuyla aynı alanlar (konu ve öncelik listeleri lib/support.ts ile aynı);
+// Web'deki destek formuyla aynı alanlar (konu ve öncelik listeleri lib/moderation/support.ts ile aynı);
 // talep web'in sunucu kodu üzerinden açılır: /api/mobile/support
 const SUBJECTS = ['Ödeme Sorunu', 'Teknik Hata', 'Şikayet/Bildirim', 'Öneri', 'KVKK Başvurusu', 'Hak İhlali Bildirimi'];
-// Web lib/support.ts KVKK_SUBJECT_HINT ile aynı.
+// Web lib/moderation/support.ts KVKK_SUBJECT_HINT ile aynı.
 export const KVKK_SUBJECT_HINT =
     'Talebinizi en kısa sürede ve en geç 30 gün içinde yanıtlarız. Başvurunun hesabın sahibi veya yetkili kişi tarafından yapıldığını doğrulamak için gerektiğinde talebinizle sınırlı ek doğrulama isteriz; bu alana parola veya kimlik belgesi yüklemeyin.';
-// Web lib/support.ts INFRINGEMENT_SUBJECT_HINT ile aynı.
+// Web lib/moderation/support.ts INFRINGEMENT_SUBJECT_HINT ile aynı.
 export const INFRINGEMENT_SUBJECT_HINT =
     'Hukuka veya sözleşmeye aykırı içerik ya da fikrî hak ihlali için. Bildirimde içerik bağlantısı veya kayıt kimliği, ihlal nedeni ve varsa destekleyici bilgi yer almalıdır. Kayıt numarası verilir.';
 const PRIORITIES = ['Düşük', 'Orta', 'Acil'];

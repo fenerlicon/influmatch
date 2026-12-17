@@ -20,7 +20,7 @@ import {
 // Ayarlar (design/mobile/ortak.html). E-posta tercihleri web ile aynı alan (users.email_notifications,
 // /api/mobile/email-preferences); push izni telefon ayarlarından yönetilir.
 
-// Web ayarlar sayfasındaki tercihlerle aynı anahtarlar (lib/email-preferences.ts)
+// Web ayarlar sayfasındaki tercihlerle aynı anahtarlar (lib/notifications/email-preferences.ts)
 const EMAIL_PREFS = [
     { key: 'offers', title: 'Teklifler', subtitle: 'Yeni teklif, yanıt ve iş birliği güncellemeleri' },
     { key: 'advert_applications', title: 'İlan başvuruları', subtitle: 'Başvuru sonuçları ve ilan alarmları' },
@@ -83,7 +83,7 @@ function PasswordSheet({ visible, onClose }) {
     );
 }
 
-// Hesabı silme (web ayarlarıyla aynı kural: şifre tekrar sorulur; /api/mobile/account/delete → lib/account-deletion.ts).
+// Hesabı silme (web ayarlarıyla aynı kural: şifre tekrar sorulur; /api/mobile/account/delete → lib/account/account-deletion.ts).
 // Mağaza kuralı: hesap uygulama içinden silinebilmeli.
 function DeleteAccountSheet({ visible, onClose, onDeleted }) {
     const [password, setPassword] = useState('');
@@ -177,7 +177,7 @@ function AvailabilitySheet({ visible, onClose, initial, onSaved }) {
     );
 }
 
-// Telefon: isteğe bağlı (avukat T3.a); boş kayıt numarayı siler. Yalnızca Influmatch ekibi görür (web lib/user-contact.ts).
+// Telefon: isteğe bağlı (avukat T3.a); boş kayıt numarayı siler. Yalnızca Influmatch ekibi görür (web lib/account/user-contact.ts).
 function PhoneSheet({ visible, onClose, initial, onSaved }) {
     const [phone, setPhone] = useState(formatPhone(initial?.phone));
     const [saving, setSaving] = useState(false);

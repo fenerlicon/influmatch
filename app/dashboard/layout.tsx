@@ -1,24 +1,24 @@
-import { needsPhone } from '@/lib/user-contact'
-import { needsAgeConfirmation } from '@/lib/age'
+import { needsPhone } from '@/lib/account/user-contact'
+import { needsAgeConfirmation } from '@/lib/account/age'
 import type { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
 import AppShell from '@/components/shell/AppShell'
 import ShellNotices, { type ShellNotice } from '@/components/shell/ShellNotices'
-import { SHELL_USER_COLUMNS, buildShellUser } from '@/lib/shell-user'
+import { SHELL_USER_COLUMNS, buildShellUser } from '@/lib/account/shell-user'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 import RejectedScreen from '@/components/dashboard/RejectedScreen'
 import AdminNoticeDialog from '@/components/shell/AdminNoticeDialog'
-import { ADMIN_NOTICE_PARAM, type AdminNotice } from '@/lib/admin-notices-shared'
+import { ADMIN_NOTICE_PARAM, type AdminNotice } from '@/lib/moderation/admin-notices-shared'
 import { buttonClasses } from '@/components/ui'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { loadLatestDecision } from '@/lib/moderation'
+import { loadLatestDecision } from '@/lib/moderation/moderation'
 import CommitmentDialog from '@/components/trust/CommitmentDialog'
-import { getCommitmentStatus } from '@/lib/collaboration-trust'
-import { holdNoticeFor } from '@/lib/collaboration-disputes'
+import { getCommitmentStatus } from '@/lib/collaborations/collaboration-trust'
+import { holdNoticeFor } from '@/lib/collaborations/collaboration-disputes'
 import DailyLoginPing from '@/components/influcash/DailyLoginPing'
-import { influcashChip } from '@/lib/influcash'
-import { completionDeadline, formatDeadline, hasSocialLink, missingForApproval } from '@/lib/incomplete-profiles-shared'
+import { influcashChip } from '@/lib/influcash/influcash'
+import { completionDeadline, formatDeadline, hasSocialLink, missingForApproval } from '@/lib/account/incomplete-profiles-shared'
 
 const PROFILE_SELECT = `${SHELL_USER_COLUMNS}, verification_status, social_links, bio, category, city, created_at`
 
@@ -99,6 +99,9 @@ export default async function DashboardLayout({ children }: { children: ReactNod
 
   const finalUserProfile = userProfile
 
+  // Çalışan hesabı (2026-12-17) kullanıcı paneline girmez; yalnızca /admin altında, verilen yetkilerle çalışır.
+  if (finalUserProfile.role === 'staff') redirect('/admin')
+
   const verificationStatus = finalUserProfile.verification_status ?? 'pending'
   const socialLinks = (finalUserProfile.social_links as Record<string, string | null> | null) ?? {}
 
@@ -110,14 +113,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   }
 
   // Profil tamam mı (username + full_name)? Değilse onboarding. Ret kontrolünden sonra: reddedilen hesap (ör. eksik profilin
-  // otomatik reddi, lib/incomplete-profiles.ts) onboarding'e değil ret ekranına (neden + itiraz) gider.
+  // otomatik reddi, lib/account/incomplete-profiles.ts) onboarding'e değil ret ekranına (neden + itiraz) gider.
   if (!finalUserProfile.username || !finalUserProfile.full_name) {
     redirect('/onboarding')
   }
 
   // Influencer / UGC hesapları Instagram veya TikTok hesaplarından en az birini
   // doğrulamadan panele giremez (yeni ve mevcut kullanıcılar için aynı kural).
-  // Admin duyuruları (ör. kaldırılan ilan, lib/admin-notices-shared.ts) aynı anda okunur: ek bekleme yok.
+  // Admin duyuruları (ör. kaldırılan ilan, lib/moderation/admin-notices-shared.ts) aynı anda okunur: ek bekleme yok.
   // Güvenli iş birliği (2026-11-23): hesap kısıtı ve marka taahhüdü (tablolar yoksa ikisi de boş döner).
   const trustAdmin = createSupabaseAdminClient()
   const [verifiedAccountResult, adminNoticeResult, hold, commitment, influcashBalance] = await Promise.all([
@@ -147,11 +150,11 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   if (finalUserProfile.role === 'influencer' && !verifiedAccountResult.data) {
     redirect('/onboarding/verify')
   }
-  // Zorunlu telefon (2026-11-24): numarası olmayan influencer / UGC / marka bir kez numara sayfasına gider (lib/user-contact.ts).
+  // Zorunlu telefon (2026-11-24): numarası olmayan influencer / UGC / marka bir kez numara sayfasına gider (lib/account/user-contact.ts).
   if (await needsPhone(user.id, finalUserProfile.role, trustAdmin)) {
     redirect('/onboarding/phone')
   }
-  // 18 yaş onayı (2026-12-07): yeni ve mevcut influencer / UGC / marka bir kez (lib/age.ts).
+  // 18 yaş onayı (2026-12-07): yeni ve mevcut influencer / UGC / marka bir kez (lib/account/age.ts).
   if (await needsAgeConfirmation(user.id, finalUserProfile.role, trustAdmin)) {
     redirect('/onboarding/age')
   }
@@ -166,7 +169,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   if (!user.email_confirmed_at) notices.push({ kind: 'email_unconfirmed', email: user.email ?? '' })
   if (verificationStatus === 'pending') {
     const profileHref = shellUser.role === 'brand' ? '/dashboard/brand/profile' : '/dashboard/influencer/profile'
-    // Eksik profil kayıttan 14 gün sonra otomatik reddedilir (lib/incomplete-profiles.ts); bantta eksikler ve son tarih yazar.
+    // Eksik profil kayıttan 14 gün sonra otomatik reddedilir (lib/account/incomplete-profiles.ts); bantta eksikler ve son tarih yazar.
     // Influencer panele ancak sosyal hesabını doğruladıktan sonra girer: sosyal hesap şartı onda sağlanmış sayılır.
     const missing =
       finalUserProfile.role === 'influencer' || finalUserProfile.role === 'brand'

@@ -1,9 +1,9 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { listFavoriteIdsAs, toggleFavoriteAs } from '@/lib/favorites'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { listFavoriteIdsAs, toggleFavoriteAs } from '@/lib/discovery/favorites'
 
 export const dynamic = 'force-dynamic'
 
-// Mobil favoriler (web ile aynı kod: lib/favorites.ts). Ücretsiz markada (sınırlar açıkken) kilitli.
+// Mobil favoriler (web ile aynı kod: lib/discovery/favorites.ts). Ücretsiz markada (sınırlar açıkken) kilitli.
 
 /** { locked, ids }: markanın favori profil kimlikleri; kilitliyse ids boş. */
 export async function GET(request: Request) {

@@ -1,4 +1,4 @@
-// Ret nedeni ve itiraz sabitleri (2026-10-26). Web'deki lib/moderation-shared.ts ile aynı tutulmalı
+// Ret nedeni ve itiraz sabitleri (2026-10-26). Web'deki lib/moderation/moderation-shared.ts ile aynı tutulmalı
 // (tests/mobile-parity.test.ts denetler). Kurallar sunucuda; burada yalnızca ekran metinleri ve sınırlar.
 
 export const APPEAL_TEXT_MAX = 1000;

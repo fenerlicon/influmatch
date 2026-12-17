@@ -4,13 +4,13 @@ import { useMemo, useState, useTransition, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Check, ExternalLink, Gift, Pencil, Plus, X } from 'lucide-react'
-import type { AdminSubmissionView, AdminTasksDashboard } from '@/lib/tasks'
+import type { AdminSubmissionView, AdminTasksDashboard } from '@/lib/tasks/tasks'
 import {
   TASK_AUDIENCE_LABELS,
   TASK_KIND_LABELS,
   TASK_REWARD_STATUS_LABELS,
   type TaskRewardStatus,
-} from '@/lib/tasks-shared'
+} from '@/lib/tasks/tasks-shared'
 import { applyPendingRewards, cancelReward, reviewSubmission, setPromoPeriod } from '@/app/admin/tasks/actions'
 import TaskEditor, { type EditableTask } from '@/components/tasks/admin/TaskEditor'
 import RejectReasonDialog from '@/components/admin/RejectReasonDialog'

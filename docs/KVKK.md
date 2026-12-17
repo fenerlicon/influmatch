@@ -71,7 +71,7 @@ Gereksiz veri toplanmıyor: doğum tarihi, IBAN / banka bilgisi, kimlik kartı *
 - **Erişim / kopya:** bu turda eklendi: "Verilerimi indir" (web Ayarlar → Güvenlik → Verilerin; mobil Ayarlar → Verilerin). Bkz. bölüm 4.
 - **Düzeltme:** profil, şirket bilgisi, sosyal bağlantılar, e-posta tercihleri kullanıcı tarafından düzenlenebiliyor (web + mobil).
   Kullanıcı adı ve hesap e-postası değiştirilemiyor (destek talebiyle).
-- **Silme:** web Ayarlar'da şifre tekrar sorularak tam silme (`lib/account-deletion.ts`: giriş kilidi → dosyalar → profil → giriş kaydı);
+- **Silme:** web Ayarlar'da şifre tekrar sorularak tam silme (`lib/account/account-deletion.ts`: giriş kilidi → dosyalar → profil → giriş kaydı);
   admin de silebiliyor. Mobilde bu turda eklendi.
 - **İtiraz / bilgi talebi:** destek talebi formu ve `destek@influmatch.net` var; KVKK başvurusu için ayrı kanal / kayıt / 30 gün takibi yok (bölüm 2).
 - **Pazarlama izni:** Ayarlar'da ayrı, **varsayılan kapalı** "Pazarlama iletileri" anahtarı var; şu an hiç pazarlama e-postası gönderilmiyor.
@@ -163,19 +163,19 @@ Metinler **değiştirilmedi**; aşağıdaki liste avukata verilecek. Kaynak: `ap
 
 ## 4. Bu turda yapılanlar (`claude/kvkk`)
 
-- **Verilerimi indir** (`lib/data-export.ts`): web `POST /api/account/export` (Ayarlar → Güvenlik → **Verilerin** → İndir), mobil
+- **Verilerimi indir** (`lib/account/data-export.ts`): web `POST /api/account/export` (Ayarlar → Güvenlik → **Verilerin** → İndir), mobil
   `POST /api/mobile/account/export` (Ayarlar → Verilerin; paylaşım penceresiyle kaydedilir). Kullanıcı başına 10 dakikada bir, her
   indirme günlüğe yazılır. **Başkasının kişisel verisi girmez:** sohbette yalnızca kullanıcının yazdığı mesajlar (gelenler sayı olarak),
   ilana gelen başvurular / profil görüntüleyenler / davet edilenler yalnızca sayı, karşı taraflar yalnızca kimlik numarasıyla.
   Admin notu, doğrulama kodu hash'i, inceleyen admin kimliği, push token dışarıda.
-- **Hesap silme boşlukları kapandı** (`lib/account-deletion.ts`): kullanıcının taraf olduğu odaların sohbet görselleri, destek ve
+- **Hesap silme boşlukları kapandı** (`lib/account/account-deletion.ts`): kullanıcının taraf olduğu odaların sohbet görselleri, destek ve
   geri bildirim ekleri, ilan kapakları (`{uid}/` ve eski kök), sosyal hesaplar (giriş kaydı silinemezse de) silinir; dosya listesi
   profil silinmeden önce çıkarılır, depolama listesi sayfalanır.
 - **Mobil uygulama içi hesap silme:** Ayarlar → Verilerin → Hesabı sil (şifre tekrar), `POST /api/mobile/account/delete`, web ile aynı kod.
-- **Rıza kayıtları** (`consent_records`, `lib/consent.ts`): kayıt anında onaylanan metin sürümü (web + mobil metadata `legal_consent_version`,
+- **Rıza kayıtları** (`consent_records`, `lib/account/consent.ts`): kayıt anında onaylanan metin sürümü (web + mobil metadata `legal_consent_version`,
   `auth.users` tetikleyicisi sunucu saatiyle yazar), çerez tercihi (giriş yapmış kullanıcı, `/api/consent`), pazarlama e-postası izni
-  verme / geri alma. Sürüm sabitleri `lib/consent-shared.ts` (mobil kopya `mobile-app/constants/consent.js`).
-- **Hassas erişim günlüğü** (`privacy_audit_log`, `lib/privacy-audit.ts`): admin'in vergi levhası (`app/admin/tax-document-actions.ts`)
+  verme / geri alma. Sürüm sabitleri `lib/account/consent-shared.ts` (mobil kopya `mobile-app/constants/consent.js`).
+- **Hassas erişim günlüğü** (`privacy_audit_log`, `lib/account/privacy-audit.ts`): admin'in vergi levhası (`app/admin/tax-document-actions.ts`)
   ve özel ek (sohbet / destek / geri bildirim) açması, kullanıcıların veri indirmesi.
 - **Çerez bandı:** "Yalnızca zorunlu" ve "Tümünü kabul et" eşit görünümde; alt bilgide ve Ayarlar'da **Çerez tercihleri** bandı yeniden
   açar; izin geri alınınca sayfa yenilenir (yüklenmiş ölçüm betiği kalmaz); çerez değeri politika sürümünü taşır, sürüm değişince yeniden sorulur.
@@ -236,7 +236,7 @@ Metinler **değiştirilmedi**; aşağıdaki liste avukata verilecek. Kaynak: `ap
 
 **Sahibin kendi işleri**
 - [ ] `supabase/manual/2026-10-26_kvkk.sql` dosyasını SQL Editor'de çalıştır (rıza kayıtları ve erişim günlüğü bundan sonra başlar).
-- [ ] Avukata bölüm 3 ve 5'i ilet; gelen metinler `app/legal/page.tsx`'e yerleştirilince `lib/consent-shared.ts` (+ mobil kopya) sürümleri
+- [ ] Avukata bölüm 3 ve 5'i ilet; gelen metinler `app/legal/page.tsx`'e yerleştirilince `lib/account/consent-shared.ts` (+ mobil kopya) sürümleri
       metnin tarihine çekilir.
 - [ ] Şirket kurulunca (1 Ocak) veri sorumlusu bilgileri; VERBİS yükümlülüğünü avukatla kontrol et.
 - [ ] İşleyen sözleşmeleri (DPA): Supabase, Vercel, Resend, Apify, Expo panellerinden imzala / indir, sakla.

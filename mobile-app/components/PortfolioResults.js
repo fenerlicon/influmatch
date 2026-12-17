@@ -19,7 +19,7 @@ function Metric({ label, value }) {
 
 /**
  * Profildeki "Sonuçlar" (portföyde iş birliği sonuçları, 4.3-S7); web components/profile/PortfolioResults.tsx ile aynı içerik.
- * Veri sunucuda hazırlanır (lib/portfolio-results.ts): başkalarına yalnızca Influencer Pro profilinde ve gizlenmemiş kayıtlar;
+ * Veri sunucuda hazırlanır (lib/collaborations/portfolio-results.ts): başkalarına yalnızca Influencer Pro profilinde ve gizlenmemiş kayıtlar;
  * sahibine (mode 'owner') hepsi + gizle / göster (/api/mobile/portfolio).
  */
 export default function PortfolioResults({ view, onOpenPlans }) {

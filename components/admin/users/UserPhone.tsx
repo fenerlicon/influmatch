@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Phone } from 'lucide-react'
 import { Button, Chip } from '@/components/ui'
 import { getUserPhone } from '@/app/admin/contact-actions'
-import { formatPhone } from '@/lib/phone-shared'
+import { formatPhone } from '@/lib/account/phone-shared'
 
 export default function UserPhone({ userId }: { userId: string }) {
   const [data, setData] = useState<{ phone: string | null; marketingSms: boolean } | null>(null)

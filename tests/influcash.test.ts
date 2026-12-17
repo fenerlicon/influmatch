@@ -12,8 +12,8 @@ import {
   validateInflucashRulesInput,
   type CatalogItemLike,
   type LedgerLike,
-} from '@/lib/influcash-shared'
-import { validateCatalogInput } from '@/lib/influcash'
+} from '@/lib/influcash/influcash-shared'
+import { validateCatalogInput } from '@/lib/influcash/influcash'
 
 const rules = { ...DEFAULT_INFLUCASH_RULES, daily_login: 2, streak_7: 10, streak_30: 50, daily_monthly_cap: 100 }
 const days = (end: string, count: number) =>

@@ -4,7 +4,7 @@ import {
   formatMoney,
   formatPercent,
   type CampaignResults,
-} from '@/lib/post-metrics-shared'
+} from '@/lib/collaborations/post-metrics-shared'
 
 const formatDate = (value: string | null) =>
   value ? new Date(value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'

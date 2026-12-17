@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { getOfferQuota, offerQuotaSummary } from '@/lib/brand-limits'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { getOfferQuota, offerQuotaSummary } from '@/lib/discovery/brand-limits'
 import {
   CAMPAIGN_NOT_FOUND,
   campaignFeaturesFor,
@@ -11,8 +11,8 @@ import {
   saveCampaignAs,
   setCampaignStatusAs,
   suggestCampaignProfilesAs,
-} from '@/lib/campaigns'
-import { buildCampaignResults } from '@/lib/post-metrics'
+} from '@/lib/campaigns/campaigns'
+import { buildCampaignResults } from '@/lib/collaborations/post-metrics'
 
 export const dynamic = 'force-dynamic'
 // Toplu davet (en fazla 25 teklif, her biri bildirimle) sırayla gönderilir.

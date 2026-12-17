@@ -10,9 +10,9 @@ import {
   spotlightPlanCode,
   validateTaskInput,
   type TaskFacts,
-} from '@/lib/tasks-shared'
-import { evaluateBlueTick } from '@/lib/blue-tick-rules'
-import * as webTasks from '@/lib/tasks-shared'
+} from '@/lib/tasks/tasks-shared'
+import { evaluateBlueTick } from '@/lib/badges/blue-tick-rules'
+import * as webTasks from '@/lib/tasks/tasks-shared'
 import * as mobileTasks from '@/mobile-app/constants/tasks.js'
 
 const DAY = 24 * 60 * 60 * 1000

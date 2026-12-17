@@ -1,4 +1,4 @@
-// Fiyat kartı teslimat türleri; web lib/rate-card-shared.ts ile aynı tutulmalı.
+// Fiyat kartı teslimat türleri; web lib/profile/rate-card-shared.ts ile aynı tutulmalı.
 export const RATE_CARD_ITEMS = [
     { key: 'story', column: 'story_price', label: 'Story' },
     { key: 'reel', column: 'reel_price', label: 'Reels' },

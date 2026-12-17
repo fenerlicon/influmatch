@@ -1,20 +1,13 @@
 export const revalidate = 0
 
 import { redirect } from 'next/navigation'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { loadPlatformSettings } from '@/lib/platform-settings'
+import { loadPlatformSettings } from '@/lib/platform/platform-settings'
 import PlatformSettingsPanel from '@/components/admin/PlatformSettingsPanel'
 
 export default async function AdminLimitsPage() {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
-
-  const { data: adminProfile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (adminProfile?.role !== 'admin') redirect('/dashboard')
+  await requireAdminPage('limits')
 
   // platform_settings istemci rollerine kapalı; yalnızca service role okur.
   const supabaseAdmin = createSupabaseAdminClient()

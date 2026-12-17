@@ -7,7 +7,7 @@ import CampaignFormSheet from '../../components/CampaignFormSheet';
 import { CAMPAIGN_STATUS_LABELS, CAMPAIGN_STATUS_TONES, formatTry } from '../../constants/campaigns';
 import { Screen, StackHeader, Text, Button, Card, Chip, EmptyState, Segment, colors } from '../../components/ui';
 
-// Kampanyalar (3.19): liste + basit oluşturma. Kurallar ve Spotlight Pro kapısı sunucuda (/api/mobile/campaigns, lib/campaigns.ts).
+// Kampanyalar (3.19): liste + basit oluşturma. Kurallar ve Spotlight Pro kapısı sunucuda (/api/mobile/campaigns, lib/campaigns/campaigns.ts).
 export default function CampaignsScreen({ navigation }) {
     const [campaigns, setCampaigns] = useState(null);
     const [error, setError] = useState(null);

@@ -1,8 +1,8 @@
 'use server'
 
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { resolveSubscriptionTier, type SubscriptionTier } from '@/lib/subscription-tier'
-import { canRunAnalysis, generateLocalAnalysis, requiredTierName, type AnalysisStats, type AnalysisType } from '@/lib/profile-analysis'
+import { resolveSubscriptionTier, type SubscriptionTier } from '@/lib/spotlight/subscription-tier'
+import { canRunAnalysis, generateLocalAnalysis, requiredTierName, type AnalysisStats, type AnalysisType } from '@/lib/profile/profile-analysis'
 
 // Define the response structure
 export interface AIAnalysisResponse {
@@ -10,11 +10,11 @@ export interface AIAnalysisResponse {
     error?: string
 }
 
-export type { AnalysisType } from '@/lib/profile-analysis'
+export type { AnalysisType } from '@/lib/profile/profile-analysis'
 
-export type { SubscriptionTier } from '@/lib/subscription-tier'
+export type { SubscriptionTier } from '@/lib/spotlight/subscription-tier'
 
-/** Kural tabanlı profil analizi (lib/profile-analysis.ts; mobil /api/mobile/analysis aynı kodu kullanır). */
+/** Kural tabanlı profil analizi (lib/profile/profile-analysis.ts; mobil /api/mobile/analysis aynı kodu kullanır). */
 export async function generateAIAnalysis(
     stats: AnalysisStats,
     _mode: 'brand-view' | 'influencer-view',
@@ -33,7 +33,7 @@ export async function generateAIAnalysis(
         .eq('id', authUser.id)
         .single()
 
-    // Seviye tek yerden: süresi dolmuş veya onaysız Spotlight seviye vermez (lib/subscription-tier.ts).
+    // Seviye tek yerden: süresi dolmuş veya onaysız Spotlight seviye vermez (lib/spotlight/subscription-tier.ts).
     const userTier: SubscriptionTier = resolveSubscriptionTier(dbUser)
 
     // 1. Check Permissions

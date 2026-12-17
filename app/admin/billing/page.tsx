@@ -1,26 +1,20 @@
 export const revalidate = 0
 
 import { redirect } from 'next/navigation'
-import { createSupabaseServerClient } from '@/utils/supabase/server'
+import { requireAdminPage } from '@/lib/admin/access'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
 import BillingAdminPanel, { type AdminBillingData } from '@/components/admin/billing/BillingAdminPanel'
 import { iyzicoModeInfo } from '@/lib/payments/iyzico'
 import { storeVerificationConfigured } from '@/lib/payments/store-flow'
 import { PAYMENT_COLUMNS, SUBSCRIPTION_COLUMNS, billingTablesReady, loadBillingSettings, type PaymentRow, type SubscriptionRow } from '@/lib/payments/subscriptions'
-import { loadPromoPeriod } from '@/lib/tasks-promo'
+import { loadPromoPeriod } from '@/lib/tasks/tasks-promo'
 
 const SOURCES = ['iyzico', 'apple', 'google', 'admin', 'promo', 'reward']
 const STATUSES = ['pending', 'active', 'past_due', 'canceled', 'expired']
 
 /** Admin: abonelikler, ödemeler, başarısız tahsilatlar, iade, satış bayrakları ve 0₺ dönemi. Anahtar gösterilmez. */
 export default async function AdminBillingPage({ searchParams }: { searchParams: { kaynak?: string; durum?: string } }) {
-  const supabase = createSupabaseServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
-  const { data: profile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') redirect('/dashboard')
+  await requireAdminPage('billing')
   const admin = createSupabaseAdminClient()
   if (!admin) throw new Error('Sistem yapılandırma hatası: SUPABASE_SERVICE_ROLE_KEY eksik.')
 

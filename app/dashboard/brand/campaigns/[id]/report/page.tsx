@@ -6,9 +6,9 @@ import CampaignResultsTable from '@/components/campaigns/CampaignResultsTable'
 import PrintButton from '@/components/campaigns/PrintButton'
 import { formatCampaignDate } from '@/components/campaigns/campaign-ui'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { CAMPAIGN_NOT_FOUND, campaignFeaturesFor, formatTryAmount, getCampaignDashboardAs, targetSummary } from '@/lib/campaigns'
-import { buildCampaignResults } from '@/lib/post-metrics'
-import { COST_NOTE, METRICS_SOURCE_NOTE } from '@/lib/post-metrics-shared'
+import { CAMPAIGN_NOT_FOUND, campaignFeaturesFor, formatTryAmount, getCampaignDashboardAs, targetSummary } from '@/lib/campaigns/campaigns'
+import { buildCampaignResults } from '@/lib/collaborations/post-metrics'
+import { COST_NOTE, METRICS_SOURCE_NOTE } from '@/lib/collaborations/post-metrics-shared'
 
 export const revalidate = 0
 

@@ -1,4 +1,4 @@
-// 18 yaş kontrolü (web lib/age-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts denetler).
+// 18 yaş kontrolü (web lib/account/age-shared.ts ile aynı tutulmalı; tests/mobile-parity.test.ts denetler).
 export const MIN_AGE = 18;
 export const AGE_POLICY_VERSION = '2026-12-07.2';
 export const AGE_CONFIRM_LABEL = '18 yaşımı doldurduğumu beyan ederim.';

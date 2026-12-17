@@ -9,9 +9,11 @@ import { cn } from '@/utils/cn'
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import NotificationsPopover from '@/components/dashboard/NotificationsPopover'
 import { useUnreadMessageCount } from '@/components/dashboard/useUnreadMessageCount'
-import { MOBILE_TABS, NAV, SETTINGS_HREF, SPOTLIGHT_HREF, isNavActive, titleFor, type NavItem, type ShellRole } from './nav-config'
+import { MOBILE_TABS, NAV, navFor, SETTINGS_HREF, SPOTLIGHT_HREF, isNavActive, titleFor, type NavItem, type ShellRole } from './nav-config'
 
 export interface ShellUser {
+  /** Çalışan hesabı (2026-12-17): menüde yalnızca bu kimlikler görünür (nav-config navFor). Yoksa bütün menü. */
+  navAllow?: string[] | null
   id: string
   role: ShellRole
   name: string
@@ -106,7 +108,7 @@ function NavBody({
   return (
     <>
       <nav aria-label="Ana menü" className="min-h-0 flex-1 overflow-y-auto">
-        {NAV[user.role].map((group, i) => (
+        {navFor(user.role, user.navAllow).map((group, i) => (
           <div key={group.label ?? i} className={cn(i > 0 && 'mt-3.5')}>
             {group.label && <div className="px-2.5 pb-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-faint">{group.label}</div>}
             <div className="grid gap-0.5">
@@ -227,14 +229,14 @@ export default function AppShell({
     }
   }, [menuOpen])
 
-  const allItems = NAV[user.role].flatMap((g) => g.items)
+  const allItems = navFor(user.role, user.navAllow).flatMap((g) => g.items)
   const tabs = MOBILE_TABS[user.role].map((id) => allItems.find((i) => i.id === id)).filter((i): i is NavItem => !!i)
 
   return (
     <div className="min-h-screen bg-background text-ink lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       {/* Masaüstü kenar çubuğu */}
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-background px-3 py-[18px] lg:flex">
-        <Link href={NAV[user.role][0].items[0].href} className="px-2.5 pb-[18px] pt-1">
+        <Link href={(navFor(user.role, user.navAllow)[0]?.items[0]?.href ?? '/admin/yetki-yok')} className="px-2.5 pb-[18px] pt-1">
           <Logo />
         </Link>
         <NavBody user={user} pathname={pathname} unread={unread} navCounts={navCounts} influcashBalance={influcashBalance} />
@@ -243,7 +245,7 @@ export default function AppShell({
       <div className="min-w-0">
         {/* Üst çubuk */}
         <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-line bg-background/85 px-4 backdrop-blur-md lg:px-7">
-          <Link href={NAV[user.role][0].items[0].href} className="lg:hidden" aria-label="Ana sayfa">
+          <Link href={(navFor(user.role, user.navAllow)[0]?.items[0]?.href ?? '/admin/yetki-yok')} className="lg:hidden" aria-label="Ana sayfa">
             <Logo />
           </Link>
           <span className="text-[13px] font-medium text-ink">{titleFor(user.role, pathname)}</span>

@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { BadgeCheck, BarChart3, CalendarCheck, Lock, Search, SlidersHorizontal, Users } from 'lucide-react'
-import { isProPlan } from '@/lib/subscription-tier'
-import { normalizeInfluencerCategory } from '@/lib/category-map'
+import { isProPlan } from '@/lib/spotlight/subscription-tier'
+import { normalizeInfluencerCategory } from '@/lib/discovery/category-map'
 import { INFLUENCER_CATEGORIES, INFLUENCER_CATEGORY_KEYS, type InfluencerCategoryKey } from '@/utils/categories'
 import { calculateMatchScore } from '@/utils/matching'
 import { TURKISH_CITIES } from '@/utils/turkishCities'
-import { hasActiveFilters, matchesDiscoverFilters, sortDiscoverProfiles, type DiscoverFilters, type FilterableProfile } from '@/lib/discover-filters'
+import { hasActiveFilters, matchesDiscoverFilters, sortDiscoverProfiles, type DiscoverFilters, type FilterableProfile } from '@/lib/discovery/discover-filters'
 import type { DiscoverInfluencer } from '@/types/influencer'
-import { busyLast } from '@/lib/availability-shared'
+import { busyLast } from '@/lib/profile/availability-shared'
 import { Button, Card, EmptyState, Input, Segmented, Select } from '@/components/ui'
 import { cn } from '@/utils/cn'
 import ProfileCard from './ProfileCard'
@@ -41,7 +41,7 @@ function parseStat(val: string | undefined) {
   return parseFloat(clean.replace(/[^0-9.]/g, '')) || 0
 }
 
-/** Ortak filtre kuralı için profil görünümü (lib/discover-filters.ts; mobil keşifte sunucu aynı kuralı uygular). */
+/** Ortak filtre kuralı için profil görünümü (lib/discovery/discover-filters.ts; mobil keşifte sunucu aynı kuralı uygular). */
 function filterableOf(inf: DiscoverInfluencer): FilterableProfile {
   const accounts: FilterableProfile['accounts'] = (inf.platforms_data ?? []).map((p) => ({ platform: p.platform as string, follower_count: p.follower_count, engagement_rate: p.engagement_rate ?? null }))
   // Hesap listesi gelmeyen kartlarda (eski veri) birincil hesabın metin istatistiği kullanılır.
@@ -124,7 +124,7 @@ export default function DiscoverGrid({
       withData: isPro && withData,
       blueTick: isPro && blueOnly,
       availableOnly,
-      // 0₺ dönemi: sunucu liyakat puanı gönderdiyse Spotlight önceliği yok (lib/merit-ranking.ts).
+      // 0₺ dönemi: sunucu liyakat puanı gönderdiyse Spotlight önceliği yok (lib/discovery/merit-ranking.ts).
       merit: meritMode,
       sort: sortBy === 'followers_desc' || sortBy === 'followers_asc' || sortBy === 'engagement_desc' ? sortBy : null,
     }),

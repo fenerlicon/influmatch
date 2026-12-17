@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import BrandLockScreen from '@/components/dashboard/BrandLockScreen'
-import { dashboardHomeFor, getViewer } from '@/lib/viewer-role'
+import { dashboardHomeFor, getViewer } from '@/lib/account/viewer-role'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
 
 // Doğrulanmamış markanın açabildiği sayfalar; diğer tüm marka sayfaları kilit ekranı gösterir.

@@ -1,4 +1,4 @@
-// Kayıt ve giriş ekranlarındaki yasal satırlar (avukat T3.e; metinler lib/consent-shared.ts).
+// Kayıt ve giriş ekranlarındaki yasal satırlar (avukat T3.e; metinler lib/account/consent-shared.ts).
 // Sözleşme için tek zorunlu kutu; aydınlatma kutusuz bağlantı; Google notu Google düğmesinden önce.
 
 import Link from 'next/link'
@@ -9,7 +9,7 @@ import {
   PRIVACY_NOTICE_BEFORE,
   TERMS_LABEL_AFTER,
   TERMS_LINK_TEXT,
-} from '@/lib/consent-shared'
+} from '@/lib/account/consent-shared'
 
 const linkClass = 'text-ink underline underline-offset-[3px]'
 

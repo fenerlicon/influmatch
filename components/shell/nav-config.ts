@@ -1,6 +1,6 @@
 import {
   Bell, Briefcase, CalendarDays, Clapperboard, Coins, CreditCard, Gavel, Building2, Compass, Flag, Home, KeyRound, LifeBuoy, LineChart, Link2, Megaphone, MessageSquare,
-  MessagesSquare, Scale, SlidersHorizontal, Target, Trophy, UserRound, Users, type LucideIcon,
+  MessagesSquare, Scale, SlidersHorizontal, Target, Trophy, UserRound, Users, CalendarClock, UserCog, type LucideIcon,
 } from 'lucide-react'
 
 export type ShellRole = 'influencer' | 'brand' | 'admin'
@@ -91,6 +91,8 @@ const BRAND: NavGroup[] = [
 
 const ADMIN: NavGroup[] = [
   { items: [{ id: 'admin', label: 'Kullanıcılar', href: '/admin', icon: Users, exact: true }] },
+  // Influmatch Sponsorluk görüşme talepleri (2026-12-17).
+  { label: 'Sponsorluk', items: [{ id: 'sponsorship', label: 'Görüşme Talepleri', href: '/admin/sponsorluk', icon: CalendarClock, countKey: 'sponsorship' }] },
   {
     label: 'Destek',
     items: [
@@ -123,17 +125,29 @@ const ADMIN: NavGroup[] = [
       { id: 'billing', label: 'Ödemeler', href: '/admin/billing', icon: CreditCard },
       { id: 'api-keys', label: 'API Anahtarları', href: '/admin/api-keys', icon: KeyRound },
       { id: 'manual-connect', label: 'Manuel Instagram Bağlama', href: '/admin/manual-connect', icon: Link2 },
+      // Çalışan (mini yönetici) hesapları ve yetkileri (2026-12-17): yalnızca yönetici görür.
+      { id: 'staff', label: 'Çalışanlar', href: '/admin/staff', icon: UserCog },
     ],
   },
 ]
 
 export const NAV: Record<ShellRole, NavGroup[]> = { influencer: INFLUENCER, brand: BRAND, admin: ADMIN }
 
+/**
+ * Rolün menüsü; `allow` verilirse yalnızca kimliği listedeki maddeler kalır (çalışan hesabı, lib/admin/permissions.ts),
+ * boşalan gruplar düşer. `allow` yoksa menü olduğu gibi.
+ */
+export function navFor(role: ShellRole, allow?: string[] | null): NavGroup[] {
+  if (!allow) return NAV[role]
+  const set = new Set(allow)
+  return NAV[role].map((g) => ({ ...g, items: g.items.filter((i) => set.has(i.id)) })).filter((g) => g.items.length > 0)
+}
+
 /** Mobil alt sekme çubuğundaki maddeler (sonuncusu her zaman "Menü"). */
 export const MOBILE_TABS: Record<ShellRole, string[]> = {
   influencer: ['home', 'works', 'adverts', 'messages'],
   brand: ['home', 'discover', 'works', 'messages'],
-  admin: ['admin', 'support', 'messages'],
+  admin: ['admin', 'sponsorship', 'support', 'messages'],
 }
 
 export const SETTINGS_HREF: Record<ShellRole, string | null> = {

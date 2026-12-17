@@ -5,8 +5,8 @@ import CampaignInvite from '@/components/campaigns/CampaignInvite'
 import CampaignProLockedCard from '@/components/campaigns/CampaignProLockedCard'
 import WizardSteps from '@/components/campaigns/WizardSteps'
 import { createSupabaseServerClient } from '@/utils/supabase/server'
-import { CAMPAIGN_OPEN_STATUSES, campaignBudgetPerCreator, campaignFeaturesFor, getCampaignAs, suggestCampaignProfilesAs } from '@/lib/campaigns'
-import { getBrandLimitContext, getOfferQuota, offerQuotaSummary } from '@/lib/brand-limits'
+import { CAMPAIGN_OPEN_STATUSES, campaignBudgetPerCreator, campaignFeaturesFor, getCampaignAs, suggestCampaignProfilesAs } from '@/lib/campaigns/campaigns'
+import { getBrandLimitContext, getOfferQuota, offerQuotaSummary } from '@/lib/discovery/brand-limits'
 
 export const revalidate = 0
 // Toplu davet (en fazla 25 teklif, her biri bildirimle) bu sayfanın sunucu aksiyonunda sırayla gönderilir.

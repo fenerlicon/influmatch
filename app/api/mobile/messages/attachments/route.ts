@@ -1,5 +1,5 @@
-import { getBearerContext, mobileJson } from '@/lib/mobile-auth'
-import { chatAttachmentDownloadAs, signChatAttachmentsAs } from '@/lib/chat-attachments'
+import { getBearerContext, mobileJson } from '@/lib/account/mobile-auth'
+import { chatAttachmentDownloadAs, signChatAttachmentsAs } from '@/lib/messaging/chat-attachments'
 
 export const dynamic = 'force-dynamic'
 

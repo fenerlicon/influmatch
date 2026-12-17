@@ -12,7 +12,7 @@ export type ShellNotice =
   | { kind: 'email_unconfirmed'; email: string }
   | { kind: 'social_missing'; profileHref: string }
   | { kind: 'verification_pending' }
-  // Eksik profil (2026-11-29): kayıttan 14 gün sonra otomatik ret (lib/incomplete-profiles.ts).
+  // Eksik profil (2026-11-29): kayıttan 14 gün sonra otomatik ret (lib/account/incomplete-profiles.ts).
   | { kind: 'profile_deadline'; profileHref: string; missing: string[]; deadline: string }
   // Güvenli iş birliği (2026-11-23): ödeme / teslim anlaşmazlığında inceleme ya da admin kararıyla askıya alma.
   | { kind: 'account_hold'; hold: 'review' | 'suspended'; reason: string | null }

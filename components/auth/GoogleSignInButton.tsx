@@ -1,12 +1,12 @@
 'use client'
 
 // "Google ile devam et" (2026-11-24). Supabase OAuth (PKCE): dönüş /auth/callback → /dashboard → profil eksikse onboarding.
-// Yeni hesap influencer rolüyle açılır (marka kaydı e-postayla); onay ve davet kodu onboarding'de alınır (lib/oauth-signup.ts).
+// Yeni hesap influencer rolüyle açılır (marka kaydı e-postayla); onay ve davet kodu onboarding'de alınır (lib/account/oauth-signup.ts).
 
 import { useState } from 'react'
 import { Button } from '@/components/ui'
 import { createSupabaseBrowserClient } from '@/utils/supabase/client'
-import { saveOAuthSignupIntent, type OAuthSignupIntent } from '@/lib/oauth-signup-shared'
+import { saveOAuthSignupIntent, type OAuthSignupIntent } from '@/lib/account/oauth-signup-shared'
 
 function GoogleMark() {
   return (

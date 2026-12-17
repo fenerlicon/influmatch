@@ -1,7 +1,7 @@
 import DisputesPanel from '@/components/admin/disputes/DisputesPanel'
 import { Card, CardBody, Notice, PageHeader } from '@/components/ui'
 import { createSupabaseAdminClient } from '@/utils/supabase/admin'
-import { loadAdminDisputes } from '@/lib/collaboration-disputes'
+import { loadAdminDisputes } from '@/lib/collaborations/collaboration-disputes'
 
 export const revalidate = 0
 
