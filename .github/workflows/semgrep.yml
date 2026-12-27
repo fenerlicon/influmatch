@@ -1,0 +1,68 @@
+name: Semgrep (raporlama)
+
+# Kod güvenliği taraması, raporlama modunda: bulgu işi düşürmez, yalnız iş özetine yazılır.
+# Depo herkese açıkken özet yalnız sayı içerir (bkz. .github/semgrep/ozet.py).
+# Kurallar ve tarayıcı sabit sürümde; tarama verisi dışarı gönderilmez (--metrics=off).
+
+on:
+  pull_request:
+  push:
+    paths:
+      - '.github/workflows/semgrep.yml'
+      - '.github/semgrep/**'
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semgrep-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: depo
+
+      - name: Kurallar (sabit sürüm)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: semgrep/semgrep-rules
+          ref: bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+          persist-credentials: false
+          path: kurallar
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13'
+
+      - name: Semgrep kurulumu (özet doğrulamalı)
+        run: |
+          pip install --quiet --require-hashes --only-binary=:all: -r depo/.github/semgrep/requirements.txt
+
+      - name: Tarama
+        working-directory: depo
+        env:
+          KURALLAR: ${{ github.workspace }}/kurallar
+          CIKTI: ${{ runner.temp }}/semgrep.json
+          SEMGREP_SEND_METRICS: 'off'
+        run: |
+          semgrep scan --metrics=off --disable-version-check --quiet --json --output "$CIKTI" \
+            --config "$KURALLAR/javascript" --config "$KURALLAR/typescript" --config "$KURALLAR/yaml/github-actions" --exclude design .
+
+      - name: Özet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CIKTI: ${{ runner.temp }}/semgrep.json
+        run: |
+          # Gizli olduğu doğrulanamazsa ayrıntı yazılmaz
+          ayrinti=()
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null)" = "true" ]; then ayrinti=(--ayrintili); fi
+          python depo/.github/semgrep/ozet.py "$CIKTI" "${ayrinti[@]}" >> "$GITHUB_STEP_SUMMARY"

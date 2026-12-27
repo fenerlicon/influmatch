@@ -1,0 +1,3 @@
+#!/bin/sh
+# Commit'e gizli anahtar girmesini engeller. Kurulum (bir kez): git config core.hooksPath .githooks
+exec node scripts/gizli-anahtar-tara.mjs --staged

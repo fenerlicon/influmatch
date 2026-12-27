@@ -1,0 +1,28 @@
+# Yalnız güvenlik güncellemeleri: normal sürüm yükseltmeleri kapalı (open-pull-requests-limit: 0),
+# büyük yükseltmeler ayrı çalışma olarak planlanır. Güvenlik PR'ları için depo ayarlarında
+# Dependabot alerts + security updates açık olmalıdır. Dosya ana dala girince etkinleşir.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: npm
+    directory: /mobile-app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  # Sabitlenen action sürümleri: ayda bir, tek PR
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ['*']
